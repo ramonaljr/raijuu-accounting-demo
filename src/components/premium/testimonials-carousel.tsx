@@ -77,16 +77,16 @@ export function TestimonialsCarousel() {
       <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-10">
         {/* Centered heading matching Bridgeway */}
         <div className="mx-auto max-w-xl text-center">
-          <p className="font-mono text-[10px] tracking-[0.2em] uppercase text-muted-ink">
-            Long-Term Relationships
+          <p className="font-mono text-[12px] tracking-[0.2em] uppercase text-muted-ink">
+            Sample client stories
           </p>
           <h2
             id="testimonials-heading"
-            className="mt-3 text-[clamp(2.2rem,4vw,3.35rem)] leading-[1.08] font-normal tracking-[-0.025em] text-ink"
+            className="mt-3 text-[clamp(2.2rem,4vw,3.35rem)] leading-[1.08] font-light tracking-[-0.025em] text-ink"
           >
-            Built on{" "}
+            What clients
             <span className="block font-serif text-[1.1em] font-normal italic text-ink">
-              accuracy &amp; trust.
+              tell their friends.
             </span>
           </h2>
         </div>
@@ -99,7 +99,7 @@ export function TestimonialsCarousel() {
               className="flex flex-col items-center justify-center gap-2.5 text-center"
             >
               <EmblemGlyph id={logo.id} />
-              <span className="font-mono text-[9.5px] tracking-[0.1em] uppercase text-muted-ink">
+              <span className="font-mono text-[12px] tracking-[0.1em] uppercase text-muted-ink">
                 {logo.name}
               </span>
             </div>
@@ -113,7 +113,7 @@ export function TestimonialsCarousel() {
             {sideLogos[0] ? (
               <>
                 <EmblemGlyph id={sideLogos[0].id} />
-                <span className="font-mono text-[9.5px] tracking-[0.1em] uppercase text-muted-ink">
+                <span className="font-mono text-[12px] tracking-[0.1em] uppercase text-muted-ink">
                   {sideLogos[0].name}
                 </span>
               </>
@@ -153,7 +153,7 @@ export function TestimonialsCarousel() {
                     }
                     className="-mt-4"
                   >
-                    <blockquote className="mx-auto max-w-xl text-balance text-[clamp(1.15rem,2vw,1.55rem)] leading-[1.42] font-normal tracking-[-0.015em] text-ink">
+                    <blockquote className="mx-auto max-w-xl text-balance text-[clamp(1.15rem,2vw,1.55rem)] leading-[1.42] font-light tracking-[-0.015em] text-ink">
                       {activeReview.quote}
                     </blockquote>
 
@@ -208,7 +208,7 @@ export function TestimonialsCarousel() {
             {sideLogos[1] ? (
               <>
                 <EmblemGlyph id={sideLogos[1].id} />
-                <span className="font-mono text-[9.5px] tracking-[0.1em] uppercase text-muted-ink">
+                <span className="font-mono text-[12px] tracking-[0.1em] uppercase text-muted-ink">
                   {sideLogos[1].name}
                 </span>
               </>

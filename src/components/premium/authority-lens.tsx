@@ -1,15 +1,20 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   AnimatePresence,
   motion,
+  useMotionTemplate,
   useMotionValueEvent,
   useScroll,
+  useSpring,
   useTransform,
 } from "motion/react";
-import { LENS_PILLARS, MEDIA } from "@/lib/aldergate-data";
+import { LENS_PILLARS } from "@/lib/aldergate-data";
 import { useSafeReducedMotion } from "@/components/premium/premium-shell";
+
+const HEADING = "Your numbers, looked after by people who know your name.";
+const COUNT = LENS_PILLARS.length;
 
 export function AuthorityLens() {
   const prefersReducedMotion = useSafeReducedMotion();
@@ -22,29 +27,27 @@ export function AuthorityLens() {
   });
 
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
-    if (latest < 0.34) {
-      setActiveIndex(0);
-    } else if (latest < 0.68) {
-      setActiveIndex(1);
-    } else {
-      setActiveIndex(2);
-    }
+    setActiveIndex(Math.min(COUNT - 1, Math.max(0, Math.floor(latest * COUNT))));
   });
 
-  const lensScale = useTransform(scrollYProgress, [0, 0.5, 1], [0.95, 1.03, 0.96]);
-  const bgScale = useTransform(scrollYProgress, [0, 1], [1.02, 1.1]);
+  // The wedge gains a quarter turn with every slide: 90, 180, 270, 360.
+  const sweep = useSpring(0, { stiffness: 70, damping: 20 });
+  useEffect(() => {
+    sweep.set(((activeIndex + 1) / COUNT) * 360);
+  }, [activeIndex, sweep]);
+  const wedge = useMotionTemplate`conic-gradient(from 0deg, rgba(63,158,124,0.72) 0deg, rgba(47,132,103,0.72) ${sweep}deg, transparent ${sweep}deg)`;
+
+  const photoScale = useTransform(scrollYProgress, [0, 1], [1.02, 1.12]);
   const activePillar = LENS_PILLARS[activeIndex] ?? LENS_PILLARS[0];
 
   function jumpToPillar(idx: number) {
     const el = stageRef.current;
     if (!el) return;
-    const rect = el.getBoundingClientRect();
-    const docTop = window.scrollY + rect.top;
+    const docTop = window.scrollY + el.getBoundingClientRect().top;
     const scrollable = Math.max(1, el.offsetHeight - window.innerHeight);
-    const targetProgress = idx === 0 ? 0.1 : idx === 1 ? 0.5 : 0.88;
     window.scrollTo({
-      top: docTop + scrollable * targetProgress,
-      behavior: prefersReducedMotion ? "auto" : "smooth",
+      top: docTop + scrollable * ((idx + 0.5) / COUNT),
+      behavior: "smooth",
     });
   }
 
@@ -54,180 +57,152 @@ export function AuthorityLens() {
       className="relative bg-obsidian text-alabaster"
       aria-labelledby="authority-heading"
     >
-      {/* Desktop pinned circular emerald lens matching Bridgeway */}
+      <h2 id="authority-heading" className="sr-only">
+        {HEADING}
+      </h2>
+
       {!prefersReducedMotion ? (
-        <div
-          ref={stageRef}
-          className="relative hidden lg:block lg:h-[220svh]"
-        >
-          <div className="sticky top-0 flex h-[100svh] flex-col items-center justify-center overflow-hidden pt-20 pb-12">
-            {/* Monochrome boardroom background */}
+        <div ref={stageRef} className="relative h-[340svh] lg:h-[420svh]">
+          <div className="sticky top-0 flex h-[100svh] items-center justify-center overflow-hidden">
+            {/* One photo per slide, stacked and cross-faded */}
             <motion.div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 will-change-transform"
-              style={{ scale: bgScale }}
+              style={{ scale: photoScale }}
             >
-              <img
-                src={MEDIA.BOARDROOM_TEAM}
-                alt=""
-                className="h-full w-full object-cover object-center opacity-58 grayscale contrast-[1.06]"
-              />
-              <div
-                className="absolute inset-0"
-                style={{
-                  background:
-                    "linear-gradient(180deg, rgba(6,17,13,0.58) 0%, rgba(6,17,13,0.34) 48%, rgba(6,17,13,0.72) 100%)",
-                }}
-              />
+              {LENS_PILLARS.map((pillar, idx) => (
+                <img
+                  key={pillar.id}
+                  src={pillar.image}
+                  alt=""
+                  className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-700 ease-out ${
+                    idx === activeIndex ? "opacity-100" : "opacity-0"
+                  }`}
+                />
+              ))}
+              <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,17,13,0.72)_0%,rgba(6,17,13,0.5)_45%,rgba(6,17,13,0.74)_100%)]" />
             </motion.div>
 
-            {/* Top-center positioning heading (single unique H2 on desktop) */}
-            <div className="pointer-events-none absolute top-22 left-1/2 z-20 w-full max-w-md -translate-x-1/2 px-6 text-center">
-              <h2
-                id="authority-heading"
-                className="text-[22px] leading-[1.22] font-normal tracking-[-0.015em] text-alabaster sm:text-[25px]"
-              >
-                A reliable partner for your financial matters.
-              </h2>
+            <p
+              aria-hidden="true"
+              className="absolute top-24 left-1/2 lg:top-28 z-20 w-[17rem] text-[18px] leading-[1.25] font-light tracking-[-0.02em] max-lg:-translate-x-1/2 max-lg:text-center lg:w-[20rem] lg:text-[23px]"
+            >
+              {HEADING}
+            </p>
+
+            <div className="absolute top-1/2 left-3 z-30 flex -translate-y-1/2 flex-col items-center gap-1 lg:left-8">
+              {LENS_PILLARS.map((pillar, idx) => (
+                <button
+                  key={pillar.id}
+                  type="button"
+                  aria-current={idx === activeIndex ? "step" : undefined}
+                  aria-label={`Show: ${pillar.title}`}
+                  onClick={() => jumpToPillar(idx)}
+                  className="flex h-7 w-7 items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage"
+                >
+                  <span
+                    className={`block rounded-full transition-all duration-300 ${
+                      idx === activeIndex
+                        ? "h-2.5 w-2.5 bg-alabaster"
+                        : "h-1.5 w-1.5 bg-alabaster/45"
+                    }`}
+                  />
+                </button>
+              ))}
             </div>
 
-            {/* Left vertical 3-dot progress track */}
-            <div
-              className="absolute top-1/2 left-8 z-30 flex -translate-y-1/2 flex-col items-center gap-3"
-              role="tablist"
-              aria-label="Institutional standards"
-            >
-              {LENS_PILLARS.map((pillar, idx) => {
-                const isActive = idx === activeIndex;
-                return (
-                  <button
-                    key={pillar.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    aria-label={`${pillar.index} ${pillar.title}`}
-                    onClick={() => jumpToPillar(idx)}
-                    className="flex h-6 w-6 items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage"
-                  >
-                    <span
-                      className={`block rounded-full transition-all duration-300 ${
-                        isActive
-                          ? "h-2.5 w-2.5 bg-alabaster"
-                          : "h-1.5 w-1.5 bg-alabaster/40 hover:bg-alabaster/75"
-                      }`}
-                    />
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Bridgeway signature centered translucent pine-emerald glass lens circle */}
-            <motion.div
-              style={{ scale: lensScale }}
-              className="relative z-20 mt-10 flex aspect-square w-[min(46vw,480px)] flex-col items-center justify-center rounded-full px-12 text-center backdrop-blur-[2px] xl:w-[min(48vw,520px)]"
-            >
+            {/* Growing wedge over a faint full disc */}
+            <div className="relative z-10 flex aspect-square w-[min(82vw,68svh)] items-center justify-center lg:w-[min(42vw,58svh)]">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 rounded-full"
-                style={{
-                  background:
-                    "radial-gradient(circle at 46% 36%, rgba(44,122,95,0.62) 0%, rgba(28,89,68,0.58) 54%, rgba(16,52,40,0.68) 100%)",
-                  boxShadow: "inset 0 0 80px rgba(6,17,13,0.22)",
-                }}
+                className="absolute inset-0 rounded-full bg-emerald-lens/25"
               />
+              <motion.div
+                aria-hidden="true"
+                data-wedge
+                className="absolute inset-0 rounded-full"
+                style={{ backgroundImage: wedge }}
+              />
+              <AnimatePresence mode="wait">
+                <motion.h3
+                  key={activePillar.id}
+                  initial={{ opacity: 0, y: 14, filter: "blur(10px)" }}
+                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  exit={{ opacity: 0, y: -10, filter: "blur(8px)" }}
+                  transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+                  className="relative max-w-[11ch] text-center text-[clamp(2.1rem,4vw,3.6rem)] leading-[1.02] font-light tracking-[-0.04em] text-balance"
+                >
+                  {activePillar.title}
+                </motion.h3>
+              </AnimatePresence>
+            </div>
 
-              <div className="relative z-10 w-full max-w-[380px]">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={activePillar.id}
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -12 }}
-                    transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
-                  >
-                    <h3 className="text-[36px] leading-[1.1] font-normal tracking-[-0.02em] text-alabaster xl:text-[42px]">
-                      {activePillar.title}
-                    </h3>
-                  </motion.div>
-                </AnimatePresence>
-              </div>
-
-              {/* Bottom caption anchored inside the emerald circle matching Bridgeway */}
-              <div className="absolute right-12 bottom-12 left-12 z-10 mx-auto max-w-[260px]">
-                <AnimatePresence mode="wait">
-                  <motion.p
-                    key={activePillar.id}
-                    initial={{ opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -6 }}
-                    transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                    className="font-mono text-[9.5px] leading-relaxed tracking-[0.12em] uppercase text-alabaster/78"
-                  >
-                    {activePillar.description}
-                  </motion.p>
-                </AnimatePresence>
-              </div>
-            </motion.div>
+            <div className="absolute bottom-24 left-1/2 z-20 w-[17rem] max-lg:-translate-x-1/2 max-lg:text-center lg:bottom-20 lg:w-[19rem]">
+              <AnimatePresence mode="wait">
+                <motion.p
+                  key={activePillar.id}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.28 }}
+                  className="text-[14px] leading-relaxed text-alabaster/85"
+                >
+                  {activePillar.description}
+                </motion.p>
+              </AnimatePresence>
+            </div>
           </div>
         </div>
-      ) : null}
-
-      {/* Mobile stacked fallback (and desktop fallback under reduced motion — zero duplicate H2s) */}
-      <div
-        className={`relative overflow-hidden py-20 sm:py-24 ${
-          prefersReducedMotion ? "block" : "block lg:hidden"
-        }`}
-      >
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <img
-            src={MEDIA.BOARDROOM_TEAM}
-            alt=""
-            className="h-full w-full object-cover opacity-28 grayscale"
-          />
-          <div className="absolute inset-0 bg-obsidian/80" />
-        </div>
-
-        <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
-          <div className="mx-auto max-w-md text-center">
-            {prefersReducedMotion ? (
-              <h2
-                id="authority-heading"
-                className="text-[28px] leading-[1.18] font-normal tracking-[-0.02em] text-alabaster sm:text-[34px]"
-              >
-                A reliable partner for your financial matters.
-              </h2>
-            ) : (
-              <p className="text-[28px] leading-[1.18] font-normal tracking-[-0.02em] text-alabaster sm:text-[34px]">
-                A reliable partner for your financial matters.
-              </p>
-            )}
-          </div>
-
-          <div className="mt-12 grid gap-5 md:grid-cols-3">
+      ) : (
+        <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
+          <p
+            aria-hidden="true"
+            className="mx-auto max-w-md text-center text-[28px] leading-[1.18] font-light tracking-[-0.02em] sm:text-[34px]"
+          >
+            {HEADING}
+          </p>
+          <div className="mt-12 grid gap-6 sm:grid-cols-2">
             {LENS_PILLARS.map((pillar) => (
-              <article
-                key={pillar.id}
-                className="flex flex-col justify-between border border-sage/25 bg-emerald-lens/35 p-6 backdrop-blur-xs"
-              >
-                <div>
-                  <span className="font-mono text-[10px] tracking-[0.18em] uppercase text-sage">
-                    {pillar.index} / 03
-                  </span>
-                  <h3 className="mt-4 text-[24px] leading-[1.15] font-normal tracking-[-0.015em] text-alabaster">
-                    {pillar.title}
-                  </h3>
-                  <p className="mt-3 text-[13.5px] leading-relaxed text-alabaster/80">
-                    {pillar.description}
-                  </p>
-                </div>
-                <p className="mt-6 border-t border-white/14 pt-3 font-mono text-[10px] tracking-[0.12em] uppercase text-sage">
-                  {pillar.metric}
+              <article key={pillar.id}>
+                <img
+                  src={pillar.image}
+                  alt=""
+                  className="aspect-[16/10] w-full object-cover"
+                />
+                <h3 className="mt-4 text-[24px] leading-[1.15] font-light tracking-[-0.02em]">
+                  {pillar.title}
+                </h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-alabaster/80">
+                  {pillar.description}
                 </p>
               </article>
             ))}
           </div>
         </div>
-      </div>
+      )}
+
+      {/* Slanted edge that levels out as the next section arrives */}
+      <SlantedEdge still={prefersReducedMotion} />
     </section>
+  );
+}
+
+function SlantedEdge({ still }: { still: boolean }) {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end 0.35"],
+  });
+  const left = useTransform(scrollYProgress, [0, 1], [92, 0]);
+  const clipPath = useMotionTemplate`polygon(0 ${left}%, 100% 0, 100% 100%, 0 100%)`;
+  if (still) return null;
+  return (
+    <div
+      ref={ref}
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-x-0 bottom-0 z-40 h-[14vw] max-h-52"
+    >
+      <motion.div className="h-full w-full bg-canvas" style={{ clipPath }} />
+    </div>
   );
 }

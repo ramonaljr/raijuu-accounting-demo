@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { Instrument_Serif, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { Instrument_Serif, Geist } from "next/font/google";
 import { DemoSwitcher } from "@/components/demo-switcher";
+import { PageMotion } from "@/components/page-motion";
 import { BRAND } from "@/lib/aldergate-data";
 import "./globals.css";
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const geist = Geist({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
   variable: "--font-sans",
   display: "swap",
 });
@@ -16,13 +16,6 @@ const instrumentSerif = Instrument_Serif({
   weight: ["400"],
   style: ["normal", "italic"],
   variable: "--font-serif",
-  display: "swap",
-});
-
-const jetBrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-mono",
   display: "swap",
 });
 
@@ -43,10 +36,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${plusJakartaSans.variable} ${instrumentSerif.variable} ${jetBrainsMono.variable}`}
+      className={`${geist.variable} ${instrumentSerif.variable}`}
     >
       <body className="min-h-screen bg-canvas font-sans text-ink antialiased">
         {children}
+        <PageMotion />
         <DemoSwitcher />
       </body>
     </html>

@@ -66,7 +66,7 @@ function SegmentRow({
             <p className="font-mono text-[18px] leading-none font-medium tabular-nums text-sage">
               {segment.keyMetric.value}
             </p>
-            <p className="mt-1 text-[10px] uppercase tracking-[0.12em] text-white/75">
+            <p className="mt-1 text-[12px] uppercase tracking-[0.12em] text-white/75">
               {segment.keyMetric.label}
             </p>
           </div>
@@ -80,11 +80,11 @@ function SegmentRow({
         }`}
       >
         <div className="flex flex-wrap items-center gap-3">
-          <span className="font-mono text-[11px] font-medium tracking-[0.16em] text-forest-accent">
+          <span className="font-mono text-[12px] font-medium tracking-[0.16em] text-forest-accent">
             {segment.index}
           </span>
           <span className="h-[1px] w-6 bg-forest-accent/40" aria-hidden="true" />
-          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-ink">
+          <span className="font-mono text-[12px] uppercase tracking-[0.14em] text-muted-ink">
             {segment.eyebrow}
           </span>
         </div>
@@ -116,7 +116,7 @@ function SegmentRow({
           {segment.tags.map((tag) => (
             <span
               key={tag}
-              className="border border-line bg-pure px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-ink/80"
+              className="border border-line bg-pure px-3 py-1.5 font-mono text-[12px] uppercase tracking-[0.12em] text-ink/80"
             >
               {tag}
             </span>
@@ -138,7 +138,7 @@ export function ClientSegments() {
       >
         <div className="flex flex-col gap-5 border-b border-line pb-10 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-forest-accent">
+            <p className="font-mono text-[12px] uppercase tracking-[0.18em] text-forest-accent">
               Who We Serve
             </p>
             <h2
@@ -173,7 +173,7 @@ export function ClientSegments() {
         <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24 lg:px-10">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-xl">
-              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-forest-accent">
+              <p className="font-mono text-[12px] uppercase tracking-[0.18em] text-forest-accent">
                 Advisory Disciplines
               </p>
               <h2
@@ -200,7 +200,7 @@ export function ClientSegments() {
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-[11px] font-medium tracking-[0.16em] text-forest-accent">
+                    <span className="font-mono text-[12px] font-medium tracking-[0.16em] text-forest-accent">
                       {service.index}
                     </span>
                     <span className="h-1.5 w-1.5 rounded-full bg-forest-accent/40" aria-hidden="true" />
@@ -227,7 +227,7 @@ export function ClientSegments() {
                   </ul>
                 </div>
 
-                <p className="mt-6 border-t border-line-subtle pt-3.5 font-mono text-[10px] uppercase tracking-[0.13em] text-muted-ink">
+                <p className="mt-6 border-t border-line-subtle pt-3.5 font-mono text-[12px] uppercase tracking-[0.13em] text-muted-ink">
                   {service.cadence}
                 </p>
               </article>

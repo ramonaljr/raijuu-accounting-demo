@@ -118,7 +118,7 @@ export function TaxCalculator({ embedded = false }: { embedded?: boolean }) {
       {!embedded ? (
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-forest-accent">
+            <p className="font-mono text-[12px] uppercase tracking-[0.18em] text-forest-accent">
               Interactive Tax Estimator
             </p>
             <h2
@@ -152,7 +152,7 @@ export function TaxCalculator({ embedded = false }: { embedded?: boolean }) {
             <div className="space-y-9">
               {/* Entity Selector */}
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-ink">
+                <p className="font-mono text-[12px] uppercase tracking-[0.14em] text-muted-ink">
                   01 · Current Entity Structure
                 </p>
                 <div
@@ -179,7 +179,7 @@ export function TaxCalculator({ embedded = false }: { embedded?: boolean }) {
                           {option.label}
                         </span>
                         <span
-                          className={`mt-0.5 font-mono text-[10px] tracking-[0.06em] ${
+                          className={`mt-0.5 font-mono text-[12px] tracking-[0.06em] ${
                             selected ? "text-sage" : "text-muted-ink"
                           }`}
                         >
@@ -196,7 +196,7 @@ export function TaxCalculator({ embedded = false }: { embedded?: boolean }) {
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <label
                     htmlFor="aldergate-profit-slider"
-                    className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-ink"
+                    className="font-mono text-[12px] uppercase tracking-[0.14em] text-muted-ink"
                   >
                     02 · Annual Net Profit
                   </label>
@@ -221,7 +221,7 @@ export function TaxCalculator({ embedded = false }: { embedded?: boolean }) {
                       background: `linear-gradient(to right, #14392c ${progressPct}%, #d4dad6 ${progressPct}%)`,
                     }}
                   />
-                  <div className="mt-2.5 flex justify-between font-mono text-[11px] tabular-nums text-muted-ink">
+                  <div className="mt-2.5 flex justify-between font-mono text-[12px] tabular-nums text-muted-ink">
                     <span>$120k</span>
                     <span>$750k</span>
                     <span>$1.5M</span>
@@ -232,7 +232,7 @@ export function TaxCalculator({ embedded = false }: { embedded?: boolean }) {
 
               {/* 3 Strategy Toggles */}
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-ink">
+                <p className="font-mono text-[12px] uppercase tracking-[0.14em] text-muted-ink">
                   03 · Strategy Levers
                 </p>
                 <div className="mt-3.5 space-y-2.5">
@@ -295,7 +295,7 @@ export function TaxCalculator({ embedded = false }: { embedded?: boolean }) {
               </div>
             </div>
 
-            <p className="mt-6 border-t border-line pt-4 text-[11.5px] leading-relaxed text-muted-ink">
+            <p className="mt-6 border-t border-line pt-4 text-[12px] leading-relaxed text-muted-ink">
               {TAX_CALCULATOR_CONFIG.disclaimer}
             </p>
           </div>
@@ -304,10 +304,10 @@ export function TaxCalculator({ embedded = false }: { embedded?: boolean }) {
           <div className="flex flex-col justify-between border border-obsidian bg-obsidian p-7 text-alabaster sm:p-9 lg:col-span-5">
             <div>
               <div className="flex items-center justify-between border-b border-white/12 pb-4">
-                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-sage">
+                <span className="font-mono text-[12px] uppercase tracking-[0.18em] text-sage">
                   Modeled Upside
                 </span>
-                <span className="border border-sage/35 bg-forest/55 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-sage">
+                <span className="border border-sage/35 bg-forest/55 px-2.5 py-1 font-mono text-[12px] uppercase tracking-[0.12em] text-sage">
                   {result.recommendedTier}
                 </span>
               </div>
@@ -326,24 +326,24 @@ export function TaxCalculator({ embedded = false }: { embedded?: boolean }) {
 
               <div className="mt-7 grid grid-cols-2 gap-4 border-y border-white/12 py-5">
                 <div>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-inverse">
+                  <p className="font-mono text-[12px] uppercase tracking-[0.14em] text-muted-inverse">
                     Effective Rate Drop
                   </p>
                   <p className="mt-1.5 font-mono text-[22px] font-medium tabular-nums text-alabaster">
                     -{rateDropPts.toFixed(1)}%
                   </p>
-                  <p className="mt-0.5 font-mono text-[11px] tabular-nums text-white/55">
+                  <p className="mt-0.5 font-mono text-[12px] tabular-nums text-white/55">
                     {result.currentEffectiveRatePct}% → {result.optimizedEffectiveRatePct}%
                   </p>
                 </div>
                 <div>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-inverse">
+                  <p className="font-mono text-[12px] uppercase tracking-[0.14em] text-muted-inverse">
                     5-Year Impact (5.5%)
                   </p>
                   <p className="mt-1.5 font-mono text-[22px] font-medium tabular-nums text-sage">
                     <AnimatedDollar value={result.fiveYearCompoundedImpactUsd} />
                   </p>
-                  <p className="mt-0.5 font-mono text-[11px] text-white/55">
+                  <p className="mt-0.5 font-mono text-[12px] text-white/55">
                     Reinvested cash yield
                   </p>
                 </div>
@@ -400,7 +400,7 @@ export function TaxCalculator({ embedded = false }: { embedded?: boolean }) {
                   />
                 </Link>
               </ScrollcraftMagnet>
-              <p className="mt-3 text-center font-mono text-[10px] uppercase tracking-[0.12em] text-white/45">
+              <p className="mt-3 text-center font-mono text-[12px] uppercase tracking-[0.12em] text-white/45">
                 Pre-fills your profit &amp; entity inside the 4-step qualifier
               </p>
             </div>

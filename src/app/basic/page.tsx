@@ -61,7 +61,7 @@ export default function BasicPage() {
         <section className="border-b border-line bg-alabaster">
           <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-6">
-              <p className="inline-flex items-center gap-2 rounded-sm border border-line bg-pure px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-forest-accent">
+              <p className="inline-flex items-center gap-2 rounded-sm border border-line bg-pure px-3 py-1 font-mono text-[12px] uppercase tracking-[0.16em] text-forest-accent">
                 Basic Website Tier · {BRAND.serviceArea}
               </p>
 
@@ -94,7 +94,7 @@ export default function BasicPage() {
               <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-line pt-7 sm:grid-cols-4">
                 {BRAND.stats.map((stat) => (
                   <div key={stat.label}>
-                    <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-ink">
+                    <dt className="font-mono text-[12px] uppercase tracking-[0.12em] text-muted-ink">
                       {stat.label}
                     </dt>
                     <dd className="mt-1 font-mono text-xl font-semibold tabular-nums text-ink">
@@ -113,7 +113,7 @@ export default function BasicPage() {
                   className="aspect-[4/3] w-full object-cover"
                 />
               </div>
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 font-mono text-[10.5px] uppercase tracking-[0.12em] text-muted-ink">
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 font-mono text-[12px] uppercase tracking-[0.12em] text-muted-ink">
                 <span>Partner-Led Representation</span>
                 <span>Est. {BRAND.foundedYear}</span>
               </div>
@@ -125,7 +125,7 @@ export default function BasicPage() {
         <section id="services" className="border-b border-line bg-pure py-16 sm:py-20">
           <div className="mx-auto max-w-6xl px-5 sm:px-8">
             <div className="max-w-2xl">
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-forest-accent">
+              <p className="font-mono text-[12px] uppercase tracking-[0.16em] text-forest-accent">
                 Core Services
               </p>
               <h2 className="mt-2 font-serif text-3xl font-normal tracking-[-0.02em] text-ink sm:text-4xl">
@@ -148,7 +148,7 @@ export default function BasicPage() {
                     <span className="font-mono text-xs font-medium text-forest-accent">
                       {service.index}
                     </span>
-                    <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-ink">
+                    <span className="font-mono text-[12px] uppercase tracking-[0.12em] text-muted-ink">
                       {service.cadence}
                     </span>
                   </div>
@@ -185,7 +185,7 @@ export default function BasicPage() {
           <div className="mx-auto max-w-6xl px-5 sm:px-8">
             <div className="grid gap-10 lg:grid-cols-12">
               <div className="lg:col-span-4">
-                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-forest-accent">
+                <p className="font-mono text-[12px] uppercase tracking-[0.16em] text-forest-accent">
                   How We Work
                 </p>
                 <h2 className="mt-2 font-serif text-3xl font-normal tracking-[-0.02em] text-ink sm:text-4xl">
@@ -207,7 +207,7 @@ export default function BasicPage() {
                       <span className="font-mono text-sm font-semibold text-forest-accent">
                         Step {item.step}
                       </span>
-                      <span className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-muted-ink">
+                      <span className="font-mono text-[12px] uppercase tracking-[0.12em] text-muted-ink">
                         {item.duration}
                       </span>
                     </div>
@@ -219,7 +219,7 @@ export default function BasicPage() {
                       <p className="mt-1.5 text-sm leading-relaxed text-muted-ink">
                         {item.description}
                       </p>
-                      <p className="mt-2.5 font-mono text-[11px] text-forest-accent">
+                      <p className="mt-2.5 font-mono text-[12px] text-forest-accent">
                         Deliverable: {item.deliverable}
                       </p>
                     </div>
@@ -235,14 +235,14 @@ export default function BasicPage() {
           <div className="mx-auto max-w-6xl px-5 sm:px-8">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-forest-accent">
+                <p className="font-mono text-[12px] uppercase tracking-[0.16em] text-forest-accent">
                   Client Perspectives
                 </p>
                 <h2 className="mt-2 font-serif text-3xl font-normal tracking-[-0.02em] text-ink sm:text-4xl">
                   Trusted by founders &amp; operators
                 </h2>
               </div>
-              <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted-ink">
+              <span className="font-mono text-[12px] uppercase tracking-[0.12em] text-muted-ink">
                 Illustrative demo testimonials
               </span>
             </div>
@@ -267,7 +267,7 @@ export default function BasicPage() {
                           />
                         ))}
                       </div>
-                      <span className="rounded-sm bg-forest/8 px-2 py-0.5 font-mono text-[10px] font-medium text-forest-accent">
+                      <span className="rounded-sm bg-forest/8 px-2 py-0.5 font-mono text-[12px] font-medium text-forest-accent">
                         {review.savingsDelta}
                       </span>
                     </div>
@@ -302,7 +302,7 @@ export default function BasicPage() {
         <section id="contact" className="bg-stone/50 py-16 sm:py-20">
           <div className="mx-auto grid max-w-6xl gap-10 px-5 sm:px-8 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-forest-accent">
+              <p className="font-mono text-[12px] uppercase tracking-[0.16em] text-forest-accent">
                 Contact Desk
               </p>
               <h2 className="mt-2 font-serif text-3xl font-normal tracking-[-0.02em] text-ink sm:text-4xl">
@@ -350,7 +350,7 @@ export default function BasicPage() {
               </ul>
 
               <div className="mt-8 rounded-lg border border-line bg-pure p-5">
-                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-ink">
+                <p className="font-mono text-[12px] uppercase tracking-[0.14em] text-muted-ink">
                   Compare Demo Scope
                 </p>
                 <p className="mt-1.5 text-xs leading-relaxed text-muted-ink">

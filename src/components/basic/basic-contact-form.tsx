@@ -95,7 +95,7 @@ export function BasicContactForm() {
           <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
         </div>
 
-        <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.16em] text-forest-accent">
+        <p className="mt-5 font-mono text-[12px] uppercase tracking-[0.16em] text-forest-accent">
           Demo Consultation Request Received · {submittedAt}
         </p>
 
@@ -112,7 +112,7 @@ export function BasicContactForm() {
 
         <dl className="mt-6 grid gap-3 rounded-md border border-line bg-canvas p-4 text-sm sm:grid-cols-2">
           <div>
-            <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-ink">
+            <dt className="font-mono text-[12px] uppercase tracking-[0.14em] text-muted-ink">
               Work Email
             </dt>
             <dd className="mt-0.5 truncate font-medium text-ink">
@@ -120,7 +120,7 @@ export function BasicContactForm() {
             </dd>
           </div>
           <div>
-            <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-ink">
+            <dt className="font-mono text-[12px] uppercase tracking-[0.14em] text-muted-ink">
               Phone
             </dt>
             <dd className="mt-0.5 font-mono text-[13px] font-medium tabular-nums text-ink">
@@ -157,7 +157,7 @@ export function BasicContactForm() {
         <h3 className="font-serif text-2xl font-normal tracking-[-0.015em] text-ink">
           Request a consultation
         </h3>
-        <span className="rounded-sm border border-line bg-canvas px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-muted-ink">
+        <span className="rounded-sm border border-line bg-canvas px-2.5 py-1 font-mono text-[12px] uppercase tracking-[0.12em] text-muted-ink">
           Demo Form
         </span>
       </div>

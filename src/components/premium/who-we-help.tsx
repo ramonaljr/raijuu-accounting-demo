@@ -87,16 +87,16 @@ export function WhoWeHelp() {
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
         {/* Centered section heading matching Bridgeway */}
         <div className="mx-auto max-w-3xl text-center">
-          <p className="font-mono text-[10px] tracking-[0.2em] uppercase text-muted-ink">
+          <p className="font-mono text-[12px] tracking-[0.2em] uppercase text-muted-ink">
             Who We Help
           </p>
           <h2
             id="who-we-help-heading"
-            className="mt-4 text-balance text-[clamp(1.85rem,3.6vw,3rem)] leading-[1.16] font-normal tracking-[-0.025em] text-ink"
+            className="mt-4 text-balance text-[clamp(1.95rem,3.7vw,3.3rem)] leading-[1.08] font-light tracking-[-0.025em] text-ink"
           >
-            We work with businesses that value{" "}
+            Good records make{" "}
             <span className="font-serif text-[1.1em] font-normal italic text-ink">
-              clarity, structure, and long-term stability.
+              every other decision easier.
             </span>
           </h2>
         </div>
@@ -127,9 +127,9 @@ export function WhoWeHelp() {
             <div className="md:col-span-6" aria-hidden="true" />
             <div className="md:col-span-6">
               <p className="max-w-md text-[clamp(1.55rem,2.7vw,2.2rem)] leading-[1.2] font-normal tracking-[-0.02em] text-alabaster">
-                See how we support businesses at every{" "}
+                Find out what a better setup{" "}
                 <span className="font-serif text-[1.1em] font-normal italic text-alabaster">
-                  stage of development.
+                  could save you.
                 </span>
               </p>
 
@@ -181,14 +181,14 @@ export function WhoWeHelp() {
               className="overflow-hidden border-x border-b border-line bg-pure"
             >
               <div className="flex items-center justify-between border-b border-line bg-canvas px-6 py-3.5 sm:px-8">
-                <span className="font-mono text-[10.5px] tracking-[0.18em] uppercase text-forest-accent">
+                <span className="font-mono text-[12px] tracking-[0.18em] uppercase text-forest-accent">
                   Interactive Sheet · Tax &amp; Entity Savings Estimator
                 </span>
                 <button
                   type="button"
                   onClick={() => setCalculatorOpen(false)}
                   aria-label="Close tax estimator"
-                  className="inline-flex items-center gap-1.5 font-mono text-[10.5px] tracking-[0.14em] uppercase text-muted-ink transition-colors hover:text-ink"
+                  className="inline-flex items-center gap-1.5 font-mono text-[12px] tracking-[0.14em] uppercase text-muted-ink transition-colors hover:text-ink"
                 >
                   <span>Close</span>
                   <X className="h-3.5 w-3.5" aria-hidden="true" />

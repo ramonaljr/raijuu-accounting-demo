@@ -64,8 +64,8 @@ export function PremiumNav() {
           </Link>
 
           {/* Center: Bridgeway minimalist single-line thesis note */}
-          <p className="hidden max-w-xl truncate text-center text-[11.5px] leading-snug tracking-[0.01em] text-alabaster/78 md:block">
-            We help businesses navigate taxes, accounting, and compliance with confidence
+          <p className="hidden max-w-xl truncate text-center text-[12px] leading-snug tracking-[0.01em] text-alabaster/78 md:block">
+            Books closed by day five, taxes planned all year
           </p>
 
           {/* Right: Minimalist 2-line architectural menu trigger */}
@@ -131,7 +131,7 @@ export function PremiumNav() {
                   </button>
                 </div>
 
-                <p className="mt-8 font-mono text-[10px] uppercase tracking-[0.2em] text-sage/80">
+                <p className="mt-8 font-mono text-[12px] uppercase tracking-[0.2em] text-sage/80">
                   Index
                 </p>
 
@@ -149,7 +149,7 @@ export function PremiumNav() {
                       className="flex items-baseline justify-between border-b border-white/10 py-3.5 font-serif text-[28px] leading-tight text-alabaster transition-colors hover:text-sage"
                     >
                       <span>{item.label}</span>
-                      <span className="font-mono text-[11px] text-white/40">
+                      <span className="font-mono text-[12px] text-white/40">
                         {item.index}
                       </span>
                     </a>
@@ -166,7 +166,7 @@ export function PremiumNav() {
                 </nav>
 
                 <div className="mt-8 space-y-2 border-t border-white/10 pt-6 text-xs">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/45">
+                  <p className="font-mono text-[12px] uppercase tracking-[0.18em] text-white/45">
                     Demo Editions
                   </p>
                   <div className="flex flex-wrap gap-3 pt-1">
@@ -191,7 +191,7 @@ export function PremiumNav() {
               <div className="border-t border-white/10 pt-5 text-xs">
                 <p className="font-mono tabular-nums text-alabaster">{BRAND.phone}</p>
                 <p className="mt-1 text-muted-inverse">{BRAND.email}</p>
-                <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-white/40">
+                <p className="mt-2 font-mono text-[12px] uppercase tracking-[0.14em] text-white/40">
                   {BRAND.serviceArea} · Concept Demo
                 </p>
               </div>

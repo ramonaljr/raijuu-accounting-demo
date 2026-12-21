@@ -37,10 +37,10 @@ function ApproachRow({ step }: { step: ApproachStep }) {
       <div className="lg:col-span-6">
         <div className="flex flex-col justify-between gap-10 lg:sticky lg:top-28 lg:min-h-[380px] lg:gap-16">
           <div>
-            <p className="font-mono text-[11px] font-medium tracking-[0.14em] text-muted-ink/75">
+            <p className="font-mono text-[12px] font-medium tracking-[0.14em] text-muted-ink/75">
               {step.step}
             </p>
-            <h3 className="mt-2 max-w-xs text-[clamp(1.75rem,2.7vw,2.4rem)] leading-[1.14] font-normal tracking-[-0.02em] text-ink">
+            <h3 className="mt-2 max-w-xs text-[clamp(1.75rem,2.7vw,2.4rem)] leading-[1.14] font-light tracking-[-0.02em] text-ink">
               {step.title}
             </h3>
           </div>
@@ -111,11 +111,11 @@ export function AdvisoryProcess() {
       <div className="mx-auto max-w-[1440px] px-5 pt-4 pb-20 sm:px-8 sm:pb-28 lg:px-10">
         <h2
           id="approach-heading"
-          className="max-w-md text-[clamp(2rem,3.6vw,3.15rem)] leading-[1.08] font-normal tracking-[-0.025em] text-ink"
+          className="max-w-md text-[clamp(2rem,3.6vw,3.15rem)] leading-[1.08] font-light tracking-[-0.025em] text-ink"
         >
-          A clear, structured{" "}
+          How a year
           <span className="block font-serif text-[1.12em] font-normal italic text-ink">
-            approach
+            with us runs
           </span>
         </h2>
 

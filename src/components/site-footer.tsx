@@ -37,7 +37,7 @@ export function SiteFooter({ tone = "dark" }: SiteFooterProps) {
                   <AldergateLogo tone="dark" size="xl" />
                 </Link>
                 <p className="mt-4 max-w-xs text-[12px] leading-relaxed text-muted-ink">
-                  Professional tax, accounting, and advisory services for businesses seeking clarity, compliance, and long-term stability.
+                  Year-round tax and bookkeeping for companies run by their owners.
                 </p>
               </div>
             </div>
@@ -45,7 +45,7 @@ export function SiteFooter({ tone = "dark" }: SiteFooterProps) {
             {/* Right: COMPANY & OUR SERVICES + stacked Social / Contacts / Address */}
             <div className="grid grid-cols-2 gap-10 lg:col-span-6">
               <div>
-                <h3 className="font-mono text-[9.5px] tracking-[0.18em] uppercase text-muted-ink">
+                <h3 className="font-mono text-[12px] tracking-[0.18em] uppercase text-muted-ink">
                   Company
                 </h3>
                 <ul className="mt-3.5 space-y-1.5 text-[22px] leading-[1.3] font-normal tracking-[-0.02em] text-ink sm:text-[25px]">
@@ -73,7 +73,7 @@ export function SiteFooter({ tone = "dark" }: SiteFooterProps) {
 
                 <div className="mt-12 space-y-7 text-[12px]">
                   <div>
-                    <h4 className="font-mono text-[9.5px] tracking-[0.18em] uppercase text-muted-ink">
+                    <h4 className="font-mono text-[12px] tracking-[0.18em] uppercase text-muted-ink">
                       Social
                     </h4>
                     <ul className="mt-2.5 space-y-1 text-ink/85">
@@ -84,7 +84,7 @@ export function SiteFooter({ tone = "dark" }: SiteFooterProps) {
                   </div>
 
                   <div>
-                    <h4 className="font-mono text-[9.5px] tracking-[0.18em] uppercase text-muted-ink">
+                    <h4 className="font-mono text-[12px] tracking-[0.18em] uppercase text-muted-ink">
                       Contacts
                     </h4>
                     <ul className="mt-2.5 space-y-1 text-ink/85">
@@ -94,7 +94,7 @@ export function SiteFooter({ tone = "dark" }: SiteFooterProps) {
                   </div>
 
                   <div>
-                    <h4 className="font-mono text-[9.5px] tracking-[0.18em] uppercase text-muted-ink">
+                    <h4 className="font-mono text-[12px] tracking-[0.18em] uppercase text-muted-ink">
                       Office
                     </h4>
                     <p className="mt-2.5 leading-relaxed text-ink/85">
@@ -114,7 +114,7 @@ export function SiteFooter({ tone = "dark" }: SiteFooterProps) {
               </div>
 
               <div>
-                <h3 className="font-mono text-[9.5px] tracking-[0.18em] uppercase text-muted-ink">
+                <h3 className="font-mono text-[12px] tracking-[0.18em] uppercase text-muted-ink">
                   Our Services
                 </h3>
                 <ul className="mt-3.5 space-y-1.5 text-[22px] leading-[1.3] font-normal tracking-[-0.02em] text-ink sm:text-[25px]">
@@ -177,7 +177,7 @@ export function SiteFooter({ tone = "dark" }: SiteFooterProps) {
               )}
             </div>
 
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] text-muted-ink lg:col-span-6 lg:justify-between">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[12px] text-muted-ink lg:col-span-6 lg:justify-between">
               <p>{BRAND.disclosure}</p>
               <div className="flex items-center gap-4">
                 <Link href="/basic" className="transition-colors hover:text-ink">
@@ -246,14 +246,14 @@ export function SiteFooter({ tone = "dark" }: SiteFooterProps) {
               </form>
             )}
 
-            <p className="mt-3 font-mono text-[11px] tracking-[0.06em] text-white/45">
+            <p className="mt-3 font-mono text-[12px] tracking-[0.06em] text-white/45">
               {BRAND.serviceArea} · Simulated demo form
             </p>
           </div>
 
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7 lg:pl-10">
             <div>
-              <h3 className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-sage/80">
+              <h3 className="font-mono text-[12px] font-medium uppercase tracking-[0.16em] text-sage/80">
                 Practice
               </h3>
               <ul className="mt-4 space-y-3 text-sm">
@@ -276,7 +276,7 @@ export function SiteFooter({ tone = "dark" }: SiteFooterProps) {
             </div>
 
             <div>
-              <h3 className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-sage/80">
+              <h3 className="font-mono text-[12px] font-medium uppercase tracking-[0.16em] text-sage/80">
                 Demo Tiers
               </h3>
               <ul className="mt-4 space-y-3 text-sm">
@@ -299,7 +299,7 @@ export function SiteFooter({ tone = "dark" }: SiteFooterProps) {
             </div>
 
             <div className="col-span-2 sm:col-span-1">
-              <h3 className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-sage/80">
+              <h3 className="font-mono text-[12px] font-medium uppercase tracking-[0.16em] text-sage/80">
                 Offices (Demo)
               </h3>
               <ul className="mt-4 space-y-3 text-sm text-white/75">

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion, useScroll, useTransform } from "motion/react";
 import { ArrowDown } from "lucide-react";
 import { MEDIA } from "@/lib/aldergate-data";
+import { HeadlineReveal } from "@/components/premium/headline-reveal";
 import { ScrollcraftMagnet } from "@/components/premium/scrollcraft-primitives";
 import { useSafeReducedMotion } from "@/components/premium/premium-shell";
 
@@ -28,7 +29,7 @@ export function HeroAdvisory() {
       id="hero"
       className="relative flex min-h-[100svh] flex-col justify-between overflow-x-clip overflow-y-clip bg-obsidian pt-24 pb-24 text-alabaster sm:pt-28 sm:pb-24"
     >
-      {/* Plane 0: Real misty architectural skyline looping video with deep pine-obsidian grade */}
+      {/* Plane 0: Tokyo skyline time-lapse (Mixkit 4309, Mixkit Free License) */}
       <motion.div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 will-change-transform"
@@ -38,7 +39,7 @@ export function HeroAdvisory() {
           <img
             src={MEDIA.HERO_POSTER}
             alt=""
-            className="h-full w-full object-cover object-center opacity-70 saturate-[0.45] contrast-[1.06]"
+            className="h-full w-full object-cover object-center saturate-[0.92]"
           />
         ) : (
           <video
@@ -49,7 +50,7 @@ export function HeroAdvisory() {
             preload="auto"
             poster={MEDIA.HERO_POSTER}
             src={MEDIA.HERO_VIDEO}
-            className="h-full w-full object-cover object-center opacity-72 saturate-[0.45] contrast-[1.06]"
+            className="h-full w-full object-cover object-center saturate-[0.92]"
           />
         )}
 
@@ -58,14 +59,14 @@ export function HeroAdvisory() {
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, rgba(14,28,24,0.68) 0%, rgba(16,38,31,0.50) 40%, rgba(10,24,19,0.72) 76%, rgba(6,17,13,0.96) 100%)",
+              "linear-gradient(180deg, rgba(8,30,28,0.42) 0%, rgba(10,38,32,0.34) 45%, rgba(8,30,24,0.6) 72%, rgba(6,17,13,0.88) 100%)",
           }}
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(ellipse 75% 60% at 50% 45%, rgba(25,71,55,0.28) 0%, rgba(8,21,16,0.22) 55%, rgba(6,17,13,0.68) 100%)",
+              "radial-gradient(ellipse 75% 60% at 50% 45%, rgba(6,24,20,0.34) 0%, rgba(8,28,23,0.1) 62%, rgba(6,17,13,0) 100%)",
           }}
         />
       </motion.div>
@@ -90,30 +91,17 @@ export function HeroAdvisory() {
               ? { duration: 0 }
               : { duration: 0.7, ease: [0.22, 1, 0.36, 1] }
           }
-          className="font-mono text-[10.5px] tracking-[0.22em] uppercase text-alabaster/72 sm:text-[11px]"
+          className="font-mono text-[12px] tracking-[0.22em] uppercase text-alabaster/72 sm:text-[12px]"
         >
-          Strategic Financial Advisory
+          CPA &amp; advisory firm
         </motion.p>
 
-        <motion.h1
-          initial={
-            prefersReducedMotion
-              ? false
-              : { opacity: 0, y: 18, filter: "blur(6px)" }
-          }
-          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-          transition={
-            prefersReducedMotion
-              ? { duration: 0 }
-              : { duration: 0.9, delay: 0.1, ease: [0.22, 1, 0.36, 1] }
-          }
-          className="mt-4 text-balance text-[clamp(2.45rem,5.9vw,4.95rem)] leading-[1.06] font-normal tracking-[-0.025em] text-alabaster"
-        >
-          Tax, Accounting &amp; Advisory{" "}
-          <span className="mt-1 block font-serif text-[1.12em] leading-[1.0] font-normal italic tracking-[-0.01em] text-alabaster">
-            for Growing Businesses
+        <h1 className="mt-4 text-[clamp(2.6rem,5.4vw,4.75rem)] leading-[1.02] font-light tracking-[-0.045em] text-alabaster">
+          <HeadlineReveal text="Accounting that keeps up" by="letter" y={10} blur={10} stagger={0.018} />
+          <span className="mt-1 block font-serif text-[1.1em] leading-[1.02] font-normal italic tracking-[-0.02em]">
+            <HeadlineReveal text="with the way you grow" by="letter" y={10} blur={10} stagger={0.018} delay={0.4} />
           </span>
-        </motion.h1>
+        </h1>
 
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
@@ -146,12 +134,12 @@ export function HeroAdvisory() {
         className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col items-start justify-between gap-4 px-5 sm:flex-row sm:items-end sm:px-8 lg:px-12"
       >
         <div className="sm:ml-[48%] lg:ml-[50%]">
-          <p className="max-w-xs text-[12.5px] leading-relaxed text-alabaster/76">
-            Trusted by small and mid-sized businesses across multiple industries.
+          <p className="max-w-xs text-[15px] leading-relaxed text-alabaster">
+            Year-round tax and bookkeeping for companies run by their owners.
           </p>
           <a
             href="#services"
-            className="mt-4 inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.18em] uppercase text-alabaster/70 transition-colors hover:text-alabaster"
+            className="mt-4 inline-flex items-center gap-2 font-mono text-[12px] tracking-[0.18em] uppercase text-alabaster/90 transition-colors hover:text-alabaster"
           >
             <span>Scroll to explore</span>
             <ArrowDown className="h-3 w-3" aria-hidden="true" />

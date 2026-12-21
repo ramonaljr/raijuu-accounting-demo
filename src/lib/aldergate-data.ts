@@ -32,10 +32,11 @@ export const BRAND = {
 export const BASE_PATH = "/accounting-demo";
 
 export const MEDIA = {
-  HERO_VIDEO: `${BASE_PATH}/media/hero-skyline.mp4`,
-  HERO_POSTER: `${BASE_PATH}/media/hero-skyline-poster.jpg`,
+  HERO_VIDEO: `${BASE_PATH}/media/hero-tokyo.mp4`,
+  HERO_POSTER: `${BASE_PATH}/media/hero-tokyo-poster.jpg`,
   PROCESS_VIDEO: `${BASE_PATH}/media/process-office.mp4`,
   PROCESS_POSTER: `${BASE_PATH}/media/process-office-poster.jpg`,
+  PARTNER_TABLE: `${BASE_PATH}/media/partner-table.jpg`,
   HERO_ARCHITECTURE: `${BASE_PATH}/media/hero-architecture.jpg`,
   BOARDROOM_TEAM: `${BASE_PATH}/media/boardroom-team.jpg`,
   ADVISOR_MEETING: `${BASE_PATH}/media/advisor-meeting.jpg`,
@@ -56,18 +57,20 @@ export interface ServiceCategory {
   summary: string;
   cadence: string;
   deliverables: string[];
+  image: MediaAssetPath;
 }
 
 export const SERVICE_CATEGORIES: ServiceCategory[] = [
   {
     id: "core-services",
-    eyebrow: "Core Services",
+    image: MEDIA.ADVISOR_MEETING,
+    eyebrow: "Every month",
     items: [
-      "Tax Services",
-      "Accounting & Bookkeeping",
-      "Payroll & Compliance",
+      "Business Tax Returns",
+      "Bookkeeping & Monthly Close",
+      "Payroll & Filings",
     ],
-    ctaLabel: "Explore Core Services",
+    ctaLabel: "What's included monthly",
     summary:
       "Partner-reviewed filings, clean Day-5 accrual ledgers, and disciplined payroll governance designed to eliminate year-end surprises.",
     cadence: "Monthly close + quarterly tax projections",
@@ -80,12 +83,13 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
   },
   {
     id: "specialized-services",
-    eyebrow: "Specialized Services",
+    image: MEDIA.BOARDROOM_TEAM,
+    eyebrow: "When things change",
     items: [
-      "Audit & Regulatory Compliance",
-      "Legal & Business Structuring",
+      "Audit Preparation",
+      "Entity Setup & Restructuring",
     ],
-    ctaLabel: "Explore Specialized Services",
+    ctaLabel: "What's included in a project",
     summary:
       "Proactive entity architecture, audit readiness workpapers, and regulatory defense for complex multi-entity operating groups.",
     cadence: "Project blueprint + ongoing partner oversight",
@@ -98,12 +102,13 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
   },
   {
     id: "international-advisory",
-    eyebrow: "International & Advisory",
+    image: MEDIA.HERO_POSTER,
+    eyebrow: "When you grow",
     items: [
-      "International Tax Services",
-      "Mergers & Acquisitions Support",
+      "Cross-Border Tax",
+      "Buying or Selling a Company",
     ],
-    ctaLabel: "Explore International & Advisory",
+    ctaLabel: "What's included in advisory",
     summary:
       "Cross-border structuring, treaty planning, and fractional CFO leadership guiding founders through expansion, raises, and exits.",
     cadence: "Embedded CFO rhythm + quarterly board reviews",
@@ -131,33 +136,33 @@ export interface WhoWeHelpRow {
 export const WHO_WE_HELP_ROWS: WhoWeHelpRow[] = [
   {
     id: "smbs",
-    title: "Small & Mid-Sized Businesses",
+    title: "Established local companies",
     description:
-      "Practical tax and accounting support designed to help established businesses stay compliant and operate with confidence.",
+      "You have payroll, inventory and a lender asking for statements. We keep the books current so you can answer in minutes.",
     image: MEDIA.ADVISOR_MEETING,
     imageAlt: "Aldergate advisors reviewing corporate tax schedules and financial statements",
   },
   {
     id: "startups",
-    title: "Early-Stage Startups & Founders",
+    title: "Founders in their first years",
     description:
-      "Clear financial guidance for founders building new ventures, from business setup to early-stage tax planning and investor reporting.",
+      "Choose the right entity, claim the credits you are owed and walk into investor meetings with clean numbers.",
     image: MEDIA.FOUNDERS_TABLE,
     imageAlt: "Startup founders collaborating over financial models at an oak conference table",
   },
   {
     id: "independents",
-    title: "Freelancers & Independent Professionals",
+    title: "Consultants and solo practices",
     description:
-      "Simple, reliable accounting and tax support tailored for self-employed professionals managing their own business activities.",
+      "Quarterly estimates worked out for you, deductions tracked as you go and one person to call when a letter arrives.",
     image: MEDIA.BOARDROOM_TEAM,
     imageAlt: "Independent advisor reviewing bookkeeping software inside a bright office",
   },
   {
     id: "international",
-    title: "International Companies Operating Locally",
+    title: "Overseas groups opening in the US",
     description:
-      "Specialized support for international businesses navigating local tax regulations, compliance requirements, and operational structures.",
+      "We register the entity, set up payroll and coordinate with your home-country accountants from the first hire.",
     image: MEDIA.HERO_ARCHITECTURE,
     imageAlt: "Modern glass financial district skyscrapers rising into overcast skies",
   },
@@ -180,9 +185,9 @@ export interface ApproachStep {
 export const APPROACH_STEPS: ApproachStep[] = [
   {
     step: "01",
-    title: "Understand your business",
+    title: "We read the last two years",
     description:
-      "We take the time to understand your structure, objectives, and regulatory obligations. By gaining a clear picture of how your business operates, we can identify risks, opportunities, and areas for improvement before recommending any course of action.",
+      "Past returns, ledgers, payroll and any open notices. You get a short list of what is costing you money, what is at risk and what is already working.",
     mediaType: "video",
     mediaSrc: MEDIA.PROCESS_VIDEO,
     posterSrc: MEDIA.PROCESS_POSTER,
@@ -190,18 +195,18 @@ export const APPROACH_STEPS: ApproachStep[] = [
   },
   {
     step: "02",
-    title: "Provide clear guidance",
+    title: "You get a written plan",
     description:
-      "We translate complex financial and regulatory matters into straightforward, practical advice. Our recommendations are clearly explained, actionable, and aligned with your business goals — without unnecessary jargon or ambiguity.",
+      "One document covers entity, owner pay, deadlines and expected tax for the year. Your partner walks you through it line by line before anything is filed.",
     mediaType: "image",
     mediaSrc: MEDIA.ADVISOR_MEETING,
     mediaAlt: "Senior accountants walking through a modeled annual tax strategy memo",
   },
   {
     step: "03",
-    title: "Ongoing support",
+    title: "We stay on it all year",
     description:
-      "Our relationship does not end with a single engagement. We remain available to provide continued guidance, monitor compliance, and adapt strategies as your business evolves and new challenges arise.",
+      "Books close by the fifth business day. Every quarter we check the plan against real results and adjust it while there is still time to act.",
     mediaType: "image",
     mediaSrc: MEDIA.EXECUTIVE_OFFICE,
     mediaAlt: "Architectural glass-walled partner office overlooking quiet trees",
@@ -233,40 +238,35 @@ export const CLIENT_EMBLEMS: ClientEmblem[] = [
 
 export interface LensPillar {
   id: string;
-  index: string;
   title: string;
-  shortLabel: string;
   description: string;
-  metric: string;
+  image: MediaAssetPath;
 }
 
 export const LENS_PILLARS: LensPillar[] = [
   {
-    id: "certified-cpas",
-    index: "01",
-    title: "Certified & Licensed CPAs",
-    shortLabel: "Licensed CPAs",
-    description:
-      "Every engagement is led by a licensed partner with Big Four tax and audit pedigree—never handed off to unreviewed offshore queues.",
-    metric: "100% partner-reviewed filings",
+    id: "licensed",
+    title: "A licensed CPA on every file",
+    description: "The person who signs your return is the person you talk to all year.",
+    image: MEDIA.PARTNER_TABLE,
   },
   {
-    id: "proactive-structuring",
-    index: "02",
-    title: "Proactive Entity Structuring",
-    shortLabel: "Entity Strategy",
-    description:
-      "We model S-Corp elections, holding structures, cash-balance plans, and R&D credits in Q2—not in April after the window has closed.",
-    metric: "Avg. 4.8% effective rate reduction",
+    id: "owner-led",
+    title: "Made for owner-led firms",
+    description: "Built around teams of five to two hundred, where every dollar has a job.",
+    image: MEDIA.FOUNDERS_TABLE,
   },
   {
-    id: "five-day-close",
-    index: "03",
-    title: "5-Day Monthly Close",
-    shortLabel: "5-Day Close",
-    description:
-      "Automated bank feeds, accrual tie-outs, and variance narratives delivered by the fifth business day so leadership decides on live margins.",
-    metric: "Day-5 executive close SLA",
+    id: "every-state",
+    title: "One plan across every state",
+    description: "Remote staff, new offices and overseas parents handled in a single calendar.",
+    image: MEDIA.HERO_ARCHITECTURE,
+  },
+  {
+    id: "plain-answers",
+    title: "Answers you can use today",
+    description: "Short memos with the number, the deadline and what to do next.",
+    image: MEDIA.EXECUTIVE_OFFICE,
   },
 ];
 
@@ -377,7 +377,7 @@ export const SERVICES_ADVISORY: AdvisoryService[] = [
     title: "Fractional CFO & FP&A",
     tagline: "Board-grade forecasting without a full-time salary",
     description:
-      "Senior financial leadership embedded inside your Slack and board rhythm—translating unit economics, hiring trade-offs, and capital raises into decisive operating plans.",
+      "Senior financial leadership embedded inside your Slack and board rhythm, translating unit economics, hiring trade-offs, and capital raises into decisive operating plans.",
     deliverables: [
       "13-week cash flow & 24-month rolling forecast",
       "Unit economics, cohort margin & pricing diagnostics",
@@ -493,7 +493,7 @@ export const BRIEFING_POSTS: BriefingPost[] = [
     readTime: "4 min read",
     title: "When an S-Corp Election Actually Pays Off (and When It Costs You)",
     excerpt:
-      "Self-employment tax savings look obvious on a napkin—until reasonable compensation, state franchise fees, and QBI caps enter the formula.",
+      "Self-employment tax savings look obvious on a napkin, until reasonable compensation, state franchise fees, and QBI caps enter the formula.",
     keyTakeaway:
       "For single-member LLCs operating below $110k in net profit, extra payroll and state filing fees often erode the SE-tax savings. Above $160k, a properly calibrated S-Corp typically yields $9k–$28k in annual cash savings.",
     author: "Arthur Pendelton, CPA",
@@ -504,7 +504,7 @@ export const BRIEFING_POSTS: BriefingPost[] = [
     body: [
       "Too many business owners elect S-Corp status the moment net income crosses $60,000 based on generic social media rules of thumb. Once you layer in formal W-2 payroll software, unemployment taxes, separate Form 1120-S preparation, and state-level entity fees in places like California or New York City, the break-even point shifts meaningfully higher.",
       "The decisive variable is reasonable compensation: the salary the business must pay its working owner before taking tax-advantaged shareholder distributions. Aggressive underpayment invites IRS reclassification audits, while overpaying neutralizes the self-employment tax benefit and compresses the 20% Section 199A QBI deduction on some service businesses.",
-      "At Aldergate, we model three simultaneous scenarios each spring—LLC baseline, S-Corp with defensible compensation benchmarking, and S-Corp paired with a Solo 401(k) or Cash Balance Plan—so clients see net cash kept after every administrative and state tax cost before filing Form 2553.",
+      "At Aldergate, we model three simultaneous scenarios each spring, LLC baseline, S-Corp with defensible compensation benchmarking, and S-Corp paired with a Solo 401(k) or Cash Balance Plan, so clients see net cash kept after every administrative and state tax cost before filing Form 2553.",
     ],
   },
   {
@@ -537,7 +537,7 @@ export const BRIEFING_POSTS: BriefingPost[] = [
     excerpt:
       "Remote leadership teams and multi-state LLCs frequently leave thousands on the table by missing state PTET election deadlines.",
     keyTakeaway:
-      "Pairing state Pass-Through Entity Tax (PTET) elections with disciplined resident credit tracking restores deductibility above the federal SALT cap—provided estimated vouchers are paid before December 31.",
+      "Pairing state Pass-Through Entity Tax (PTET) elections with disciplined resident credit tracking restores deductibility above the federal SALT cap, provided estimated vouchers are paid before December 31.",
     author: "Marcus Sterling, JD, CPA",
     authorRole: "Director, State & Local Tax",
     avatar: MEDIA.AVATAR_3,
@@ -545,7 +545,7 @@ export const BRIEFING_POSTS: BriefingPost[] = [
     coverAlt: "Modern glass financial district skyscrapers reflecting overcast daylight",
     body: [
       "More than thirty-five states now offer elective Pass-Through Entity Tax regimes designed to let partnerships and S-Corporations pay state income taxes at the entity level, preserving a full federal business deduction. Yet many firms treat the election as an isolated state check-box rather than a coordinated multi-state calculation.",
-      "Complications emerge quickly when partners live in different states or when an operating entity earns revenue across jurisdictions with inconsistent credit reciprocity. Paying entity-level tax in the wrong state—or missing the statutory cash-basis payment cutoff—can temporarily double-tax distributions across calendar years.",
+      "Complications emerge quickly when partners live in different states or when an operating entity earns revenue across jurisdictions with inconsistent credit reciprocity. Paying entity-level tax in the wrong state, or missing the statutory cash-basis payment cutoff, can temporarily double-tax distributions across calendar years.",
       "Our compliance calendar locks PTET modeling into Q3 and Q4 cash-flow reviews. Each partner receives a unified summary showing federal savings, state credit offsets, and exact voucher dates so liquidity stays predictable into Q1.",
     ],
   },
@@ -628,7 +628,7 @@ export const FAQS: FaqItem[] = [
     id: "faq-demo",
     question: "Is Aldergate Advisory a real CPA firm?",
     answer:
-      "No — Aldergate Advisory is a fictional brand created as a Concept Demo by Raijuu AI & Ramon Vallejera Jr. All names, license numbers (#DEMO-NY-88412), savings metrics, client reviews, and lead pipelines are illustrative examples designed to showcase a modern advisory website, interactive tax estimator, and qualification CRM.",
+      "No, Aldergate Advisory is a fictional brand created as a Concept Demo by Raijuu AI & Ramon Vallejera Jr. All names, license numbers (#DEMO-NY-88412), savings metrics, client reviews, and lead pipelines are illustrative examples designed to showcase a modern advisory website, interactive tax estimator, and qualification CRM.",
   },
   {
     id: "faq-scope",
@@ -652,7 +652,7 @@ export const FAQS: FaqItem[] = [
     id: "faq-systems",
     question: "Which accounting, payroll, and banking platforms do you support?",
     answer:
-      "We natively support QuickBooks Online, Xero, NetSuite (for Series B+), Gusto, Rippling, Stripe, Ramp, Brex, and Mercury—maintaining automated feed hygiene and documented journal controls.",
+      "We natively support QuickBooks Online, Xero, NetSuite (for Series B+), Gusto, Rippling, Stripe, Ramp, Brex, and Mercury, maintaining automated feed hygiene and documented journal controls.",
   },
   {
     id: "faq-states",

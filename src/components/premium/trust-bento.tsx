@@ -33,7 +33,7 @@ export function TrustBento() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-sage">
+            <p className="font-mono text-[12px] uppercase tracking-[0.18em] text-sage">
               Infrastructure &amp; Control
             </p>
             <h2
@@ -57,14 +57,14 @@ export function TrustBento() {
           >
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-sage">
+                <p className="font-mono text-[12px] uppercase tracking-[0.18em] text-sage">
                   Rolling Treasury Forecast
                 </p>
                 <h3 className="mt-2 font-serif text-[28px] leading-tight text-alabaster sm:text-[32px]">
                   Cashflow Runway Visibility
                 </h3>
               </div>
-              <div className="border border-sage/30 bg-forest/45 px-3 py-1.5 font-mono text-[11px] tabular-nums text-sage">
+              <div className="border border-sage/30 bg-forest/45 px-3 py-1.5 font-mono text-[12px] tabular-nums text-sage">
                 +4.6 mo buffer
               </div>
             </div>
@@ -130,7 +130,7 @@ export function TrustBento() {
                 <circle cx="600" cy="34" r="4.5" fill="#89bfa9" />
               </svg>
 
-              <div className="mt-2 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.12em] text-white/50">
+              <div className="mt-2 flex items-center justify-between font-mono text-[12px] uppercase tracking-[0.12em] text-white/50">
                 <span>Q1</span>
                 <span>Q2</span>
                 <span>Q3</span>
@@ -160,14 +160,14 @@ export function TrustBento() {
             className="flex flex-col justify-between border border-white/12 bg-obsidian-elevated p-7 sm:p-8 lg:col-span-5"
           >
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-sage">
+              <p className="font-mono text-[12px] uppercase tracking-[0.18em] text-sage">
                 Monthly Close SLA
               </p>
               <div className="mt-2 flex items-baseline gap-2.5">
                 <span className="font-serif text-[48px] leading-none text-alabaster">
                   5-Day
                 </span>
-                <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted-inverse">
+                <span className="font-mono text-[12px] uppercase tracking-[0.12em] text-muted-inverse">
                   Median Close
                 </span>
               </div>
@@ -176,7 +176,7 @@ export function TrustBento() {
                 {CLOSE_SLA_DAYS.map((row) => (
                   <div key={row.day}>
                     <div className="flex items-baseline justify-between gap-2 text-[12.5px]">
-                      <span className="font-mono text-[11px] text-sage">
+                      <span className="font-mono text-[12px] text-sage">
                         {row.day}
                       </span>
                       <span className="flex-1 truncate text-right text-alabaster/82">
@@ -202,7 +202,7 @@ export function TrustBento() {
             className="border border-white/12 bg-forest/35 p-7 sm:p-8 lg:col-span-5"
           >
             <div className="flex items-center justify-between">
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-sage">
+              <p className="font-mono text-[12px] uppercase tracking-[0.18em] text-sage">
                 Audit Defense Matrix
               </p>
               <ShieldCheck className="h-4.5 w-4.5 text-sage" aria-hidden="true" />
@@ -238,7 +238,7 @@ export function TrustBento() {
           >
             <div>
               <div className="flex items-center justify-between">
-                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-sage">
+                <p className="font-mono text-[12px] uppercase tracking-[0.18em] text-sage">
                   Direct CPA Partner Portal
                 </p>
                 <Lock className="h-4 w-4 text-sage/85" aria-hidden="true" />
@@ -264,7 +264,7 @@ export function TrustBento() {
                     <p className="mt-2.5 font-mono text-[18px] font-medium tabular-nums text-alabaster">
                       {value}
                     </p>
-                    <p className="mt-0.5 text-[11px] uppercase tracking-[0.1em] text-muted-inverse">
+                    <p className="mt-0.5 text-[12px] uppercase tracking-[0.1em] text-muted-inverse">
                       {label}
                     </p>
                   </div>
@@ -273,8 +273,8 @@ export function TrustBento() {
             </div>
 
             <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5">
-              <span className="font-mono text-[11px] text-white/55">
-                Interactive client intake &amp; GHL CRM preview available
+              <span className="font-mono text-[12px] text-white/55">
+                Interactive client intake &amp; CRM preview available
               </span>
               <Link
                 href="/funnel?view=crm"

@@ -44,18 +44,18 @@ export function InsightsFinale() {
             <div className="md:col-span-6">
               <h2
                 id="insights-heading"
-                className="text-[clamp(2.2rem,4vw,3.35rem)] leading-[1.06] font-normal tracking-[-0.025em] text-ink"
+                className="text-[clamp(2.2rem,4vw,3.35rem)] leading-[1.06] font-light tracking-[-0.025em] text-ink"
               >
                 <span className="font-serif text-[1.1em] font-normal italic text-ink">
-                  Insights &amp;
+                  Notes from
                 </span>{" "}
-                <span className="block">Updates</span>
+                <span className="block">the ledger</span>
               </h2>
             </div>
 
             <div className="md:col-span-6 md:pt-2">
               <p className="max-w-sm text-[13px] leading-relaxed text-muted-ink">
-                Practical insights on tax, accounting, and regulatory developments — designed to help business owners stay informed and make confident decisions.
+                Short reads on tax rules that changed, and what owners should do about them.
               </p>
             </div>
           </div>
@@ -77,7 +77,7 @@ export function InsightsFinale() {
                       className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                     />
                   </div>
-                  <h3 className="mt-4 max-w-lg text-[clamp(1.25rem,1.9vw,1.55rem)] leading-[1.28] font-normal tracking-[-0.015em] text-ink transition-colors group-hover:text-forest-accent">
+                  <h3 className="mt-4 max-w-lg text-[clamp(1.25rem,1.9vw,1.55rem)] leading-[1.28] font-light tracking-[-0.015em] text-ink transition-colors group-hover:text-forest-accent">
                     {featuredPost.title}
                   </h3>
                 </button>
@@ -151,7 +151,7 @@ export function InsightsFinale() {
               className="relative z-10 max-h-[88vh] w-full max-w-2xl overflow-y-auto border border-line bg-pure text-ink shadow-2xl"
             >
               <div className="sticky top-0 z-10 flex items-center justify-between border-b border-line bg-pure/95 px-6 py-4 backdrop-blur-xs">
-                <span className="font-mono text-[10px] tracking-[0.16em] uppercase text-forest-accent">
+                <span className="font-mono text-[12px] tracking-[0.16em] uppercase text-forest-accent">
                   {activePost.category} · {activePost.date} · {activePost.readTime}
                 </span>
                 <button
@@ -197,7 +197,7 @@ export function InsightsFinale() {
                 </div>
 
                 <div className="mt-6 border-l-2 border-forest bg-surface p-5">
-                  <p className="font-mono text-[10px] tracking-[0.16em] uppercase text-forest-accent">
+                  <p className="font-mono text-[12px] tracking-[0.16em] uppercase text-forest-accent">
                     Key Takeaway
                   </p>
                   <p className="mt-2 text-[14.5px] leading-relaxed font-medium text-ink">
@@ -212,7 +212,7 @@ export function InsightsFinale() {
                 </div>
 
                 <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5">
-                  <p className="font-mono text-[10px] tracking-[0.12em] uppercase text-muted-ink">
+                  <p className="font-mono text-[12px] tracking-[0.12em] uppercase text-muted-ink">
                     Illustrative memo · Not formal tax advice
                   </p>
                   <Link
@@ -266,15 +266,15 @@ export function InsightsFinale() {
           <div className="relative z-30 mx-auto max-w-2xl px-5 text-center sm:px-8">
             <h2
               id="finale-heading"
-              className="text-balance text-[clamp(2.25rem,4.6vw,3.85rem)] leading-[1.06] font-normal tracking-[-0.025em] text-alabaster"
+              className="text-balance text-[clamp(2.25rem,4.6vw,3.85rem)] leading-[1.06] font-light tracking-[-0.025em] text-alabaster"
             >
-              Ready to get clear{" "}
+              Bring us your
               <span className="block font-serif text-[1.12em] font-normal italic text-alabaster">
-                financial guidance?
+                messiest spreadsheet.
               </span>
             </h2>
             <p className="mx-auto mt-5 max-w-xs text-[13px] leading-relaxed text-alabaster/70">
-              Speak with our team and understand how we can support your business.
+              A 30-minute call. You leave with three things to fix, whether or not you hire us.
             </p>
 
             <div className="mt-9">
@@ -283,7 +283,7 @@ export function InsightsFinale() {
                   href="/funnel"
                   className="inline-flex items-center justify-center border border-alabaster/60 bg-obsidian/35 px-7 py-3 text-[12.5px] font-medium tracking-[0.04em] text-alabaster transition-colors hover:border-alabaster hover:bg-alabaster hover:text-obsidian"
                 >
-                  Contact Us
+                  Book a call
                 </Link>
               </ScrollcraftMagnet>
             </div>
