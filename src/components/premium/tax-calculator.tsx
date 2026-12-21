@@ -64,7 +64,7 @@ function AnimatedDollar({
   );
 }
 
-export function TaxCalculator() {
+export function TaxCalculator({ embedded = false }: { embedded?: boolean }) {
   const [entity, setEntity] = useState<EntityType>("llc");
   const [annualProfitUsd, setAnnualProfitUsd] = useState<number>(
     TAX_CALCULATOR_CONFIG.defaultProfitUsd
@@ -113,13 +113,9 @@ export function TaxCalculator() {
   ];
   const maxBar = Math.max(1, result.estimatedAnnualSavingsUsd);
 
-  return (
-    <section
-      id="calculator"
-      className="border-y border-line bg-pure py-20 text-ink sm:py-28"
-      aria-labelledby="calculator-heading"
-    >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+  const innerContent = (
+    <div className={embedded ? "p-6 sm:p-8 lg:p-10" : "mx-auto max-w-7xl px-5 sm:px-8 lg:px-10"}>
+      {!embedded ? (
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-forest-accent">
@@ -136,8 +132,21 @@ export function TaxCalculator() {
             Compare baseline pass-through liability against proactive structuring, retirement shelters, and timing credits before your next quarter closes.
           </p>
         </div>
+      ) : (
+        <div className="flex flex-col gap-2 pb-2 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <h3 className="text-[clamp(1.55rem,2.6vw,2.15rem)] leading-[1.15] font-normal tracking-[-0.02em] text-ink">
+              Model your annual tax &amp;{" "}
+              <span className="font-serif text-[1.08em] italic">entity upside</span>
+            </h3>
+          </div>
+          <p className="max-w-md text-[13px] leading-relaxed text-muted-ink">
+            Compare baseline pass-through liability against proactive structuring, retirement shelters, and timing credits.
+          </p>
+        </div>
+      )}
 
-        <div className="mt-12 grid gap-8 lg:grid-cols-12 lg:items-stretch">
+      <div className={`${embedded ? "mt-7" : "mt-12"} grid gap-8 lg:grid-cols-12 lg:items-stretch`}>
           {/* Left quiet controls surface */}
           <div className="flex flex-col justify-between border border-line bg-canvas p-6 sm:p-8 lg:col-span-7">
             <div className="space-y-9">
@@ -396,8 +405,21 @@ export function TaxCalculator() {
               </p>
             </div>
           </div>
-        </div>
       </div>
+    </div>
+  );
+
+  if (embedded) {
+    return innerContent;
+  }
+
+  return (
+    <section
+      id="calculator"
+      className="border-y border-line bg-pure py-20 text-ink sm:py-28"
+      aria-labelledby="calculator-heading"
+    >
+      {innerContent}
     </section>
   );
 }

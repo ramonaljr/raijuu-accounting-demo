@@ -32,6 +32,10 @@ export const BRAND = {
 export const BASE_PATH = "/accounting-demo";
 
 export const MEDIA = {
+  HERO_VIDEO: `${BASE_PATH}/media/hero-skyline.mp4`,
+  HERO_POSTER: `${BASE_PATH}/media/hero-skyline-poster.jpg`,
+  PROCESS_VIDEO: `${BASE_PATH}/media/process-office.mp4`,
+  PROCESS_POSTER: `${BASE_PATH}/media/process-office-poster.jpg`,
   HERO_ARCHITECTURE: `${BASE_PATH}/media/hero-architecture.jpg`,
   BOARDROOM_TEAM: `${BASE_PATH}/media/boardroom-team.jpg`,
   ADVISOR_MEETING: `${BASE_PATH}/media/advisor-meeting.jpg`,
@@ -43,6 +47,185 @@ export const MEDIA = {
 } as const;
 
 export type MediaAssetPath = (typeof MEDIA)[keyof typeof MEDIA];
+
+export interface ServiceCategory {
+  id: string;
+  eyebrow: string;
+  items: string[];
+  ctaLabel: string;
+  summary: string;
+  cadence: string;
+  deliverables: string[];
+}
+
+export const SERVICE_CATEGORIES: ServiceCategory[] = [
+  {
+    id: "core-services",
+    eyebrow: "Core Services",
+    items: [
+      "Tax Services",
+      "Accounting & Bookkeeping",
+      "Payroll & Compliance",
+    ],
+    ctaLabel: "Explore Core Services",
+    summary:
+      "Partner-reviewed filings, clean Day-5 accrual ledgers, and disciplined payroll governance designed to eliminate year-end surprises.",
+    cadence: "Monthly close + quarterly tax projections",
+    deliverables: [
+      "Federal, state & local corporate return preparation",
+      "Accrual-basis ledger close by business day five",
+      "Payroll journal tie-outs & multi-state withholding filings",
+      "Quarterly estimated tax calibration & cash voucher schedule",
+    ],
+  },
+  {
+    id: "specialized-services",
+    eyebrow: "Specialized Services",
+    items: [
+      "Audit & Regulatory Compliance",
+      "Legal & Business Structuring",
+    ],
+    ctaLabel: "Explore Specialized Services",
+    summary:
+      "Proactive entity architecture, audit readiness workpapers, and regulatory defense for complex multi-entity operating groups.",
+    cadence: "Project blueprint + ongoing partner oversight",
+    deliverables: [
+      "S-Corp / C-Corp elections & reasonable compensation studies",
+      "Indexed digital workpapers & quality-of-earnings readiness",
+      "R&D credit documentation, Section 179 & cost segregation",
+      "IRS / state notice representation & compliance calendar",
+    ],
+  },
+  {
+    id: "international-advisory",
+    eyebrow: "International & Advisory",
+    items: [
+      "International Tax Services",
+      "Mergers & Acquisitions Support",
+    ],
+    ctaLabel: "Explore International & Advisory",
+    summary:
+      "Cross-border structuring, treaty planning, and fractional CFO leadership guiding founders through expansion, raises, and exits.",
+    cadence: "Embedded CFO rhythm + quarterly board reviews",
+    deliverables: [
+      "Forms 5471/5472 coordination & transfer pricing support",
+      "Foreign subsidiary setup & intercompany eliminations",
+      "18-month runway modeling, unit economics & board decks",
+      "Buy-side & sell-side financial diligence data rooms",
+    ],
+  },
+];
+
+/* -------------------------------------------------------------------------- */
+/* Who We Help — 4 Bridgeway Horizontal Rows                                  */
+/* -------------------------------------------------------------------------- */
+
+export interface WhoWeHelpRow {
+  id: string;
+  title: string;
+  description: string;
+  image: MediaAssetPath;
+  imageAlt: string;
+}
+
+export const WHO_WE_HELP_ROWS: WhoWeHelpRow[] = [
+  {
+    id: "smbs",
+    title: "Small & Mid-Sized Businesses",
+    description:
+      "Practical tax and accounting support designed to help established businesses stay compliant and operate with confidence.",
+    image: MEDIA.ADVISOR_MEETING,
+    imageAlt: "Aldergate advisors reviewing corporate tax schedules and financial statements",
+  },
+  {
+    id: "startups",
+    title: "Early-Stage Startups & Founders",
+    description:
+      "Clear financial guidance for founders building new ventures, from business setup to early-stage tax planning and investor reporting.",
+    image: MEDIA.FOUNDERS_TABLE,
+    imageAlt: "Startup founders collaborating over financial models at an oak conference table",
+  },
+  {
+    id: "independents",
+    title: "Freelancers & Independent Professionals",
+    description:
+      "Simple, reliable accounting and tax support tailored for self-employed professionals managing their own business activities.",
+    image: MEDIA.BOARDROOM_TEAM,
+    imageAlt: "Independent advisor reviewing bookkeeping software inside a bright office",
+  },
+  {
+    id: "international",
+    title: "International Companies Operating Locally",
+    description:
+      "Specialized support for international businesses navigating local tax regulations, compliance requirements, and operational structures.",
+    image: MEDIA.HERO_ARCHITECTURE,
+    imageAlt: "Modern glass financial district skyscrapers rising into overcast skies",
+  },
+];
+
+/* -------------------------------------------------------------------------- */
+/* Approach — 3 Bridgeway Vertical Sticky Split Steps                         */
+/* -------------------------------------------------------------------------- */
+
+export interface ApproachStep {
+  step: string;
+  title: string;
+  description: string;
+  mediaType: "video" | "image";
+  mediaSrc: MediaAssetPath;
+  posterSrc?: MediaAssetPath;
+  mediaAlt: string;
+}
+
+export const APPROACH_STEPS: ApproachStep[] = [
+  {
+    step: "01",
+    title: "Understand your business",
+    description:
+      "We take the time to understand your structure, objectives, and regulatory obligations. By gaining a clear picture of how your business operates, we can identify risks, opportunities, and areas for improvement before recommending any course of action.",
+    mediaType: "video",
+    mediaSrc: MEDIA.PROCESS_VIDEO,
+    posterSrc: MEDIA.PROCESS_POSTER,
+    mediaAlt: "Aldergate advisory partners discussing entity structure in a sunlit boardroom",
+  },
+  {
+    step: "02",
+    title: "Provide clear guidance",
+    description:
+      "We translate complex financial and regulatory matters into straightforward, practical advice. Our recommendations are clearly explained, actionable, and aligned with your business goals — without unnecessary jargon or ambiguity.",
+    mediaType: "image",
+    mediaSrc: MEDIA.ADVISOR_MEETING,
+    mediaAlt: "Senior accountants walking through a modeled annual tax strategy memo",
+  },
+  {
+    step: "03",
+    title: "Ongoing support",
+    description:
+      "Our relationship does not end with a single engagement. We remain available to provide continued guidance, monitor compliance, and adapt strategies as your business evolves and new challenges arise.",
+    mediaType: "image",
+    mediaSrc: MEDIA.EXECUTIVE_OFFICE,
+    mediaAlt: "Architectural glass-walled partner office overlooking quiet trees",
+  },
+];
+
+/* -------------------------------------------------------------------------- */
+/* Client Emblems for Quote Carousel Framing                                  */
+/* -------------------------------------------------------------------------- */
+
+export interface ClientEmblem {
+  id: string;
+  name: string;
+  position: "top" | "side";
+}
+
+export const CLIENT_EMBLEMS: ClientEmblem[] = [
+  { id: "northfield", name: "Northfield Consulting Group", position: "top" },
+  { id: "riverton", name: "Riverton Logistics Ltd.", position: "top" },
+  { id: "kestrel", name: "Kestrel Data Systems", position: "top" },
+  { id: "stonebridge", name: "Stonebridge Property Advisors", position: "top" },
+  { id: "bluecrest", name: "Bluecrest Manufacturing", position: "side" },
+  { id: "westmark", name: "Westmark Financial Services", position: "side" },
+];
 
 /* -------------------------------------------------------------------------- */
 /* Bridgeway Circular Emerald Lens Pillars                                    */

@@ -1,13 +1,13 @@
 import { SiteFooter } from "@/components/site-footer";
 import { AdvisoryProcess } from "@/components/premium/advisory-process";
 import { AuthorityLens } from "@/components/premium/authority-lens";
-import { ClientSegments } from "@/components/premium/client-segments";
 import { HeroAdvisory } from "@/components/premium/hero-advisory";
 import { InsightsFinale } from "@/components/premium/insights-finale";
 import { PremiumNav } from "@/components/premium/premium-nav";
 import { PremiumShell } from "@/components/premium/premium-shell";
-import { TaxCalculator } from "@/components/premium/tax-calculator";
-import { TrustBento } from "@/components/premium/trust-bento";
+import { ServicesDirectory } from "@/components/premium/services-directory";
+import { TestimonialsCarousel } from "@/components/premium/testimonials-carousel";
+import { WhoWeHelp } from "@/components/premium/who-we-help";
 
 export default function HomePage() {
   return (
@@ -15,14 +15,14 @@ export default function HomePage() {
       <PremiumNav />
       <main>
         <HeroAdvisory />
+        <ServicesDirectory />
         <AuthorityLens />
-        <ClientSegments />
-        <TaxCalculator />
+        <WhoWeHelp />
         <AdvisoryProcess />
-        <TrustBento />
+        <TestimonialsCarousel />
         <InsightsFinale />
       </main>
-      <SiteFooter tone="dark" />
+      <SiteFooter tone="light" />
     </PremiumShell>
   );
 }

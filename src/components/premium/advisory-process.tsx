@@ -1,232 +1,129 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import { useEffect, useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
-import { ArrowRight } from "lucide-react";
-import { PROCESS_STEPS } from "@/lib/aldergate-data";
+import { APPROACH_STEPS, type ApproachStep } from "@/lib/aldergate-data";
 import { useSafeReducedMotion } from "@/components/premium/premium-shell";
 
-function ClosingCard({ className = "" }: { className?: string }) {
+function ApproachRow({ step }: { step: ApproachStep }) {
+  const prefersReducedMotion = useSafeReducedMotion();
+  const rowRef = useRef<HTMLDivElement | null>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  useEffect(() => {
+    if (step.mediaType !== "video" || prefersReducedMotion) return;
+    const vid = videoRef.current;
+    if (!vid) return;
+    vid.muted = true;
+    const playPromise = vid.play();
+    if (playPromise && typeof playPromise.catch === "function") {
+      playPromise.catch(() => {});
+    }
+  }, [step.mediaType, prefersReducedMotion]);
+
+  const { scrollYProgress } = useScroll({
+    target: rowRef,
+    offset: ["start end", "end start"],
+  });
+
+  const mediaScale = useTransform(scrollYProgress, [0, 0.5, 1], [1.05, 1, 1.03]);
+
   return (
-    <article
-      className={`flex flex-col justify-between border border-forest bg-forest p-8 text-alabaster ${className}`}
+    <div
+      ref={rowRef}
+      className="grid gap-8 border-t border-line/70 py-14 first:border-t-0 first:pt-6 lg:grid-cols-12 lg:gap-12 lg:py-20"
     >
-      <div>
-        <div className="flex items-center justify-between">
-          <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-sage">
-            Resolution
-          </span>
-          <span className="font-mono text-[11px] text-white/55">05</span>
+      {/* Left column: sticky editorial index, title & bottom-anchored narrative */}
+      <div className="lg:col-span-6">
+        <div className="flex flex-col justify-between gap-10 lg:sticky lg:top-28 lg:min-h-[380px] lg:gap-16">
+          <div>
+            <p className="font-mono text-[11px] font-medium tracking-[0.14em] text-muted-ink/75">
+              {step.step}
+            </p>
+            <h3 className="mt-2 max-w-xs text-[clamp(1.75rem,2.7vw,2.4rem)] leading-[1.14] font-normal tracking-[-0.02em] text-ink">
+              {step.title}
+            </h3>
+          </div>
+
+          <p className="max-w-md text-[13px] leading-[1.68] text-muted-ink">
+            {step.description}
+          </p>
         </div>
-        <h3 className="mt-8 font-serif text-[38px] leading-[1.06] font-normal text-alabaster">
-          Audit-Ready in{" "}
-          <span className="italic text-sage">14 Days</span>
-        </h3>
-        <p className="mt-4 text-[14.5px] leading-relaxed text-alabaster/82">
-          We migrate chart of accounts, tie out prior-year balances, configure bank feeds, and hand you a signed annual tax roadmap inside two business weeks.
-        </p>
       </div>
 
-      <div className="mt-10 border-t border-white/15 pt-5">
-        <Link
-          href="/funnel"
-          className="group inline-flex items-center gap-2.5 border border-alabaster/65 px-5 py-3 text-[12px] font-semibold uppercase tracking-[0.12em] text-alabaster transition-colors hover:bg-alabaster hover:text-obsidian"
-        >
-          Start Diagnostic
-          <ArrowRight
-            className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1"
-            aria-hidden="true"
-          />
-        </Link>
+      {/* Right column: real looping video (Step 01) or crisp sticky editorial photo */}
+      <div className="lg:col-span-6">
+        <div className="relative aspect-[16/11] w-full overflow-hidden bg-obsidian/10">
+          {step.mediaType === "video" ? (
+            prefersReducedMotion ? (
+              <img
+                src={step.posterSrc ?? step.mediaSrc}
+                alt={step.mediaAlt}
+                className="h-full w-full object-cover object-center contrast-[1.03] saturate-[0.88]"
+              />
+            ) : (
+              <motion.video
+                ref={videoRef}
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="auto"
+                poster={step.posterSrc}
+                src={step.mediaSrc}
+                aria-label={step.mediaAlt}
+                style={{ scale: mediaScale }}
+                className="h-full w-full object-cover object-center contrast-[1.04] saturate-[0.88] will-change-transform"
+              />
+            )
+          ) : (
+            <motion.img
+              src={step.mediaSrc}
+              alt={step.mediaAlt}
+              style={prefersReducedMotion ? undefined : { scale: mediaScale }}
+              className="h-full w-full object-cover object-center contrast-[1.03] saturate-[0.84] will-change-transform"
+            />
+          )}
+        </div>
       </div>
-    </article>
+    </div>
   );
 }
 
 export function AdvisoryProcess() {
-  const prefersReducedMotion = useSafeReducedMotion();
-  const stageRef = useRef<HTMLDivElement | null>(null);
-  const viewportRef = useRef<HTMLDivElement | null>(null);
-  const trackRef = useRef<HTMLDivElement | null>(null);
-  const [maxPan, setMaxPan] = useState(0);
-
-  useEffect(() => {
-    if (prefersReducedMotion) return;
-    const viewport = viewportRef.current;
-    const track = trackRef.current;
-    if (!viewport || !track) return;
-
-    const measure = () => {
-      const overflow = Math.max(0, track.scrollWidth - viewport.clientWidth);
-      setMaxPan(overflow);
-    };
-
-    measure();
-    const ro = new ResizeObserver(measure);
-    ro.observe(viewport);
-    ro.observe(track);
-    window.addEventListener("resize", measure);
-    return () => {
-      ro.disconnect();
-      window.removeEventListener("resize", measure);
-    };
-  }, [prefersReducedMotion]);
-
-  const { scrollYProgress } = useScroll({
-    target: stageRef,
-    offset: ["start start", "end end"],
-  });
-
-  const panX = useTransform(scrollYProgress, [0.05, 0.95], [0, -maxPan]);
-  const barScaleX = useTransform(scrollYProgress, [0, 1], [0.08, 1]);
-
   return (
     <section
-      id="process"
-      className="border-b border-line bg-surface text-ink"
-      aria-labelledby="process-heading"
+      id="approach"
+      className="bg-surface text-ink"
+      aria-labelledby="approach-heading"
     >
-      {/* Desktop pinned horizontal pan rail */}
-      {!prefersReducedMotion ? (
+      {/* Subtle embossed cool-mist architectural chevron header band matching Bridgeway */}
+      <div className="aldergate-mist-chevrons relative h-28 w-full overflow-hidden sm:h-36" aria-hidden="true">
         <div
-          ref={stageRef}
-          className="relative hidden lg:block lg:h-[235svh]"
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(228,231,230,0.08) 0%, rgba(228,231,230,0.85) 85%, #e4e7e6 100%)",
+          }}
+        />
+      </div>
+
+      <div className="mx-auto max-w-[1440px] px-5 pt-4 pb-20 sm:px-8 sm:pb-28 lg:px-10">
+        <h2
+          id="approach-heading"
+          className="max-w-md text-[clamp(2rem,3.6vw,3.15rem)] leading-[1.08] font-normal tracking-[-0.025em] text-ink"
         >
-          <div className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden pt-16">
-            <div className="mx-auto w-full max-w-7xl px-10">
-              <div className="flex items-end justify-between gap-8 pb-10">
-                <div className="max-w-xl">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-forest-accent">
-                    How We Work
-                  </p>
-                  <h2
-                    id="process-heading"
-                    className="mt-2 font-serif text-[48px] leading-[1.06] font-normal text-ink"
-                  >
-                    A calm cadence from audit to close
-                  </h2>
-                </div>
-                <div className="w-64 shrink-0 pb-2">
-                  <div className="flex justify-between font-mono text-[11px] uppercase tracking-[0.14em] text-muted-ink">
-                    <span>01 Diagnostic</span>
-                    <span>05 Ready</span>
-                  </div>
-                  <div className="mt-2 h-[2px] w-full bg-line">
-                    <motion.div
-                      aria-hidden="true"
-                      style={{ scaleX: barScaleX }}
-                      className="h-full origin-left bg-forest"
-                    />
-                  </div>
-                </div>
-              </div>
+          A clear, structured{" "}
+          <span className="block font-serif text-[1.12em] font-normal italic text-ink">
+            approach
+          </span>
+        </h2>
 
-              <div ref={viewportRef} className="w-full overflow-hidden">
-                <motion.div
-                  ref={trackRef}
-                  data-pan-track="true"
-                  style={{ x: panX }}
-                  className="flex flex-nowrap gap-6 pr-8 will-change-transform"
-                >
-                  {PROCESS_STEPS.map((item) => (
-                    <article
-                      key={item.step}
-                      className="flex min-h-[390px] w-[390px] shrink-0 flex-col justify-between border border-line bg-pure p-8 xl:w-[420px]"
-                    >
-                      <div>
-                        <div className="flex items-center justify-between border-b border-line-subtle pb-4">
-                          <span className="font-serif text-[42px] leading-none text-forest-accent">
-                            {item.step}
-                          </span>
-                          <span className="border border-line bg-canvas px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-ink">
-                            {item.duration}
-                          </span>
-                        </div>
-
-                        <h3 className="mt-7 font-serif text-[32px] leading-[1.1] font-normal text-ink">
-                          {item.title}
-                        </h3>
-                        <p className="mt-4 text-[14.5px] leading-relaxed text-muted-ink">
-                          {item.description}
-                        </p>
-                      </div>
-
-                      <div className="mt-8 border-t border-line-subtle pt-4">
-                        <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-ink">
-                          Deliverable
-                        </p>
-                        <p className="mt-1 text-[13.5px] font-semibold text-ink">
-                          {item.deliverable}
-                        </p>
-                      </div>
-                    </article>
-                  ))}
-
-                  <ClosingCard className="min-h-[390px] w-[400px] shrink-0 xl:w-[430px]" />
-                </motion.div>
-              </div>
-            </div>
-          </div>
-        </div>
-      ) : null}
-
-      {/* Mobile & reduced-motion responsive grid fallback */}
-      <div
-        className={`mx-auto max-w-7xl px-5 py-20 sm:px-8 ${
-          prefersReducedMotion ? "block" : "block lg:hidden"
-        }`}
-      >
-        <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-forest-accent">
-          How We Work
-        </p>
-        {prefersReducedMotion ? (
-          <h2
-            id="process-heading"
-            className="mt-2 font-serif text-[38px] leading-[1.06] font-normal text-ink sm:text-[46px]"
-          >
-            A calm cadence from audit to close
-          </h2>
-        ) : (
-          <p className="mt-2 font-serif text-[36px] leading-[1.08] font-normal text-ink sm:text-[42px]">
-            A calm cadence from audit to close
-          </p>
-        )}
-
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {PROCESS_STEPS.map((item) => (
-            <article
-              key={item.step}
-              className="flex flex-col justify-between border border-line bg-pure p-6"
-            >
-              <div>
-                <div className="flex items-center justify-between border-b border-line-subtle pb-3">
-                  <span className="font-serif text-[34px] leading-none text-forest-accent">
-                    {item.step}
-                  </span>
-                  <span className="border border-line bg-canvas px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-muted-ink">
-                    {item.duration}
-                  </span>
-                </div>
-                <h3 className="mt-5 font-serif text-[26px] leading-[1.12] text-ink">
-                  {item.title}
-                </h3>
-                <p className="mt-3 text-[13.5px] leading-relaxed text-muted-ink">
-                  {item.description}
-                </p>
-              </div>
-              <div className="mt-6 border-t border-line-subtle pt-3">
-                <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-ink">
-                  Deliverable
-                </p>
-                <p className="mt-1 text-[13px] font-semibold text-ink">
-                  {item.deliverable}
-                </p>
-              </div>
-            </article>
+        {/* Vertical sticky 3-step split — zero horizontal pan rail */}
+        <div className="mt-14 sm:mt-20">
+          {APPROACH_STEPS.map((step) => (
+            <ApproachRow key={step.step} step={step} />
           ))}
-
-          <ClosingCard className="sm:col-span-2 lg:col-span-2" />
         </div>
       </div>
     </section>

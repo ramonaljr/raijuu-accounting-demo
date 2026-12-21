@@ -3,15 +3,8 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, Mail, Phone, Plus, Star, X } from "lucide-react";
-import {
-  BRAND,
-  BRIEFING_POSTS,
-  FAQS,
-  MEDIA,
-  REVIEWS,
-  type BriefingPost,
-} from "@/lib/aldergate-data";
+import { ArrowRight, X } from "lucide-react";
+import { BRIEFING_POSTS, type BriefingPost } from "@/lib/aldergate-data";
 import {
   ScrollcraftMagnet,
   ScrollcraftSpotlightCard,
@@ -21,7 +14,8 @@ import { useSafeReducedMotion } from "@/components/premium/premium-shell";
 export function InsightsFinale() {
   const prefersReducedMotion = useSafeReducedMotion();
   const [activePost, setActivePost] = useState<BriefingPost | null>(null);
-  const [openFaqId, setOpenFaqId] = useState<string>(FAQS[0]?.id ?? "");
+
+  const [featuredPost, ...secondaryPosts] = BRIEFING_POSTS;
 
   useEffect(() => {
     if (!activePost) return;
@@ -39,92 +33,80 @@ export function InsightsFinale() {
 
   return (
     <>
-      {/* 1. Regulatory Briefings & Clickable Modal Reader */}
+      {/* Section 6 — Insights & Updates (#E4E7E6 Cool Mist): Asymmetric 1-large-left + 2-small-right */}
       <section
-        id="briefings"
-        className="bg-canvas py-20 text-ink sm:py-28"
-        aria-labelledby="briefings-heading"
+        id="insights"
+        className="bg-surface py-20 text-ink sm:py-28"
+        aria-labelledby="insights-heading"
       >
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <div className="flex flex-col gap-4 border-b border-line pb-10 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-2xl">
-              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-forest-accent">
-                Regulatory Briefings
-              </p>
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
+          <div className="grid gap-6 md:grid-cols-12 md:items-start">
+            <div className="md:col-span-6">
               <h2
-                id="briefings-heading"
-                className="mt-3 font-serif text-[38px] leading-[1.06] font-normal text-ink sm:text-[50px]"
+                id="insights-heading"
+                className="text-[clamp(2.2rem,4vw,3.35rem)] leading-[1.06] font-normal tracking-[-0.025em] text-ink"
               >
-                Regulatory briefings &amp; partner memos
+                <span className="font-serif text-[1.1em] font-normal italic text-ink">
+                  Insights &amp;
+                </span>{" "}
+                <span className="block">Updates</span>
               </h2>
             </div>
-            <p className="max-w-sm text-sm leading-relaxed text-muted-ink">
-              Select any briefing to inspect the executive key takeaway and full partner analysis memo.
-            </p>
+
+            <div className="md:col-span-6 md:pt-2">
+              <p className="max-w-sm text-[13px] leading-relaxed text-muted-ink">
+                Practical insights on tax, accounting, and regulatory developments — designed to help business owners stay informed and make confident decisions.
+              </p>
+            </div>
           </div>
 
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {BRIEFING_POSTS.map((post) => (
-              <article
-                key={post.id}
-                className="group flex flex-col justify-between border border-line bg-pure transition-colors duration-200 hover:border-forest-accent/55"
-              >
+          {/* Asymmetric editorial grid */}
+          <div className="mt-12 grid gap-8 md:mt-16 lg:grid-cols-12 lg:gap-7">
+            {/* Large Left Feature Article */}
+            {featuredPost ? (
+              <article className="group lg:col-span-6">
                 <button
                   type="button"
-                  onClick={() => setActivePost(post)}
-                  className="flex h-full flex-col text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-forest-accent"
+                  onClick={() => setActivePost(featuredPost)}
+                  className="block w-full text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest-accent"
                 >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-line bg-stone">
+                  <div className="aspect-[16/13] w-full overflow-hidden bg-stone">
                     <img
-                      src={post.coverImage}
-                      alt={post.coverAlt}
-                      className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.04]"
+                      src={featuredPost.coverImage}
+                      alt={featuredPost.coverAlt}
+                      className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                     />
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-obsidian/18 transition-opacity group-hover:opacity-0"
-                    />
-                    <span className="absolute top-3 left-3 border border-white/25 bg-obsidian/84 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-sage backdrop-blur-xs">
-                      {post.category}
-                    </span>
                   </div>
-
-                  <div className="flex flex-1 flex-col justify-between p-6">
-                    <div>
-                      <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-ink">
-                        {post.date} · {post.readTime}
-                      </p>
-                      <h3 className="mt-3 font-serif text-[25px] leading-[1.14] font-normal text-ink transition-colors group-hover:text-forest-accent">
-                        {post.title}
-                      </h3>
-                      <p className="mt-3 text-[13.5px] leading-relaxed text-muted-ink">
-                        {post.excerpt}
-                      </p>
-                    </div>
-
-                    <div className="mt-6 flex items-center justify-between border-t border-line-subtle pt-4">
-                      <div className="flex items-center gap-2.5">
-                        <img
-                          src={post.avatar}
-                          alt={post.author}
-                          className="h-7 w-7 rounded-full object-cover grayscale"
-                        />
-                        <span className="text-[12px] font-medium text-ink">
-                          {post.author}
-                        </span>
-                      </div>
-                      <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.12em] text-forest-accent">
-                        Read
-                        <ArrowRight
-                          className="h-3 w-3 transition-transform group-hover:translate-x-0.5"
-                          aria-hidden="true"
-                        />
-                      </span>
-                    </div>
-                  </div>
+                  <h3 className="mt-4 max-w-lg text-[clamp(1.25rem,1.9vw,1.55rem)] leading-[1.28] font-normal tracking-[-0.015em] text-ink transition-colors group-hover:text-forest-accent">
+                    {featuredPost.title}
+                  </h3>
                 </button>
               </article>
-            ))}
+            ) : null}
+
+            {/* Two Small Right Articles Side-by-Side */}
+            <div className="grid gap-8 sm:grid-cols-2 lg:col-span-6 lg:gap-6">
+              {secondaryPosts.slice(0, 2).map((post) => (
+                <article key={post.id} className="group">
+                  <button
+                    type="button"
+                    onClick={() => setActivePost(post)}
+                    className="block w-full text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest-accent"
+                  >
+                    <div className="aspect-[1/1] w-full overflow-hidden bg-stone">
+                      <img
+                        src={post.coverImage}
+                        alt={post.coverAlt}
+                        className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                      />
+                    </div>
+                    <h3 className="mt-4 text-[16px] leading-[1.32] font-normal tracking-[-0.015em] text-ink transition-colors group-hover:text-forest-accent">
+                      {post.title}
+                    </h3>
+                  </button>
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -169,7 +151,7 @@ export function InsightsFinale() {
               className="relative z-10 max-h-[88vh] w-full max-w-2xl overflow-y-auto border border-line bg-pure text-ink shadow-2xl"
             >
               <div className="sticky top-0 z-10 flex items-center justify-between border-b border-line bg-pure/95 px-6 py-4 backdrop-blur-xs">
-                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-forest-accent">
+                <span className="font-mono text-[10px] tracking-[0.16em] uppercase text-forest-accent">
                   {activePost.category} · {activePost.date} · {activePost.readTime}
                 </span>
                 <button
@@ -214,9 +196,8 @@ export function InsightsFinale() {
                   </div>
                 </div>
 
-                {/* Key Takeaway highlight block */}
                 <div className="mt-6 border-l-2 border-forest bg-surface p-5">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-forest-accent">
+                  <p className="font-mono text-[10px] tracking-[0.16em] uppercase text-forest-accent">
                     Key Takeaway
                   </p>
                   <p className="mt-2 text-[14.5px] leading-relaxed font-medium text-ink">
@@ -231,13 +212,13 @@ export function InsightsFinale() {
                 </div>
 
                 <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-ink">
+                  <p className="font-mono text-[10px] tracking-[0.12em] uppercase text-muted-ink">
                     Illustrative memo · Not formal tax advice
                   </p>
                   <Link
                     href="/funnel"
                     onClick={() => setActivePost(null)}
-                    className="inline-flex items-center gap-2 bg-forest px-5 py-2.5 text-[12px] font-semibold uppercase tracking-[0.1em] text-alabaster transition-colors hover:bg-obsidian"
+                    className="inline-flex items-center gap-2 bg-forest px-5 py-2.5 text-[12px] font-semibold tracking-[0.1em] uppercase text-alabaster transition-colors hover:bg-obsidian"
                   >
                     Discuss with a Partner
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -249,214 +230,7 @@ export function InsightsFinale() {
         ) : null}
       </AnimatePresence>
 
-      {/* 2. Client Reviews */}
-      <section
-        id="reviews"
-        className="border-y border-line bg-surface py-20 text-ink sm:py-28"
-        aria-labelledby="reviews-heading"
-      >
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-2xl">
-              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-forest-accent">
-                Client Outcomes
-              </p>
-              <h2
-                id="reviews-heading"
-                className="mt-3 font-serif text-[38px] leading-[1.06] font-normal text-ink sm:text-[50px]"
-              >
-                Outcomes from operators and founders
-              </h2>
-            </div>
-            <p className="max-w-sm text-sm leading-relaxed text-muted-ink">
-              Illustrative feedback representing typical tax, close-cadence, and institutional diligence outcomes.
-            </p>
-          </div>
-
-          <div className="mt-12 grid gap-5 md:grid-cols-2">
-            {REVIEWS.map((review) => (
-              <article
-                key={review.id}
-                className="flex flex-col justify-between border border-line bg-pure p-7 sm:p-8"
-              >
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div
-                      className="flex items-center gap-1"
-                      aria-label="5 out of 5 stars"
-                    >
-                      {Array.from({ length: 5 }).map((_, i) => (
-                        <Star
-                          key={i}
-                          className="h-3.5 w-3.5 fill-forest-accent text-forest-accent"
-                          aria-hidden="true"
-                        />
-                      ))}
-                    </div>
-                    <span className="border border-forest-accent/30 bg-surface px-3 py-1 font-mono text-[11px] font-medium text-forest-accent">
-                      {review.savingsDelta}
-                    </span>
-                  </div>
-
-                  <blockquote className="mt-5 font-serif text-[23px] leading-[1.32] font-normal text-ink sm:text-[25px]">
-                    &ldquo;{review.quote}&rdquo;
-                  </blockquote>
-                </div>
-
-                <div className="mt-7 flex items-center justify-between gap-4 border-t border-line-subtle pt-5">
-                  <div className="flex items-center gap-3">
-                    <img
-                      src={review.avatar}
-                      alt={review.author}
-                      className="h-10 w-10 rounded-full object-cover grayscale"
-                    />
-                    <div>
-                      <p className="text-[13.5px] font-semibold text-ink">
-                        {review.author}
-                      </p>
-                      <p className="text-[12px] text-muted-ink">
-                        {review.role}, {review.company}
-                      </p>
-                    </div>
-                  </div>
-                  <span className="hidden font-mono text-[10px] uppercase tracking-[0.12em] text-muted-ink sm:inline">
-                    {review.segment}
-                  </span>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 3. 12-Col Sticky FAQ */}
-      <section
-        id="faq"
-        className="bg-canvas py-20 text-ink sm:py-28"
-        aria-labelledby="faq-heading"
-      >
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <div className="grid gap-12 lg:grid-cols-12 lg:gap-12">
-            {/* Left sticky column with Direct Partner Desk card */}
-            <div className="lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
-              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-forest-accent">
-                Frequently Asked
-              </p>
-              <h2
-                id="faq-heading"
-                className="mt-3 font-serif text-[38px] leading-[1.06] font-normal text-ink sm:text-[44px]"
-              >
-                Questions before onboarding
-              </h2>
-              <p className="mt-4 text-sm leading-relaxed text-muted-ink">
-                Straight answers on retainers, transitioning from your current accountant, and multi-state advisory scope.
-              </p>
-
-              {/* Direct Partner Desk Card */}
-              <div className="mt-8 border border-obsidian bg-obsidian p-6 text-alabaster">
-                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-sage">
-                  Direct Partner Desk
-                </p>
-                <div className="mt-4 flex items-center gap-3">
-                  <img
-                    src={MEDIA.AVATAR_1}
-                    alt="Arthur Pendelton, CPA"
-                    className="h-11 w-11 rounded-full object-cover ring-1 ring-sage/45 grayscale"
-                  />
-                  <div>
-                    <p className="text-[14px] font-semibold text-alabaster">
-                      Arthur Pendelton, CPA
-                    </p>
-                    <p className="text-[12px] text-muted-inverse">
-                      Managing Partner, Tax
-                    </p>
-                  </div>
-                </div>
-
-                <div className="mt-5 space-y-2 border-t border-white/12 pt-4 text-[12.5px] text-alabaster/85">
-                  <p className="flex items-center gap-2 font-mono tabular-nums">
-                    <Phone className="h-3.5 w-3.5 text-sage" aria-hidden="true" />
-                    {BRAND.phone}
-                  </p>
-                  <p className="flex items-center gap-2 break-all">
-                    <Mail className="h-3.5 w-3.5 shrink-0 text-sage" aria-hidden="true" />
-                    {BRAND.email}
-                  </p>
-                </div>
-
-                <Link
-                  href="/funnel"
-                  className="mt-5 flex w-full items-center justify-center gap-2 bg-sage px-4 py-3 text-[12px] font-semibold uppercase tracking-[0.1em] text-obsidian transition-colors hover:bg-sage-hover"
-                >
-                  Book 20-Min Diagnostic
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
-
-            {/* Right accordion */}
-            <div className="border-t border-line lg:col-span-8">
-              {FAQS.map((faq) => {
-                const isOpen = openFaqId === faq.id;
-                return (
-                  <div key={faq.id} className="border-b border-line">
-                    <button
-                      type="button"
-                      onClick={() => setOpenFaqId(isOpen ? "" : faq.id)}
-                      aria-expanded={isOpen}
-                      className="flex w-full items-start justify-between gap-6 py-6 text-left transition-colors hover:text-forest-accent focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-forest-accent"
-                    >
-                      <span className="font-serif text-[23px] leading-[1.2] font-normal text-ink sm:text-[26px]">
-                        {faq.question}
-                      </span>
-                      <span
-                        aria-hidden="true"
-                        className={`mt-1 flex h-7 w-7 shrink-0 items-center justify-center border border-line transition-transform duration-200 ${
-                          isOpen
-                            ? "rotate-45 border-forest bg-forest text-alabaster"
-                            : "bg-pure text-ink"
-                        }`}
-                      >
-                        <Plus className="h-3.5 w-3.5" />
-                      </span>
-                    </button>
-
-                    <AnimatePresence initial={false}>
-                      {isOpen ? (
-                        <motion.div
-                          initial={
-                            prefersReducedMotion
-                              ? { opacity: 1 }
-                              : { height: 0, opacity: 0 }
-                          }
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={
-                            prefersReducedMotion
-                              ? { opacity: 0 }
-                              : { height: 0, opacity: 0 }
-                          }
-                          transition={
-                            prefersReducedMotion
-                              ? { duration: 0 }
-                              : { duration: 0.25, ease: [0.22, 1, 0.36, 1] }
-                          }
-                          className="overflow-hidden"
-                        >
-                          <p className="max-w-2xl pb-6 text-[15px] leading-relaxed text-muted-ink">
-                            {faq.answer}
-                          </p>
-                        </motion.div>
-                      ) : null}
-                    </AnimatePresence>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Bridgeway Iconic Twin Conic-Gradient Pine-Dial Finale */}
+      {/* Section 7 — Dark Pine Twin Conic-Dial Finale */}
       <section
         id="cta"
         className="relative overflow-hidden bg-obsidian text-alabaster"
@@ -464,74 +238,54 @@ export function InsightsFinale() {
       >
         <ScrollcraftSpotlightCard
           tilt={false}
-          spotlightColor="rgba(137, 191, 169, 0.14)"
-          className="relative flex min-h-[540px] items-center justify-center py-24 sm:min-h-[600px] sm:py-32"
+          spotlightColor="rgba(137, 191, 169, 0.12)"
+          className="relative flex min-h-[500px] items-center justify-center py-24 sm:min-h-[580px] sm:py-32"
         >
           {/* Left architectural conic-gradient dial */}
           <div
             aria-hidden="true"
-            className="aldergate-conic-left pointer-events-none absolute top-1/2 -left-36 h-[560px] w-[560px] -translate-y-1/2 rounded-full border border-sage/20 opacity-85 sm:-left-28 sm:h-[680px] sm:w-[680px] lg:-left-20"
-          >
-            <div className="absolute inset-12 rounded-full border border-white/8" />
-            <div className="absolute inset-28 rounded-full border border-sage/12" />
-          </div>
+            className="aldergate-conic-left pointer-events-none absolute top-1/2 -left-40 h-[540px] w-[540px] -translate-y-1/2 rounded-full opacity-90 sm:-left-28 sm:h-[680px] sm:w-[680px] lg:-left-16"
+          />
 
           {/* Right architectural conic-gradient dial */}
           <div
             aria-hidden="true"
-            className="aldergate-conic-right pointer-events-none absolute top-1/2 -right-36 h-[560px] w-[560px] -translate-y-1/2 rounded-full border border-sage/20 opacity-85 sm:-right-28 sm:h-[680px] sm:w-[680px] lg:-right-20"
-          >
-            <div className="absolute inset-12 rounded-full border border-white/8" />
-            <div className="absolute inset-28 rounded-full border border-sage/12" />
-          </div>
+            className="aldergate-conic-right pointer-events-none absolute top-1/2 -right-40 h-[540px] w-[540px] -translate-y-1/2 rounded-full opacity-90 sm:-right-28 sm:h-[680px] sm:w-[680px] lg:-right-16"
+          />
 
-          {/* Soft obsidian center readability scrim */}
+          {/* Soft center vignette */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                "radial-gradient(ellipse 56% 72% at 50% 50%, rgba(6,17,13,0.92) 0%, rgba(6,17,13,0.52) 65%, rgba(6,17,13,0.22) 100%)",
+                "radial-gradient(ellipse 52% 72% at 50% 50%, rgba(6,17,13,0.72) 0%, rgba(6,17,13,0.28) 65%, rgba(6,17,13,0.12) 100%)",
             }}
           />
 
-          <div className="relative z-30 mx-auto max-w-3xl px-5 text-center sm:px-8">
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-sage">
-              Private Diagnostic Session
-            </p>
+          <div className="relative z-30 mx-auto max-w-2xl px-5 text-center sm:px-8">
             <h2
               id="finale-heading"
-              className="mt-5 text-balance text-[clamp(2.3rem,5vw,4.25rem)] leading-[1.06] font-medium tracking-[-0.02em] text-alabaster"
+              className="text-balance text-[clamp(2.25rem,4.6vw,3.85rem)] leading-[1.06] font-normal tracking-[-0.025em] text-alabaster"
             >
-              Ready to get{" "}
-              <span className="font-serif text-[1.12em] font-normal italic text-sage">
-                clear financial guidance?
+              Ready to get clear{" "}
+              <span className="block font-serif text-[1.12em] font-normal italic text-alabaster">
+                financial guidance?
               </span>
             </h2>
-            <p className="mx-auto mt-5 max-w-lg text-[15px] leading-relaxed text-muted-inverse sm:text-[16px]">
-              Walk through your entity structure, close cadence, and upcoming filing cycle with a licensed Aldergate partner.
+            <p className="mx-auto mt-5 max-w-xs text-[13px] leading-relaxed text-alabaster/70">
+              Speak with our team and understand how we can support your business.
             </p>
 
-            <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6">
-              <ScrollcraftMagnet strength={0.22} maxOffset={9}>
+            <div className="mt-9">
+              <ScrollcraftMagnet strength={0.2} maxOffset={8}>
                 <Link
                   href="/funnel"
-                  className="group inline-flex items-center justify-center gap-3 border border-alabaster/80 bg-obsidian/45 px-8 py-4 text-[13px] font-medium uppercase tracking-[0.12em] text-alabaster transition-colors hover:border-alabaster hover:bg-alabaster hover:text-obsidian"
+                  className="inline-flex items-center justify-center border border-alabaster/60 bg-obsidian/35 px-7 py-3 text-[12.5px] font-medium tracking-[0.04em] text-alabaster transition-colors hover:border-alabaster hover:bg-alabaster hover:text-obsidian"
                 >
-                  Schedule a Call
-                  <ArrowRight
-                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
-                    aria-hidden="true"
-                  />
+                  Contact Us
                 </Link>
               </ScrollcraftMagnet>
-
-              <Link
-                href="/funnel?view=crm"
-                className="border-b border-sage/45 pb-1 text-[13px] font-medium tracking-[0.05em] text-sage transition-colors hover:border-alabaster hover:text-alabaster"
-              >
-                Explore GHL CRM Demo →
-              </Link>
             </div>
           </div>
         </ScrollcraftSpotlightCard>

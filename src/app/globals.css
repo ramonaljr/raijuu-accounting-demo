@@ -2,13 +2,13 @@
 
 @theme inline {
   /* Core Aldergate / Bridgeway Palette */
-  --color-canvas: #f4f4f2;
-  --color-alabaster: #f4f4f2;
+  --color-canvas: #f2f3f3;
+  --color-alabaster: #f2f3f3;
   --color-pure: #ffffff;
-  --color-surface: #e6e8e6;
-  --color-stone: #e6e8e6;
-  --color-line: #d4dad6;
-  --color-line-subtle: #e0e4e1;
+  --color-surface: #e4e7e6;
+  --color-stone: #e4e7e6;
+  --color-line: #cfd5d2;
+  --color-line-subtle: #dce1de;
 
   --color-obsidian: #06110d;
   --color-pine-obsidian: #06110d;
@@ -30,7 +30,7 @@
   --color-sage-glow: rgba(137, 191, 169, 0.18);
 
   --color-ink: #0d1512;
-  --color-muted-ink: #4d5a54;
+  --color-muted-ink: #53605a;
   --color-muted-inverse: #a6b7b0;
 
   /* Typography */
@@ -42,19 +42,19 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #f4f4f2;
+    background-color: #f2f3f3;
     color: #0d1512;
   }
 
   body {
-    background-color: #f4f4f2;
+    background-color: #f2f3f3;
     color: #0d1512;
     overflow-x: clip;
   }
 
   ::selection {
     background-color: #14392c;
-    color: #f4f4f2;
+    color: #f2f3f3;
   }
 }
 
@@ -83,6 +83,32 @@
       rgba(137, 191, 169, 0.24) 360deg
     ),
     radial-gradient(circle at 80% 48%, #1a5441 0%, #0b1f18 48%, #06110d 100%);
+}
+
+/* Bridgeway woven dark emerald architectural chevron banner */
+.aldergate-chevron-banner {
+  background-color: #07140f;
+  background-image:
+    linear-gradient(135deg, rgba(31, 99, 77, 0.26) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(16, 48, 37, 0.58) 25%, transparent 25%),
+    linear-gradient(45deg, rgba(20, 57, 44, 0.42) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(6, 17, 13, 0.95) 25%, #0b2018 25%);
+  background-position: 36px 0, 36px 0, 0 0, 0 0;
+  background-size: 72px 72px;
+  background-repeat: repeat;
+}
+
+/* Subtle embossed cool-mist architectural chevron header band */
+.aldergate-mist-chevrons {
+  background-color: #e4e7e6;
+  background-image:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.55) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(207, 213, 210, 0.45) 25%, transparent 25%),
+    linear-gradient(45deg, rgba(255, 255, 255, 0.35) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(228, 231, 230, 0.85) 25%, #dfe3e1 25%);
+  background-position: 44px 0, 44px 0, 0 0, 0 0;
+  background-size: 88px 88px;
+  background-repeat: repeat;
 }
 
 /* Subtle architectural grid hairline overlay for dark bands */
