@@ -37,7 +37,7 @@ export default function FunnelPage() {
             className="shrink-0"
             aria-label="Aldergate Advisory Home"
           >
-            <AldergateLogo tone="light" showSubtitle />
+            <AldergateLogo tone="light" />
           </Link>
 
           <span className="hidden items-center gap-2 rounded-full border border-sage/30 bg-forest/60 px-3.5 py-1 font-mono text-[12px] uppercase tracking-[0.16em] text-sage md:inline-flex">
@@ -69,14 +69,14 @@ export default function FunnelPage() {
           className="pointer-events-none absolute inset-x-0 top-0 h-[440px]"
           style={{
             background:
-              "radial-gradient(52% 68% at 50% 0%, rgba(31,99,77,0.42) 0%, rgba(6,17,13,0) 76%)",
+              "radial-gradient(52% 68% at 50% 0%, rgba(74,90,53,0.5) 0%, rgba(14,18,9,0) 76%)",
           }}
         />
 
         <section className="relative mx-auto max-w-7xl px-5 pb-20 pt-10 sm:px-8 sm:pt-14">
           {/* Focused Hero */}
           <div data-hide-in-crm className="mx-auto max-w-3xl text-center">
-            <h1 className="mt-4 font-serif text-[clamp(2.4rem,4.8vw,3.9rem)] font-normal leading-[1.06] tracking-[-0.02em] text-alabaster">
+            <h1 className="mt-4 font-ledger text-[clamp(2.4rem,4.8vw,3.9rem)] font-medium leading-[1.06] tracking-[-0.045em] text-alabaster">
               A client intake form, and the CRM behind it.
             </h1>
 

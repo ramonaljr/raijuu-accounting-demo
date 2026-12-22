@@ -7,26 +7,24 @@ import { SiteFooter } from "@/components/site-footer";
 import {
   BRAND,
   MEDIA,
-  PROCESS_STEPS,
-  REVIEWS,
-  SERVICES_ADVISORY,
 } from "@/lib/aldergate-data";
+import { QUOTES, SERVICES, STATS, STEPS } from "@/lib/ledger-data";
+
+const AVATARS = [MEDIA.AVATAR_1, MEDIA.AVATAR_2, MEDIA.AVATAR_3];
 
 export const metadata: Metadata = {
   title: `${BRAND.name} — Basic Brochure Website Demo`,
-  description: `Restrained static CPA & Fractional CFO brochure website for ${BRAND.name} in ${BRAND.serviceArea}.`,
+  description: `Simple brochure website for a small accounting firm: ${BRAND.name} in ${BRAND.serviceArea}.`,
 };
 
 export default function BasicPage() {
-  const featuredReviews = REVIEWS.slice(0, 3);
-
   return (
     <div className="min-h-screen bg-alabaster text-ink">
       {/* Clean Alabaster Header */}
       <header className="sticky top-0 z-40 border-b border-line bg-alabaster/95 backdrop-blur-sm">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
           <Link href="/basic" className="shrink-0" aria-label="Aldergate Advisory Basic Home">
-            <AldergateLogo tone="dark" showSubtitle />
+            <AldergateLogo tone="dark" />
           </Link>
 
           <nav
@@ -65,10 +63,8 @@ export default function BasicPage() {
                 Basic Website Tier · {BRAND.serviceArea}
               </p>
 
-              <h1 className="mt-5 font-serif text-[clamp(2.5rem,5vw,3.95rem)] font-normal leading-[1.06] tracking-[-0.02em] text-ink">
-                Tax, Accounting &amp;{" "}
-                <span className="italic text-forest-accent">Advisory</span>{" "}
-                for Growing Firms.
+              <h1 className="mt-5 font-ledger text-[clamp(2.5rem,5vw,3.95rem)] font-medium leading-[1.06] tracking-[-0.04em] text-ink">
+                Bookkeeping and tax for small businesses.
               </h1>
 
               <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-ink">
@@ -92,13 +88,13 @@ export default function BasicPage() {
               </div>
 
               <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-line pt-7 sm:grid-cols-4">
-                {BRAND.stats.map((stat) => (
-                  <div key={stat.label}>
-                    <dt className="font-mono text-[12px] uppercase tracking-[0.12em] text-muted-ink">
-                      {stat.label}
+                {STATS.map(([value, label]) => (
+                  <div key={label} className="flex flex-col-reverse justify-end">
+                    <dt className="mt-1 text-[13px] leading-snug text-muted-ink">
+                      {label}
                     </dt>
-                    <dd className="mt-1 font-mono text-xl font-semibold tabular-nums text-ink">
-                      {stat.value}
+                    <dd className="text-xl font-semibold tabular-nums text-ink">
+                      {value}
                     </dd>
                   </div>
                 ))}
@@ -109,12 +105,12 @@ export default function BasicPage() {
               <div className="overflow-hidden rounded-lg border border-line bg-stone">
                 <img
                   src={MEDIA.ADVISOR_MEETING}
-                  alt="Aldergate Advisory CPAs reviewing financial statements with business leadership"
+                  alt="An accountant going through the numbers with two clients"
                   className="aspect-[4/3] w-full object-cover"
                 />
               </div>
               <div className="mt-3 flex flex-wrap items-center justify-between gap-2 font-mono text-[12px] uppercase tracking-[0.12em] text-muted-ink">
-                <span>Partner-Led Representation</span>
+                <span>New York &amp; Austin</span>
                 <span>Est. {BRAND.foundedYear}</span>
               </div>
             </div>
@@ -128,43 +124,37 @@ export default function BasicPage() {
               <p className="font-mono text-[12px] uppercase tracking-[0.16em] text-forest-accent">
                 Core Services
               </p>
-              <h2 className="mt-2 font-serif text-3xl font-normal tracking-[-0.02em] text-ink sm:text-4xl">
-                Straightforward accounting &amp; advisory scope
+              <h2 className="mt-2 font-ledger text-3xl font-medium tracking-[-0.04em] text-ink sm:text-4xl">
+                What we do, and what it costs
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-muted-ink sm:text-base">
-                Fixed monthly retainers covering proactive tax planning,
-                accrual bookkeeping, and executive reporting without hourly
-                billing surprises.
+                Every price is fixed and agreed before we start.
               </p>
             </div>
 
             <div className="mt-10 grid gap-5 md:grid-cols-2">
-              {SERVICES_ADVISORY.map((service) => (
+              {SERVICES.map((service) => (
                 <article
-                  key={service.id}
-                  className="flex flex-col rounded-lg border border-line bg-alabaster/60 p-6 transition-colors hover:border-forest-accent/40 hover:bg-alabaster sm:p-7"
+                  key={service.slug}
+                  className="flex flex-col rounded-lg border border-line bg-alabaster/60 p-6 sm:p-7 md:last:odd:col-span-2"
                 >
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="font-mono text-xs font-medium text-forest-accent">
-                      {service.index}
-                    </span>
-                    <span className="font-mono text-[12px] uppercase tracking-[0.12em] text-muted-ink">
-                      {service.cadence}
-                    </span>
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                    <h3 className="font-ledger text-2xl font-medium tracking-[-0.03em] text-ink">
+                      {service.title}
+                    </h3>
+                    <p className="text-sm text-muted-ink">
+                      <span className="text-lg font-semibold text-ink">
+                        {service.price}
+                      </span>{" "}
+                      {service.unit}
+                    </p>
                   </div>
-
-                  <h3 className="mt-3 font-serif text-2xl font-normal text-ink">
-                    {service.title}
-                  </h3>
-                  <p className="mt-1 text-xs font-medium text-forest-accent">
-                    {service.tagline}
-                  </p>
                   <p className="mt-3 text-sm leading-relaxed text-muted-ink">
-                    {service.description}
+                    {service.text}
                   </p>
 
-                  <ul className="mt-5 space-y-2 border-t border-line pt-4 text-xs text-ink/85">
-                    {service.deliverables.map((item) => (
+                  <ul className="mt-5 space-y-2 border-t border-line pt-4 text-[13px] text-ink/85">
+                    {service.included.slice(0, 4).map((item) => (
                       <li key={item} className="flex items-start gap-2">
                         <Check
                           className="mt-0.5 h-3.5 w-3.5 shrink-0 text-forest-accent"
@@ -188,39 +178,29 @@ export default function BasicPage() {
                 <p className="font-mono text-[12px] uppercase tracking-[0.16em] text-forest-accent">
                   How We Work
                 </p>
-                <h2 className="mt-2 font-serif text-3xl font-normal tracking-[-0.02em] text-ink sm:text-4xl">
-                  Four predictable phases from audit to ongoing counsel
+                <h2 className="mt-2 font-ledger text-3xl font-medium tracking-[-0.04em] text-ink sm:text-4xl">
+                  What happens after you call
                 </h2>
                 <p className="mt-3 text-sm leading-relaxed text-muted-ink">
-                  Every engagement follows a structured onboarding timeline so
-                  your team never wonders what happens next.
+                  We speak to your last accountant, so you don&apos;t have to.
                 </p>
               </div>
 
               <ol className="divide-y divide-line rounded-lg border border-line bg-pure lg:col-span-8">
-                {PROCESS_STEPS.map((item) => (
+                {STEPS.map((item) => (
                   <li
-                    key={item.step}
-                    className="grid gap-3 p-6 sm:grid-cols-12 sm:items-start sm:gap-5"
+                    key={item.when}
+                    className="grid gap-2 p-6 sm:grid-cols-12 sm:gap-5"
                   >
-                    <div className="flex items-center gap-3 sm:col-span-3 sm:flex-col sm:items-start sm:gap-1">
-                      <span className="font-mono text-sm font-semibold text-forest-accent">
-                        Step {item.step}
-                      </span>
-                      <span className="font-mono text-[12px] uppercase tracking-[0.12em] text-muted-ink">
-                        {item.duration}
-                      </span>
-                    </div>
-
+                    <p className="text-sm font-semibold text-forest-accent sm:col-span-3">
+                      {item.when}
+                    </p>
                     <div className="sm:col-span-9">
                       <h3 className="text-base font-semibold text-ink">
                         {item.title}
                       </h3>
                       <p className="mt-1.5 text-sm leading-relaxed text-muted-ink">
-                        {item.description}
-                      </p>
-                      <p className="mt-2.5 font-mono text-[12px] text-forest-accent">
-                        Deliverable: {item.deliverable}
+                        {item.text}
                       </p>
                     </div>
                   </li>
@@ -238,8 +218,8 @@ export default function BasicPage() {
                 <p className="font-mono text-[12px] uppercase tracking-[0.16em] text-forest-accent">
                   Client Perspectives
                 </p>
-                <h2 className="mt-2 font-serif text-3xl font-normal tracking-[-0.02em] text-ink sm:text-4xl">
-                  Trusted by founders &amp; operators
+                <h2 className="mt-2 font-ledger text-3xl font-medium tracking-[-0.04em] text-ink sm:text-4xl">
+                  What clients say
                 </h2>
               </div>
               <span className="font-mono text-[12px] uppercase tracking-[0.12em] text-muted-ink">
@@ -248,28 +228,26 @@ export default function BasicPage() {
             </div>
 
             <div className="mt-10 grid gap-5 md:grid-cols-3">
-              {featuredReviews.map((review) => (
+              {QUOTES.map((review, i) => (
                 <figure
-                  key={review.id}
+                  key={review.name}
                   className="flex flex-col justify-between rounded-lg border border-line bg-pure p-6"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
                       <div
                         className="flex items-center gap-0.5 text-forest-accent"
+                        role="img"
                         aria-label="5 out of 5 stars"
                       >
-                        {Array.from({ length: 5 }).map((_, i) => (
+                        {Array.from({ length: 5 }).map((_, star) => (
                           <Star
-                            key={i}
+                            key={star}
                             className="h-3.5 w-3.5 fill-current"
                             aria-hidden="true"
                           />
                         ))}
                       </div>
-                      <span className="rounded-sm bg-forest/8 px-2 py-0.5 font-mono text-[12px] font-medium text-forest-accent">
-                        {review.savingsDelta}
-                      </span>
                     </div>
 
                     <blockquote className="mt-4 text-sm leading-relaxed text-ink/90">
@@ -279,16 +257,16 @@ export default function BasicPage() {
 
                   <figcaption className="mt-6 flex items-center gap-3 border-t border-line pt-4">
                     <img
-                      src={review.avatar}
-                      alt={review.author}
+                      src={AVATARS[i]}
+                      alt=""
                       className="h-10 w-10 rounded-full border border-line object-cover"
                     />
                     <div className="min-w-0">
                       <p className="truncate text-sm font-semibold text-ink">
-                        {review.author}
+                        {review.name}
                       </p>
                       <p className="truncate text-xs text-muted-ink">
-                        {review.role}, {review.company}
+                        {review.role}
                       </p>
                     </div>
                   </figcaption>
@@ -305,13 +283,12 @@ export default function BasicPage() {
               <p className="font-mono text-[12px] uppercase tracking-[0.16em] text-forest-accent">
                 Contact Desk
               </p>
-              <h2 className="mt-2 font-serif text-3xl font-normal tracking-[-0.02em] text-ink sm:text-4xl">
-                Speak with a senior advisor
+              <h2 className="mt-2 font-ledger text-3xl font-medium tracking-[-0.04em] text-ink sm:text-4xl">
+                Talk to us
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-muted-ink">
-                Send your entity details for a preliminary review. In a live
-                Basic brochure build, inquiries route directly to your firm&apos;s
-                shared inbox.
+                Tell us about your business and what is bothering you. This is a
+                demo form, so nothing is sent.
               </p>
 
               <ul className="mt-7 space-y-4 text-sm text-ink/85">

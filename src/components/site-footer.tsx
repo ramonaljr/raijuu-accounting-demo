@@ -34,7 +34,7 @@ export function SiteFooter({ tone = "dark" }: SiteFooterProps) {
             <div className="flex flex-col justify-between lg:col-span-6">
               <div>
                 <Link href="/" aria-label="Aldergate Advisory Home" className="inline-block">
-                  <AldergateLogo tone="dark" size="xl" />
+                  <AldergateLogo tone="dark" />
                 </Link>
                 <p className="mt-4 max-w-xs text-[12px] leading-relaxed text-muted-ink">
                   Year-round tax and bookkeeping for companies run by their owners.
@@ -209,9 +209,9 @@ export function SiteFooter({ tone = "dark" }: SiteFooterProps) {
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <div className="grid gap-12 pb-14 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
-            <AldergateLogo tone="light" showSubtitle />
+            <AldergateLogo tone="light" />
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted-inverse">
-              Receive quarterly briefings on federal tax elections, multi-state nexus updates, and fractional CFO benchmarks. Clear counsel, never spam.
+              One short note a quarter on tax deadlines and what they mean for your business.
             </p>
 
             {subscribed ? (
@@ -233,14 +233,14 @@ export function SiteFooter({ tone = "dark" }: SiteFooterProps) {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="partner@company.com"
+                  placeholder="you@company.com"
                   className="min-w-0 flex-1 rounded-md border border-white/15 bg-obsidian-elevated px-4 py-3 text-sm text-alabaster placeholder:text-muted-inverse/60 outline-none transition-colors focus:border-sage"
                 />
                 <button
                   type="submit"
                   className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-md bg-sage px-5 py-3 text-sm font-semibold text-obsidian transition-colors hover:bg-sage-hover"
                 >
-                  Brief me
+                  Subscribe
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
               </form>
