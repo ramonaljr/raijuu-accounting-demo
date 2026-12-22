@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Instrument_Serif, Geist } from "next/font/google";
+import { Geist, Host_Grotesk } from "next/font/google";
 import { DemoSwitcher } from "@/components/demo-switcher";
 import { PageMotion } from "@/components/page-motion";
 import { BRAND } from "@/lib/aldergate-data";
@@ -11,11 +11,9 @@ const geist = Geist({
   display: "swap",
 });
 
-const instrumentSerif = Instrument_Serif({
+const host = Host_Grotesk({
   subsets: ["latin"],
-  weight: ["400"],
-  style: ["normal", "italic"],
-  variable: "--font-serif",
+  variable: "--font-host",
   display: "swap",
 });
 
@@ -36,7 +34,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geist.variable} ${instrumentSerif.variable}`}
+      className={`${geist.variable} ${host.variable}`}
     >
       <body className="min-h-screen bg-canvas font-sans text-ink antialiased">
         {children}

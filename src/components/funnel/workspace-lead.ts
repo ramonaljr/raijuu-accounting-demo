@@ -90,10 +90,10 @@ export function hydrateSeedLead(
     estimatedTaxSavingsUsd: seed.estimatedTaxSavingsUsd,
     recommendedPackage:
       seed.retainerArrUsd >= 45000
-        ? "Executive CFO Partner"
+        ? "Multi-state"
         : seed.retainerArrUsd >= 28000
-          ? "Growth Advisory"
-          : "Core Tax & Close",
+          ? "Company"
+          : "Solo",
     assignedPartner: seed.assignedPartner,
     responseSla:
       seed.tier === "Hot" ? "< 15 min partner SMS" : "Same business day",

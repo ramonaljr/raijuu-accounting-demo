@@ -13,10 +13,15 @@ import {
   Lock,
   RotateCcw,
   ShieldCheck,
-  Sparkles,
   TrendingDown,
 } from "lucide-react";
 import type { AccountingWebhookPayload } from "@/components/funnel/workspace-lead";
+import {
+  StepHeading,
+  StepPrompt,
+  focusFirstInvalid,
+  useStepGuide,
+} from "@/components/funnel/step-guide";
 import { NextSteps } from "@/components/crm/next-steps";
 import { CRM_LOOK } from "@/components/funnel/crm-dashboard";
 import { useHostBrand } from "@/lib/use-host-brand";
@@ -133,6 +138,13 @@ const STEP_LABELS = [
   "Contact",
 ] as const;
 
+/** What each step needs before the visitor can move on */
+const STEP_QUESTIONS: Record<string, string>[] = [
+  { entity: "a business structure" },
+  { revenue: "your revenue range" },
+  { goal: "a goal", timeline: "a timeline" },
+];
+
 export interface AccountingSubmissionSnapshot {
   input: AccountingLeadInput;
   scoring: AccountingLeadScoreResult;
@@ -162,6 +174,8 @@ export function FunnelFlow({
     setMounted(true);
   }, []);
 
+  const guide = useStepGuide();
+  const { pick } = guide;
   const [step, setStep] = useState(0);
   const [direction, setDirection] = useState(1);
 
@@ -203,6 +217,7 @@ export function FunnelFlow({
       const mapped = mapQueryEntity(rawEntity);
       if (mapped) {
         setEntity(mapped);
+        pick("entity");
         const label =
           FUNNEL_ENTITY_OPTIONS.find((o) => o.value === mapped)?.label ??
           mapped;
@@ -221,6 +236,7 @@ export function FunnelFlow({
             ) / 20000,
           ) * 20000;
         setAnnualProfitUsd(clamped);
+        pick("revenue");
         setRevenue(profitToRevenueBand(clamped));
         seededParts.push(`${formatCompactUsd(clamped)} net profit`);
       }
@@ -231,7 +247,7 @@ export function FunnelFlow({
         `Pre-filled from Tax Savings Model: ${seededParts.join(" · ")}`,
       );
     }
-  }, [searchParams]);
+  }, [searchParams, pick]);
 
   const liveTaxModel = useMemo(
     () =>
@@ -252,11 +268,13 @@ export function FunnelFlow({
 
   function handleSelectRevenue(next: FunnelRevenueValue) {
     setRevenue(next);
+    guide.pick("revenue");
     setAnnualProfitUsd(REVENUE_MIDPOINT_PROFIT[next]);
   }
 
   function handleProfitSlider(val: number) {
     setAnnualProfitUsd(val);
+    guide.pick("revenue");
     setRevenue(profitToRevenueBand(val));
   }
 
@@ -287,6 +305,7 @@ export function FunnelFlow({
 
     if (Object.keys(errors).length > 0) {
       setFormErrors(errors);
+      focusFirstInvalid(event.currentTarget);
       return;
     }
 
@@ -343,6 +362,8 @@ export function FunnelFlow({
     setSelectedTime("");
     setDirection(-1);
     setStep(0);
+    setPreseededNote(null);
+    guide.reset();
   }
 
   const activeDay = slotDays.find((d) => d.id === selectedDayId) ?? slotDays[0];
@@ -368,13 +389,6 @@ export function FunnelFlow({
 
   if (submission) {
     const firstName = submission.input.name?.trim().split(/\s+/)[0] || "there";
-    const tierBadgeClass =
-      submission.scoring.tier === "Hot"
-        ? "border-emerald-lens bg-[#e0ede7] text-emerald-lens"
-        : submission.scoring.tier === "Warm"
-          ? "border-emerald-lens bg-canvas text-obsidian"
-          : "border-line bg-canvas text-muted-ink";
-
     return (
       <motion.div
         initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
@@ -387,37 +401,29 @@ export function FunnelFlow({
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-2xl">
               <div className="flex flex-wrap items-center gap-2.5">
-                <span
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[12px] font-medium tabular-nums ${tierBadgeClass}`}
-                >
-                  <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                  {submission.scoring.score} / 100 ·{" "}
-                  {submission.scoring.tierLabel}
-                </span>
                 <span className="rounded-full border border-line bg-canvas px-3 py-1 text-[12px] text-muted-ink">
-                  Instant Tax Blueprint
+                  Your estimate
                 </span>
               </div>
 
-              <h2 className="mt-4 font-serif text-3xl font-normal leading-tight tracking-[-0.02em] text-obsidian sm:text-4xl">
-                {firstName}, {submission.input.company} qualifies for{" "}
+              <StepHeading ready={guide.ready} className="mt-4 font-ledger text-3xl font-medium leading-tight tracking-[-0.02em] text-obsidian sm:text-4xl">
+                {firstName}, the{" "}
                 <span className="text-emerald-lens">
-                  {submission.scoring.recommendedPackage}.
-                </span>
-              </h2>
+                  {submission.scoring.recommendedPackage} plan
+                </span>{" "}
+                fits {submission.input.company}.
+              </StepHeading>
 
               <p className="mt-2.5 text-sm leading-relaxed text-muted-ink">
-                Based on your{" "}
-                <span className="text-obsidian">{submission.input.entity}</span>{" "}
-                structure and{" "}
+                This is based on{" "}
                 <span className="tabular-nums text-obsidian">
                   {formatUsd(submission.taxModel.annualProfitUsd)}
                 </span>{" "}
-                modeled annual profit, your file has been routed to{" "}
+                profit a year.{" "}
                 <span className="font-medium text-emerald-lens">
                   {submission.scoring.assignedPartner}
                 </span>{" "}
-                ({submission.scoring.responseSla}).
+                will take your call.
               </p>
             </div>
 
@@ -438,15 +444,15 @@ export function FunnelFlow({
                 className="inline-flex shrink-0 items-center justify-center gap-2 rounded-sm border border-line bg-canvas px-4 py-2.5 text-xs font-medium text-obsidian transition-colors hover:border-emerald-lens hover:text-emerald-lens"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                Run another inquiry
+                Start again
               </button>
             </div>
           </div>
 
           <dl className="mt-7 grid grid-cols-2 gap-3 border-t border-line pt-6 lg:grid-cols-4">
-            <div className="rounded-lg border border-emerald-lens bg-[#e0ede7] p-4">
+            <div className="rounded-lg border border-emerald-lens bg-[#eef0dc] p-4">
               <dt className="text-[12px] text-muted-ink">
-                Est. Annual Tax Saved
+                Est. Tax Saved a Year
               </dt>
               <dd className="mt-1 text-2xl font-medium tabular-nums text-emerald-lens">
                 {formatUsd(submission.scoring.estimatedTaxSavingsUsd)}
@@ -454,7 +460,7 @@ export function FunnelFlow({
             </div>
             <div className="rounded-lg border border-line bg-canvas p-4">
               <dt className="text-[12px] text-muted-ink">
-                Effective Rate Drop
+                Tax Rate
               </dt>
               <dd className="mt-1 text-2xl font-medium tabular-nums text-obsidian">
                 {submission.taxModel.currentEffectiveRatePct}% →{" "}
@@ -463,7 +469,7 @@ export function FunnelFlow({
             </div>
             <div className="rounded-lg border border-line bg-canvas p-4">
               <dt className="text-[12px] text-muted-ink">
-                5-Yr Compounded Impact
+                Saved Over 5 Years
               </dt>
               <dd className="mt-1 text-2xl font-medium tabular-nums text-obsidian">
                 {formatCompactUsd(
@@ -473,30 +479,14 @@ export function FunnelFlow({
             </div>
             <div className="rounded-lg border border-line bg-canvas p-4">
               <dt className="text-[12px] text-muted-ink">
-                Modeled Retainer ARR
+                Your Contact
               </dt>
               <dd className="mt-1 text-2xl font-medium tabular-nums text-obsidian">
-                {formatUsd(submission.scoring.estimatedRetainerArrUsd)}
+                {submission.scoring.assignedPartner.split(",")[0]}
               </dd>
             </div>
           </dl>
 
-          {submission.scoring.reasons.length > 0 && (
-            <div className="mt-4 flex flex-wrap gap-2">
-              {submission.scoring.reasons.map((reason) => (
-                <span
-                  key={reason}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-line bg-canvas px-3 py-1 text-[12px] text-obsidian"
-                >
-                  <Check
-                    className="h-3 w-3 text-emerald-lens"
-                    aria-hidden="true"
-                  />
-                  {reason}
-                </span>
-              ))}
-            </div>
-          )}
         </section>
 
         {/* Slot Picker + Live Automation Trace */}
@@ -504,21 +494,21 @@ export function FunnelFlow({
           <section className="flex flex-col rounded-xl border border-line bg-pure p-6 lg:col-span-5 sm:p-7">
             <div className="inline-flex items-center gap-2 text-[12px] text-emerald-lens">
               <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
-              Step 2 · Reserve Partner Call
+              Step 2 · Book a first call
             </div>
-            <h3 className="mt-1.5 font-serif text-2xl font-normal tracking-[-0.015em] text-obsidian">
+            <h3 className="mt-1.5 font-ledger text-2xl font-medium tracking-[-0.015em] text-obsidian">
               Book a 15-minute diagnostic
             </h3>
             <p className="mt-2 text-xs leading-relaxed text-muted-ink">
-              Simulated booking calendar showing how qualified inquiries
-              self-schedule and auto-advance inside the CRM pipeline.
+              Choose a day and time for your first call. This is a demo, so
+              nothing is really booked.
             </p>
 
             {bookedSlotLabel ? (
               <div
                 role="status"
                 aria-live="polite"
-                className="mt-6 flex flex-1 flex-col justify-between rounded-lg border border-emerald-lens bg-[#e0ede7] p-5"
+                className="mt-6 flex flex-1 flex-col justify-between rounded-lg border border-emerald-lens bg-[#eef0dc] p-5"
               >
                 <div>
                   <div className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-sage/20 text-emerald-lens">
@@ -536,10 +526,6 @@ export function FunnelFlow({
                     <span className="text-obsidian">
                       {submission.input.email}
                     </span>
-                    . Your CRM card has moved to{" "}
-                    <strong className="text-emerald-lens">
-                      Discovery Booked
-                    </strong>
                     .
                   </p>
                 </div>
@@ -561,14 +547,14 @@ export function FunnelFlow({
                     return (
                       <button
                         key={day.id}
-                        type="button"
+                        type="button" aria-pressed={isActive}
                         onClick={() => {
                           setSelectedDayId(day.id);
                           setSelectedTime("");
                         }}
                         className={`rounded-md border px-3 py-2.5 text-center transition-colors ${
                           isActive
-                            ? "border-emerald-lens bg-[#e0ede7] text-obsidian"
+                            ? "border-emerald-lens bg-[#eef0dc] text-obsidian"
                             : "border-line bg-canvas text-muted-ink hover:border-line hover:text-obsidian"
                         }`}
                       >
@@ -593,7 +579,7 @@ export function FunnelFlow({
                       return (
                         <button
                           key={time}
-                          type="button"
+                          type="button" aria-pressed={isSelected}
                           onClick={() => setSelectedTime(time)}
                           className={`inline-flex items-center justify-center gap-1.5 rounded-md border px-3 py-2.5 text-xs tabular-nums transition-colors ${
                             isSelected
@@ -671,7 +657,7 @@ export function FunnelFlow({
             </span>
           </div>
 
-          <span className="hidden items-center gap-1.5 text-[12px] tabular-nums text-muted-ink sm:inline-flex">
+          <span className={guide.picked("revenue") ? "hidden items-center gap-1.5 text-[12px] tabular-nums text-muted-ink sm:inline-flex" : "hidden"}>
             <TrendingDown
               className="h-3.5 w-3.5 text-emerald-lens"
               aria-hidden="true"
@@ -696,7 +682,7 @@ export function FunnelFlow({
         </div>
 
         {preseededNote && (
-          <p className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-emerald-lens bg-[#e0ede7] px-3 py-1 text-[12px] text-emerald-lens">
+          <p className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-emerald-lens bg-[#eef0dc] px-3 py-1 text-[12px] text-emerald-lens">
             <Check className="h-3 w-3" aria-hidden="true" />
             {preseededNote}
           </p>
@@ -720,25 +706,24 @@ export function FunnelFlow({
           >
             {step === 0 && (
               <div>
-                <h2 className="font-serif text-3xl font-normal tracking-[-0.02em] text-obsidian sm:text-4xl">
-                  Which entity structure fits your business today?
-                </h2>
+                <StepHeading ready={guide.ready} className="font-ledger text-3xl font-medium tracking-[-0.02em] text-obsidian sm:text-4xl">
+                  How is your business set up?
+                </StepHeading>
                 <p className="mt-2 text-sm text-muted-ink">
-                  Determines baseline tax exposure, reasonable-compensation
-                  rules, and partner specialist routing.
+                  This decides which taxes apply and who should call you.
                 </p>
 
-                <div className="mt-6 grid gap-3 sm:grid-cols-2">
+                <div role="group" aria-label="Entity" className="mt-6 grid gap-3 sm:grid-cols-2">
                   {FUNNEL_ENTITY_OPTIONS.map((option) => {
-                    const selected = entity === option.value;
+                    const selected = guide.picked("entity") && entity === option.value;
                     return (
                       <button
                         key={option.value}
-                        type="button"
-                        onClick={() => setEntity(option.value)}
+                        type="button" aria-pressed={selected}
+                        onClick={() => { setEntity(option.value); guide.pick("entity"); }}
                         className={`flex flex-col rounded-lg border p-4 text-left transition-colors ${
                           selected
-                            ? "border-emerald-lens bg-[#e0ede7]"
+                            ? "border-emerald-lens bg-[#eef0dc]"
                             : "border-line bg-canvas hover:border-line"
                         }`}
                       >
@@ -775,25 +760,25 @@ export function FunnelFlow({
 
             {step === 1 && (
               <div>
-                <h2 className="font-serif text-3xl font-normal tracking-[-0.02em] text-obsidian sm:text-4xl">
-                  What is your annual revenue &amp; net profit range?
-                </h2>
+                <StepHeading ready={guide.ready} className="font-ledger text-3xl font-medium tracking-[-0.02em] text-obsidian sm:text-4xl">
+                  How much does the business make?
+                </StepHeading>
                 <p className="mt-2 text-sm text-muted-ink">
-                  Select a revenue tier below or dial in your estimated annual
-                  net profit for a tighter tax blueprint.
+                  Choose your yearly revenue. You can also set your profit for a
+                  closer estimate.
                 </p>
 
-                <div className="mt-6 grid gap-3 sm:grid-cols-2">
+                <div role="group" aria-label="Annual revenue" className="mt-6 grid gap-3 sm:grid-cols-2">
                   {FUNNEL_REVENUE_OPTIONS.map((option) => {
-                    const selected = revenue === option.value;
+                    const selected = guide.picked("revenue") && revenue === option.value;
                     return (
                       <button
                         key={option.value}
-                        type="button"
+                        type="button" aria-pressed={selected}
                         onClick={() => handleSelectRevenue(option.value)}
                         className={`flex flex-col rounded-lg border p-4 text-left transition-colors ${
                           selected
-                            ? "border-emerald-lens bg-[#e0ede7]"
+                            ? "border-emerald-lens bg-[#eef0dc]"
                             : "border-line bg-canvas hover:border-line"
                         }`}
                       >
@@ -825,7 +810,7 @@ export function FunnelFlow({
                       Estimated annual net profit
                     </label>
                     <span className="text-xl font-medium tabular-nums text-emerald-lens">
-                      {formatUsd(annualProfitUsd)}
+                      {guide.picked("revenue") ? formatUsd(annualProfitUsd) : "Not set"}
                     </span>
                   </div>
                   <input
@@ -841,8 +826,9 @@ export function FunnelFlow({
                   <div className="mt-2 flex justify-between text-[12px] tabular-nums text-muted-ink">
                     <span>$120k</span>
                     <span>
-                      Est. {formatUsd(liveTaxModel.estimatedAnnualSavingsUsd)}
-                      /yr saved · {liveTaxModel.recommendedTier}
+                      {guide.picked("revenue")
+                        ? `Est. ${formatUsd(liveTaxModel.estimatedAnnualSavingsUsd)}/yr saved`
+                        : "Drag to set"}
                     </span>
                     <span>$2.5M</span>
                   </div>
@@ -853,28 +839,28 @@ export function FunnelFlow({
             {step === 2 && (
               <div className="space-y-7">
                 <div>
-                  <h2 className="font-serif text-3xl font-normal tracking-[-0.02em] text-obsidian sm:text-4xl">
-                    Primary advisory goal &amp; target timeline
-                  </h2>
+                  <StepHeading ready={guide.ready} className="font-ledger text-3xl font-medium tracking-[-0.02em] text-obsidian sm:text-4xl">
+                    What do you need, and by when?
+                  </StepHeading>
                   <p className="mt-2 text-sm text-muted-ink">
-                    These inputs calibrate your readiness score, partner
-                    matching, and what we send you first.
+                    These answers decide who you speak to and what we send you
+                    first.
                   </p>
                 </div>
 
                 <div>
                   <p className="text-[12px] text-muted-ink">Primary goal</p>
-                  <div className="mt-2.5 grid gap-2.5 sm:grid-cols-2">
+                  <div role="group" aria-label="Primary goal" className="mt-2.5 grid gap-2.5 sm:grid-cols-2">
                     {FUNNEL_GOAL_OPTIONS.map((option) => {
-                      const selected = goal === option.value;
+                      const selected = guide.picked("goal") && goal === option.value;
                       return (
                         <button
                           key={option.value}
-                          type="button"
-                          onClick={() => setGoal(option.value)}
+                          type="button" aria-pressed={selected}
+                          onClick={() => { setGoal(option.value); guide.pick("goal"); }}
                           className={`rounded-lg border p-4 text-left transition-colors ${
                             selected
-                              ? "border-emerald-lens bg-[#e0ede7]"
+                              ? "border-emerald-lens bg-[#eef0dc]"
                               : "border-line bg-canvas hover:border-line"
                           }`}
                         >
@@ -892,17 +878,17 @@ export function FunnelFlow({
 
                 <div>
                   <p className="text-[12px] text-muted-ink">Target timeline</p>
-                  <div className="mt-2.5 grid gap-2.5 sm:grid-cols-2">
+                  <div role="group" aria-label="Target timeline" className="mt-2.5 grid gap-2.5 sm:grid-cols-2">
                     {FUNNEL_TIMELINE_OPTIONS.map((option) => {
-                      const selected = timeline === option.value;
+                      const selected = guide.picked("timeline") && timeline === option.value;
                       return (
                         <button
                           key={option.value}
-                          type="button"
-                          onClick={() => setTimeline(option.value)}
+                          type="button" aria-pressed={selected}
+                          onClick={() => { setTimeline(option.value); guide.pick("timeline"); }}
                           className={`rounded-lg border p-4 text-left transition-colors ${
                             selected
-                              ? "border-emerald-lens bg-[#e0ede7]"
+                              ? "border-emerald-lens bg-[#eef0dc]"
                               : "border-line bg-canvas hover:border-line"
                           }`}
                         >
@@ -935,18 +921,17 @@ export function FunnelFlow({
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <h2 className="font-serif text-3xl font-normal tracking-[-0.02em] text-obsidian sm:text-4xl">
-                      Where should we deliver your Tax Blueprint?
-                    </h2>
+                    <StepHeading ready={guide.ready} className="font-ledger text-3xl font-medium tracking-[-0.02em] text-obsidian sm:text-4xl">
+                      Where should we send your estimate?
+                    </StepHeading>
                     <p className="mt-2 text-sm text-muted-ink">
-                      Submit to calculate your readiness score, reserve a
-                      partner call and see each step.
+                      See your estimate, then pick a time for your first call.
                     </p>
                   </div>
                   <button
                     type="button"
                     onClick={handlePrefillSample}
-                    className="rounded-sm border border-emerald-lens bg-[#e0ede7] px-3 py-1.5 text-[12px] text-emerald-lens transition-colors hover:border-emerald-lens hover:bg-[#e0ede7]"
+                    className="rounded-sm border border-emerald-lens bg-[#eef0dc] px-3 py-1.5 text-[12px] text-emerald-lens transition-colors hover:border-emerald-lens hover:bg-[#eef0dc]"
                   >
                     Prefill sample inquiry
                   </button>
@@ -962,6 +947,8 @@ export function FunnelFlow({
                     </label>
                     <input
                       id="funnel-name"
+ aria-invalid={Boolean(formErrors.fullName)}
+ aria-describedby={Boolean(formErrors.fullName) ? "funnel-name-error" : undefined}
                       type="text"
                       autoComplete="name"
                       placeholder="Morgan Halstead"
@@ -978,7 +965,7 @@ export function FunnelFlow({
                       }`}
                     />
                     {formErrors.fullName && (
-                      <p className="mt-1 text-xs text-red-700">
+                      <p id="funnel-name-error" role="alert" className="mt-1 text-xs text-red-700">
                         {formErrors.fullName}
                       </p>
                     )}
@@ -994,6 +981,8 @@ export function FunnelFlow({
                     </label>
                     <input
                       id="funnel-company"
+ aria-invalid={Boolean(formErrors.company)}
+ aria-describedby={Boolean(formErrors.company) ? "funnel-company-error" : undefined}
                       type="text"
                       autoComplete="organization"
                       placeholder="Halstead Architectural Studio"
@@ -1008,7 +997,7 @@ export function FunnelFlow({
                       }`}
                     />
                     {formErrors.company && (
-                      <p className="mt-1 text-xs text-red-700">
+                      <p id="funnel-company-error" role="alert" className="mt-1 text-xs text-red-700">
                         {formErrors.company}
                       </p>
                     )}
@@ -1023,6 +1012,8 @@ export function FunnelFlow({
                     </label>
                     <input
                       id="funnel-email"
+ aria-invalid={Boolean(formErrors.email)}
+ aria-describedby={Boolean(formErrors.email) ? "funnel-email-error" : undefined}
                       type="email"
                       autoComplete="email"
                       placeholder="morgan@halstead-demo.example"
@@ -1037,7 +1028,7 @@ export function FunnelFlow({
                       }`}
                     />
                     {formErrors.email && (
-                      <p className="mt-1 text-xs text-red-700">
+                      <p id="funnel-email-error" role="alert" className="mt-1 text-xs text-red-700">
                         {formErrors.email}
                       </p>
                     )}
@@ -1052,6 +1043,8 @@ export function FunnelFlow({
                     </label>
                     <input
                       id="funnel-phone"
+ aria-invalid={Boolean(formErrors.phone)}
+ aria-describedby={Boolean(formErrors.phone) ? "funnel-phone-error" : undefined}
                       type="tel"
                       autoComplete="tel"
                       placeholder="(212) 555-0149"
@@ -1066,7 +1059,7 @@ export function FunnelFlow({
                       }`}
                     />
                     {formErrors.phone && (
-                      <p className="mt-1 text-xs text-red-700">
+                      <p id="funnel-phone-error" role="alert" className="mt-1 text-xs text-red-700">
                         {formErrors.phone}
                       </p>
                     )}
@@ -1091,6 +1084,8 @@ export function FunnelFlow({
           </motion.div>
         </AnimatePresence>
 
+        <StepPrompt className="mt-5 text-red-700">{guide.prompt}</StepPrompt>
+
         {/* Navigation Footer */}
         <div className="mt-8 flex items-center justify-between gap-4 border-t border-line pt-6">
           <button
@@ -1110,7 +1105,9 @@ export function FunnelFlow({
           {step < 3 ? (
             <button
               type="button"
-              onClick={() => goToStep(step + 1)}
+              onClick={() => {
+                if (guide.check(STEP_QUESTIONS[step])) goToStep(step + 1);
+              }}
               className="inline-flex items-center gap-2 rounded-sm bg-sage px-6 py-3 text-xs font-semibold text-obsidian transition-colors hover:bg-sage-hover"
             >
               Continue

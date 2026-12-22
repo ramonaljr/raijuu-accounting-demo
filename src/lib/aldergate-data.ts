@@ -1,11 +1,11 @@
 export const BRAND = {
   name: "Aldergate Advisory",
   shortName: "Aldergate",
-  tagline: "Disciplined tax strategy and fractional CFO counsel.",
+  tagline: "Bookkeeping and tax for small businesses.",
   subheadline:
-    "Proactive entity structuring, audit-ready monthly closes, and executive financial clarity for growing companies, venture-backed founders, and family offices.",
+    "We are four people in New York and Austin. We keep your books, file your returns and pick up the phone when you call.",
   description:
-    "Aldergate Advisory is a fictional CPA & Fractional CFO firm in New York & Austin. Concept Demo by Raijuu AI & Ramon Vallejera Jr.",
+    "Aldergate Advisory is a fictional four-person accounting firm in New York & Austin. Concept Demo by Raijuu AI & Ramon Vallejera Jr.",
   disclosure: "Concept Demo by Raijuu AI & Ramon Vallejera Jr.",
   disclosureShort: "Concept Demo",
   creditLabel: "Raijuu AI",
@@ -21,41 +21,35 @@ export const BRAND = {
   license: "CPA License #DEMO-NY-88412 · AICPA Member Firm (Fictional)",
   hours: "Mon–Fri · 8:30 AM – 6:00 PM ET",
   foundedYear: 2016,
-  stats: [
-    { label: "Client Tax Saved", value: "$18.4M", detail: "Cumulative modeled & filed savings" },
-    { label: "Monthly Close", value: "5 days", detail: "Median reconciliation SLA" },
-    { label: "Active Entities", value: "240+", detail: "SMBs, startups & holding groups" },
-    { label: "Audit Adjustments", value: "0", detail: "Across 64 institutional reviews" },
-  ],
 } as const;
 
 export const BASE_PATH = "/accounting-demo";
 
 export const MEDIA = {
   HERO_VIDEO: `${BASE_PATH}/media/hero-tokyo.mp4`,
-  HERO_POSTER: `${BASE_PATH}/media/hero-tokyo-poster.jpg`,
+  HERO_POSTER: `${BASE_PATH}/media/hero-tokyo-poster.webp`,
   PROCESS_VIDEO: `${BASE_PATH}/media/process-office.mp4`,
-  PROCESS_POSTER: `${BASE_PATH}/media/process-office-poster.jpg`,
-  PARTNER_TABLE: `${BASE_PATH}/media/partner-table.jpg`,
-  HERO_ARCHITECTURE: `${BASE_PATH}/media/hero-architecture.jpg`,
-  BOARDROOM_TEAM: `${BASE_PATH}/media/boardroom-team.jpg`,
-  ADVISOR_MEETING: `${BASE_PATH}/media/advisor-meeting.jpg`,
-  FOUNDERS_TABLE: `${BASE_PATH}/media/founders-table.jpg`,
-  EXECUTIVE_OFFICE: `${BASE_PATH}/media/executive-office.jpg`,
-  MONTHLY_DESK: `${BASE_PATH}/media/monthly-desk.jpg`,
-  PROJECT_FILES: `${BASE_PATH}/media/project-files.jpg`,
-  TRADE_PORT: `${BASE_PATH}/media/trade-port.jpg`,
-  CPA_AT_DESK: `${BASE_PATH}/media/cpa-at-desk.jpg`,
-  OWNER_WORKSHOP: `${BASE_PATH}/media/owner-workshop.jpg`,
-  WRITTEN_MEMO: `${BASE_PATH}/media/written-memo.jpg`,
-  LOCAL_WAREHOUSE: `${BASE_PATH}/media/local-warehouse.jpg`,
-  SOLO_ARCHITECT: `${BASE_PATH}/media/solo-architect.jpg`,
-  NEW_US_OFFICE: `${BASE_PATH}/media/new-us-office.jpg`,
-  SHOP_OWNER: `${BASE_PATH}/media/shop-owner-invoices.jpg`,
-  STATE_HIGHWAYS: `${BASE_PATH}/media/state-highways.jpg`,
-  AVATAR_1: `${BASE_PATH}/media/avatar-1.jpg`,
-  AVATAR_2: `${BASE_PATH}/media/avatar-2.jpg`,
-  AVATAR_3: `${BASE_PATH}/media/avatar-3.jpg`,
+  PROCESS_POSTER: `${BASE_PATH}/media/process-office-poster.webp`,
+  PARTNER_TABLE: `${BASE_PATH}/media/partner-table.webp`,
+  HERO_ARCHITECTURE: `${BASE_PATH}/media/hero-architecture.webp`,
+  BOARDROOM_TEAM: `${BASE_PATH}/media/boardroom-team.webp`,
+  ADVISOR_MEETING: `${BASE_PATH}/media/advisor-meeting.webp`,
+  FOUNDERS_TABLE: `${BASE_PATH}/media/founders-table.webp`,
+  EXECUTIVE_OFFICE: `${BASE_PATH}/media/executive-office.webp`,
+  MONTHLY_DESK: `${BASE_PATH}/media/monthly-desk.webp`,
+  PROJECT_FILES: `${BASE_PATH}/media/project-files.webp`,
+  TRADE_PORT: `${BASE_PATH}/media/trade-port.webp`,
+  CPA_AT_DESK: `${BASE_PATH}/media/cpa-at-desk.webp`,
+  OWNER_WORKSHOP: `${BASE_PATH}/media/owner-workshop.webp`,
+  WRITTEN_MEMO: `${BASE_PATH}/media/written-memo.webp`,
+  LOCAL_WAREHOUSE: `${BASE_PATH}/media/local-warehouse.webp`,
+  SOLO_ARCHITECT: `${BASE_PATH}/media/solo-architect.webp`,
+  NEW_US_OFFICE: `${BASE_PATH}/media/new-us-office.webp`,
+  SHOP_OWNER: `${BASE_PATH}/media/shop-owner-invoices.webp`,
+  STATE_HIGHWAYS: `${BASE_PATH}/media/state-highways.webp`,
+  AVATAR_1: `${BASE_PATH}/media/avatar-1.webp`,
+  AVATAR_2: `${BASE_PATH}/media/avatar-2.webp`,
+  AVATAR_3: `${BASE_PATH}/media/avatar-3.webp`,
 } as const;
 
 export type MediaAssetPath = (typeof MEDIA)[keyof typeof MEDIA];
@@ -507,7 +501,7 @@ export const BRIEFING_POSTS: BriefingPost[] = [
       "Self-employment tax savings look obvious on a napkin, until reasonable compensation, state franchise fees, and QBI caps enter the formula.",
     keyTakeaway:
       "For single-member LLCs operating below $110k in net profit, extra payroll and state filing fees often erode the SE-tax savings. Above $160k, a properly calibrated S-Corp typically yields $9k–$28k in annual cash savings.",
-    author: "Arthur Pendelton, CPA",
+    author: "Mark Ellison, CPA",
     authorRole: "Managing Partner, Tax",
     avatar: MEDIA.AVATAR_1,
     coverImage: MEDIA.SHOP_OWNER,
@@ -528,7 +522,7 @@ export const BRIEFING_POSTS: BriefingPost[] = [
       "Clean accrual revenue recognition and airtight SaaS cohort schedules shave weeks off Series A term-sheet closing.",
     keyTakeaway:
       "Founders who shift from cash-basis bookkeeping to ASC 606-compliant monthly closes at least six months prior to fundraising preserve valuation leverage and avoid late-stage quality-of-earnings restatements.",
-    author: "Elena Vance, CFA",
+    author: "Elena Marsh, CPA",
     authorRole: "Partner, Fractional CFO",
     avatar: MEDIA.AVATAR_2,
     coverImage: MEDIA.BOARDROOM_TEAM,
@@ -549,7 +543,7 @@ export const BRIEFING_POSTS: BriefingPost[] = [
       "Remote leadership teams and multi-state LLCs frequently leave thousands on the table by missing state PTET election deadlines.",
     keyTakeaway:
       "Pairing state Pass-Through Entity Tax (PTET) elections with disciplined resident credit tracking restores deductibility above the federal SALT cap, provided estimated vouchers are paid before December 31.",
-    author: "Marcus Sterling, JD, CPA",
+    author: "Mark Ellison, CPA",
     authorRole: "Director, State & Local Tax",
     avatar: MEDIA.AVATAR_3,
     coverImage: MEDIA.STATE_HIGHWAYS,
@@ -711,7 +705,7 @@ export interface TaxSavingsResult {
     retirementShelterUsd: number;
     creditsAndTimingUsd: number;
   };
-  recommendedTier: "Core Tax & Close" | "Growth Advisory" | "Executive CFO Partner";
+  recommendedTier: "Solo" | "Company" | "Multi-state";
 }
 
 export function estimateBusinessTaxSavings({
@@ -796,10 +790,10 @@ export function estimateBusinessTaxSavings({
 
   const recommendedTier: TaxSavingsResult["recommendedTier"] =
     profit >= 1000000
-      ? "Executive CFO Partner"
+      ? "Multi-state"
       : profit >= 380000
-      ? "Growth Advisory"
-      : "Core Tax & Close";
+      ? "Company"
+      : "Solo";
 
   return {
     annualProfitUsd: Math.round(profit),
@@ -839,25 +833,23 @@ export type FunnelTimelineValue = "immediate" | "this-quarter" | "year-end" | "e
 export const FUNNEL_ENTITY_OPTIONS: FunnelOption<FunnelEntityValue>[] = [
   {
     value: "llc",
-    label: "Single / Multi-Member LLC",
-    description: "Exploring S-Corp election, owner distributions & deductions",
+    label: "LLC",
+    description: "One owner, or a few partners",
   },
   {
     value: "s-corp",
-    label: "S-Corporation",
-    description: "Optimizing W-2 compensation, PTET credits & monthly close",
+    label: "S corp",
+    description: "You pay yourself a salary and take the rest as profit",
   },
   {
     value: "c-corp",
-    label: "C-Corporation (Venture / SaaS)",
-    description: "GAAP books, R&D credits, board decks & investor diligence",
-    badge: "Startup Fit",
+    label: "C corp",
+    description: "The company pays its own tax",
   },
   {
     value: "multi-entity",
-    label: "Holding Group / Family Office",
-    description: "Multiple SPVs, real estate LLCs & K-1 consolidation",
-    badge: "High Value",
+    label: "More than one company",
+    description: "Several LLCs or properties to keep straight",
   },
 ];
 
@@ -865,71 +857,68 @@ export const FUNNEL_REVENUE_OPTIONS: FunnelOption<FunnelRevenueValue>[] = [
   {
     value: "under-500k",
     label: "Under $500K",
-    description: "Early operating entity or solo consulting practice",
+    description: "Working alone or just starting out",
   },
   {
     value: "500k-2m",
     label: "$500K – $2M",
-    description: "Growing team ready for proactive tax & close discipline",
+    description: "A small team on payroll",
   },
   {
     value: "2m-10m",
     label: "$2M – $10M",
-    description: "Multi-state operations needing controller & CFO rhythm",
-    badge: "Core Tier",
+    description: "A bigger team, maybe in several states",
   },
   {
     value: "10m-plus",
     label: "$10M+",
-    description: "Complex entities, board reporting & treasury advisory",
-    badge: "Executive",
+    description: "Up to fifty people and several states to file in",
   },
 ];
 
 export const FUNNEL_GOAL_OPTIONS: FunnelOption<FunnelGoalValue>[] = [
   {
     value: "tax-reduction",
-    label: "Cut Annual Tax Liability",
-    description: "Entity audit, retirement shelters & quarterly projections",
-  },
-  {
-    value: "fractional-cfo",
-    label: "Add Fractional CFO Leadership",
-    description: "18-month forecasting, unit economics & margin strategy",
+    label: "Pay less tax",
+    description: "Check your setup and plan each quarter",
   },
   {
     value: "monthly-close",
-    label: "Fix Slow / Messy Bookkeeping",
-    description: "Standardize to a clean Day-5 accrual close every month",
+    label: "Fix messy books",
+    description: "Clean numbers by the fifth business day each month",
+  },
+  {
+    value: "fractional-cfo",
+    label: "Get help with big decisions",
+    description: "Hiring, borrowing or signing a lease",
   },
   {
     value: "fundraise-diligence",
-    label: "Prepare for Raise or Exit",
-    description: "Clean data room, ASC 606 revenue & QofE readiness",
+    label: "Get ready to borrow or sell",
+    description: "Numbers a bank or a buyer can trust",
   },
 ];
 
 export const FUNNEL_TIMELINE_OPTIONS: FunnelOption<FunnelTimelineValue>[] = [
   {
     value: "immediate",
-    label: "Immediate (Next 14 days)",
-    description: "Upcoming deadline, raise, or urgent CPA transition",
-    badge: "Priority",
+    label: "In the next two weeks",
+    description: "A deadline or a letter is coming",
   },
   {
     value: "this-quarter",
-    label: "This Quarter",
-    description: "Ready to onboard ahead of next quarterly estimate",
+    label: "This quarter",
+    description: "Before the next estimated payment",
   },
   {
     value: "year-end",
-    label: "Ahead of Year-End Close",
-    description: "Planning entity & tax moves for the upcoming filing cycle",
+    label: "Before year end",
+    description: "Ready for the next tax season",
   },
   {
     value: "exploring",
-    label: "Just Benchmarking",
-    description: "Comparing advisory partners for next fiscal year",
+    label: "Just looking",
+    description: "Comparing accountants for now",
   },
 ];
 
@@ -950,7 +939,7 @@ export interface AccountingLeadScoreResult {
   tierLabel: string;
   estimatedRetainerArrUsd: number;
   estimatedTaxSavingsUsd: number;
-  recommendedPackage: "Core Tax & Close" | "Growth Advisory" | "Executive CFO Partner";
+  recommendedPackage: "Solo" | "Company" | "Multi-state";
   assignedPartner: string;
   responseSla: string;
   reasons: string[];
@@ -1017,11 +1006,12 @@ export function scoreAccountingLead(
       ? "Qualified Diagnostic"
       : "Briefing Nurture Sequence";
 
+  // Twelve months of the matching plan on the pricing page
   const arrByRevenue: Record<FunnelRevenueValue, number> = {
-    "under-500k": 12000,
-    "500k-2m": 21600,
-    "2m-10m": 36000,
-    "10m-plus": 54000,
+    "under-500k": 4800,
+    "500k-2m": 11400,
+    "2m-10m": 28800,
+    "10m-plus": 28800,
   };
   const estimatedRetainerArrUsd = arrByRevenue[input.revenue];
 
@@ -1035,17 +1025,17 @@ export function scoreAccountingLead(
 
   const recommendedPackage: AccountingLeadScoreResult["recommendedPackage"] =
     input.revenue === "10m-plus" || input.entity === "multi-entity"
-      ? "Executive CFO Partner"
+      ? "Multi-state"
       : input.revenue === "2m-10m" || input.goal === "fractional-cfo"
-      ? "Growth Advisory"
-      : "Core Tax & Close";
+      ? "Company"
+      : "Solo";
 
   const assignedPartner =
     input.entity === "c-corp" || input.goal === "fractional-cfo" || input.goal === "fundraise-diligence"
-      ? "Elena Vance, CFA"
-      : input.entity === "multi-entity"
-      ? "Marcus Sterling, JD, CPA"
-      : "Arthur Pendelton, CPA";
+      ? "Elena Marsh, CPA"
+      : input.goal === "monthly-close"
+      ? "Ruth Calloway"
+      : "Mark Ellison, CPA";
 
   const responseSla =
     tier === "Hot" ? "< 15 min partner SMS" : tier === "Warm" ? "Same business day" : "Automated briefing";
@@ -1195,10 +1185,10 @@ export const CRM_INITIAL_LEADS: CrmLead[] = [
     retainerArrUsd: 36000,
     estimatedTaxSavingsUsd: 54000,
     stage: "retainer-sent",
-    assignedPartner: "Arthur Pendelton, CPA",
+    assignedPartner: "Mark Ellison, CPA",
     source: "Tax Savings Model",
     ageLabel: "2h ago",
-    notes: "Engagement letter sent for Growth Advisory tier; awaiting board sign-off.",
+    notes: "Engagement letter sent for the Multi-state plan; awaiting board sign-off.",
   },
   {
     id: "lead-alder-02",
@@ -1213,7 +1203,7 @@ export const CRM_INITIAL_LEADS: CrmLead[] = [
     retainerArrUsd: 42000,
     estimatedTaxSavingsUsd: 48000,
     stage: "discovery-booked",
-    assignedPartner: "Elena Vance, CFA",
+    assignedPartner: "Elena Marsh, CPA",
     source: "4-Step Qualifier",
     ageLabel: "5h ago",
     notes: "Needs ASC 606 cleanup before Q3 raise. Discovery booked Thursday 10:30 AM ET.",
@@ -1231,7 +1221,7 @@ export const CRM_INITIAL_LEADS: CrmLead[] = [
     retainerArrUsd: 54000,
     estimatedTaxSavingsUsd: 118000,
     stage: "discovery-booked",
-    assignedPartner: "Marcus Sterling, JD, CPA",
+    assignedPartner: "Mark Ellison, CPA",
     source: "Partner Referral",
     ageLabel: "1d ago",
     notes: "Evaluating full family-office close + cost segregation coordination.",
@@ -1249,7 +1239,7 @@ export const CRM_INITIAL_LEADS: CrmLead[] = [
     retainerArrUsd: 21600,
     estimatedTaxSavingsUsd: 31500,
     stage: "audit-scored",
-    assignedPartner: "Arthur Pendelton, CPA",
+    assignedPartner: "Mark Ellison, CPA",
     source: "Tax Savings Model",
     ageLabel: "1d ago",
     notes: "Scored 76/100; SMS follow-up queued with Q2 election worksheet.",
@@ -1267,7 +1257,7 @@ export const CRM_INITIAL_LEADS: CrmLead[] = [
     retainerArrUsd: 18000,
     estimatedTaxSavingsUsd: 19200,
     stage: "audit-scored",
-    assignedPartner: "Arthur Pendelton, CPA",
+    assignedPartner: "Mark Ellison, CPA",
     source: "Regulatory Briefing",
     ageLabel: "2d ago",
     notes: "Currently 3 months behind on QuickBooks Online bank feeds.",
@@ -1285,7 +1275,7 @@ export const CRM_INITIAL_LEADS: CrmLead[] = [
     retainerArrUsd: 12000,
     estimatedTaxSavingsUsd: 11400,
     stage: "new-inquiry",
-    assignedPartner: "Elena Vance, CFA",
+    assignedPartner: "Elena Marsh, CPA",
     source: "Organic Search",
     ageLabel: "3d ago",
     notes: "Requested diagnostic checklist ahead of Q3 studio expansion.",
@@ -1304,7 +1294,7 @@ export const CRM_SIMULATED_LEADS: Omit<CrmLead, "id" | "stage" | "ageLabel">[] =
     tier: "Hot",
     retainerArrUsd: 36000,
     estimatedTaxSavingsUsd: 62000,
-    assignedPartner: "Elena Vance, CFA",
+    assignedPartner: "Elena Marsh, CPA",
     source: "4-Step Qualifier",
     notes: "Inbound from interactive tax estimator; flagged immediate Q2 close need.",
   },
@@ -1319,7 +1309,7 @@ export const CRM_SIMULATED_LEADS: Omit<CrmLead, "id" | "stage" | "ageLabel">[] =
     tier: "Hot",
     retainerArrUsd: 48000,
     estimatedTaxSavingsUsd: 96000,
-    assignedPartner: "Marcus Sterling, JD, CPA",
+    assignedPartner: "Mark Ellison, CPA",
     source: "Executive Briefing",
     notes: "8 operating LLCs across TX, NY & DE seeking consolidated partner oversight.",
   },
@@ -1334,7 +1324,7 @@ export const CRM_SIMULATED_LEADS: Omit<CrmLead, "id" | "stage" | "ageLabel">[] =
     tier: "Warm",
     retainerArrUsd: 19200,
     estimatedTaxSavingsUsd: 24500,
-    assignedPartner: "Arthur Pendelton, CPA",
+    assignedPartner: "Mark Ellison, CPA",
     source: "Tax Savings Model",
     notes: "Expanding to third Austin location; needs clean unit-level P&L reporting.",
   },
