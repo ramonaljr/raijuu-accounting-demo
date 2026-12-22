@@ -18,6 +18,10 @@ export function QuietFilm({ src, poster, className }: { src: string; poster: str
   }, [near, reduced]);
 
   return (
-    <video ref={ref} src={src} poster={poster} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} className={className} />
+    <video ref={ref} poster={poster} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} className={className}>
+      {/* Phones get a smaller copy of the same film */}
+      <source src={src.replace(".mp4", "-phone.mp4")} type="video/mp4" media="(max-width: 767px)" />
+      <source src={src} type="video/mp4" />
+    </video>
   );
 }

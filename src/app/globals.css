@@ -1,39 +1,39 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* Core Aldergate / Bridgeway Palette */
-  --color-canvas: #f2f3f3;
-  --color-alabaster: #f2f3f3;
+  /* Aldergate palette, shared by all three tiers */
+  --color-canvas: #f6f6f6;
+  --color-alabaster: #f6f6f6;
   --color-pure: #ffffff;
-  --color-surface: #e4e7e6;
-  --color-stone: #e4e7e6;
-  --color-line: #cfd5d2;
-  --color-line-subtle: #dce1de;
+  --color-surface: #e9ebe6;
+  --color-stone: #e9ebe6;
+  --color-line: #dfe1db;
+  --color-line-subtle: #e8eae4;
 
-  --color-obsidian: #06110d;
-  --color-pine-obsidian: #06110d;
-  --color-obsidian-elevated: #0e1e18;
+  --color-obsidian: #0e1209;
+  --color-pine-obsidian: #0e1209;
+  --color-obsidian-elevated: #1a2113;
   --color-obsidian-border: rgba(255, 255, 255, 0.12);
 
-  --color-forest: #14392c;
-  --color-pine: #14392c;
-  --color-forest-elevated: #194737;
+  --color-forest: #39442c;
+  --color-pine: #39442c;
+  --color-forest-elevated: #465336;
   --color-forest-border: rgba(255, 255, 255, 0.14);
 
-  --color-emerald-lens: #1f634d;
-  --color-lens: #1f634d;
-  --color-forest-accent: #144838;
+  --color-emerald-lens: #4a5a35;
+  --color-lens: #4a5a35;
+  --color-forest-accent: #39442c;
 
-  --color-sage: #89bfa9;
-  --color-sage-hover: #a1d0bc;
-  --color-sage-muted: #5e8f7b;
-  --color-sage-glow: rgba(137, 191, 169, 0.18);
+  --color-sage: #f6f986;
+  --color-sage-hover: #fafcb5;
+  --color-sage-muted: #8b9470;
+  --color-sage-glow: rgba(246, 249, 134, 0.18);
 
-  --color-ink: #0d1512;
-  --color-muted-ink: #53605a;
-  --color-muted-inverse: #a6b7b0;
+  --color-ink: #202b12;
+  --color-muted-ink: #5d6455;
+  --color-muted-inverse: #a9b09f;
 
-  /* Premium page, after the Ledgerhouse template */
+  /* Premium page names for the same palette, after the Ledgerhouse template */
   --color-lh-page: #f6f6f6;
   --color-lh-green: #39442c;
   --color-lh-ink: #202b12;
@@ -46,26 +46,26 @@
 
   /* Typography */
   --font-sans: var(--font-sans), "Geist", system-ui, -apple-system, sans-serif;
-  --font-serif: var(--font-serif), "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-serif: var(--font-host), var(--font-sans), system-ui, sans-serif;
   --font-mono: var(--font-sans), system-ui, sans-serif;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #f2f3f3;
-    color: #0d1512;
+    background-color: #f6f6f6;
+    color: #202b12;
   }
 
   body {
-    background-color: #f2f3f3;
-    color: #0d1512;
+    background-color: #f6f6f6;
+    color: #202b12;
     overflow-x: clip;
   }
 
   ::selection {
-    background-color: #14392c;
-    color: #f2f3f3;
+    background-color: #f6f986;
+    color: #202b12;
   }
 }
 

@@ -99,7 +99,7 @@ export function BasicContactForm() {
           Demo Consultation Request Received · {submittedAt}
         </p>
 
-        <h3 className="mt-2 font-serif text-3xl font-normal tracking-[-0.02em] text-ink">
+        <h3 className="mt-2 font-ledger text-3xl font-medium tracking-[-0.02em] text-ink">
           Thank you, {values.fullName.trim().split(/\s+/)[0]}.
         </h3>
 
@@ -154,7 +154,7 @@ export function BasicContactForm() {
       className="rounded-lg border border-line bg-pure p-7 sm:p-9"
     >
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-4">
-        <h3 className="font-serif text-2xl font-normal tracking-[-0.015em] text-ink">
+        <h3 className="font-ledger text-2xl font-medium tracking-[-0.015em] text-ink">
           Request a consultation
         </h3>
         <span className="rounded-sm border border-line bg-canvas px-2.5 py-1 font-mono text-[12px] uppercase tracking-[0.12em] text-muted-ink">
@@ -280,8 +280,8 @@ export function BasicContactForm() {
             <option value="LLC / Partnership">LLC / Partnership</option>
             <option value="S-Corporation">S-Corporation</option>
             <option value="C-Corporation">C-Corporation</option>
-            <option value="Multi-Entity / Family Office">
-              Multi-Entity / Family Office
+            <option value="More than one company">
+              More than one company
             </option>
           </select>
         </div>
@@ -300,11 +300,10 @@ export function BasicContactForm() {
             onChange={(e) => updateField("annualRevenue", e.target.value)}
             className="mt-1.5 w-full rounded-md border border-line bg-canvas/60 px-3.5 py-2.5 text-sm text-ink outline-none transition-colors focus:border-forest-accent focus:bg-pure"
           >
-            <option value="Under $500K">Under $500K</option>
-            <option value="$500K – $1M">$500K – $1M</option>
+            <option value="Under $250K">Under $250K</option>
+            <option value="$250K – $1M">$250K – $1M</option>
             <option value="$1M – $5M">$1M – $5M</option>
-            <option value="$5M – $25M">$5M – $25M</option>
-            <option value="$25M+">$25M+</option>
+            <option value="$5M+">$5M+</option>
           </select>
         </div>
 
@@ -319,7 +318,7 @@ export function BasicContactForm() {
             id="basic-message"
             name="message"
             rows={3}
-            placeholder="Share your current filing deadlines, accounting stack, or advisory priorities..."
+            placeholder="Any deadlines coming up, or anything bothering you about your books?"
             value={values.message}
             onChange={(e) => updateField("message", e.target.value)}
             className="mt-1.5 w-full resize-y rounded-md border border-line bg-canvas/60 px-3.5 py-2.5 text-sm text-ink placeholder:text-muted-ink/60 outline-none transition-colors focus:border-forest-accent focus:bg-pure"
