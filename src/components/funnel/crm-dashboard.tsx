@@ -1,28 +1,15 @@
 "use client";
 
 import { CrmShell } from "@/components/crm/crm-shell";
-import type { CrmConfig, CrmProps, MessageRole } from "@/components/crm/types";
+import { day } from "@/components/crm/store";
+import type { CrmConfig, CrmProps } from "@/components/crm/types";
 import {
   hydrateSeedLead,
   type CrmWorkspaceLead,
 } from "@/components/funnel/workspace-lead";
-import {
-  CRM_SIMULATED_LEADS,
-  CRM_STAGES,
-  type CrmStageId,
-} from "@/lib/aldergate-data";
-
-const newId = (id: string) =>
-  `${id}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+import { CRM_SIMULATED_LEADS, CRM_STAGES } from "@/lib/aldergate-data";
 
 const ODDS = [0.1, 0.35, 0.65, 0.85];
-
-const SENDER = {
-  in: "lead",
-  out: "ai",
-  auto: "ai",
-  system: "system",
-} as const;
 
 const CONFIG: CrmConfig<CrmWorkspaceLead> = {
   brand: "Aldergate",
@@ -96,6 +83,154 @@ const CONFIG: CrmConfig<CrmWorkspaceLead> = {
         "A fixed monthly fee, agreed before we start. The partner will confirm it on the call.",
     },
   ],
+  fields: [
+    {
+      id: "entity",
+      label: "Entity",
+      type: "choice",
+      options: ["LLC", "S-Corp", "C-Corp", "Multi-Entity"],
+    },
+    {
+      id: "revenue",
+      label: "Yearly revenue",
+      type: "choice",
+      options: ["Under $500K", "$500K to $2M", "$2M to $10M", "$10M+"],
+    },
+    { id: "savings", label: "Possible tax savings", type: "money" },
+    { id: "yearEnd", label: "Year end", type: "date" },
+    {
+      id: "software",
+      label: "Bookkeeping software",
+      type: "choice",
+      options: ["QuickBooks", "Xero", "NetSuite", "Spreadsheets"],
+    },
+    { id: "letter", label: "Engagement letter signed", type: "yesno" },
+  ],
+  objects: [
+    {
+      id: "filings",
+      label: "Filings",
+      single: "Filing",
+      fields: [
+        { id: "name", label: "Return", type: "text" },
+        {
+          id: "status",
+          label: "Status",
+          type: "choice",
+          options: ["Waiting on client", "Preparing", "In review", "Filed"],
+        },
+        { id: "year", label: "Tax year", type: "text" },
+        { id: "due", label: "Due", type: "date" },
+        { id: "owed", label: "Tax owed", type: "money" },
+        { id: "extension", label: "Extension filed", type: "yesno" },
+      ],
+    },
+    {
+      id: "documents",
+      label: "Documents",
+      single: "Document",
+      fields: [
+        { id: "name", label: "Document", type: "text" },
+        {
+          id: "status",
+          label: "Status",
+          type: "choice",
+          options: ["Requested", "Received", "Checked"],
+        },
+        { id: "due", label: "Needed by", type: "date" },
+        { id: "notes", label: "Notes", type: "text" },
+      ],
+    },
+  ],
+  records: () => [
+    {
+      object: "filings",
+      person: "David Chen",
+      values: {
+        name: "1120-S and state PTET",
+        status: "Preparing",
+        year: "2026",
+        due: day(34),
+        owed: 18400,
+        extension: false,
+      },
+    },
+    {
+      object: "filings",
+      person: "Jonathan Mercer",
+      values: {
+        name: "1065 with 11 K-1s",
+        status: "Waiting on client",
+        year: "2026",
+        due: day(41),
+        extension: true,
+      },
+    },
+    {
+      object: "filings",
+      person: "Claire Morales",
+      values: {
+        name: "1120 with R&D credit",
+        status: "In review",
+        year: "2026",
+        due: day(20),
+        owed: 0,
+        extension: false,
+      },
+    },
+    {
+      object: "documents",
+      person: "Jonathan Mercer",
+      values: {
+        name: "K-1 owner list",
+        status: "Requested",
+        due: day(4),
+        notes: "All 11 entities",
+      },
+    },
+    {
+      object: "documents",
+      person: "David Chen",
+      values: {
+        name: "Year-end bank statements",
+        status: "Received",
+        due: day(-1),
+      },
+    },
+    {
+      object: "documents",
+      person: "Dr. Priya Nair",
+      values: { name: "Payroll summary", status: "Requested", due: day(6) },
+    },
+    {
+      object: "documents",
+      person: "Owen Gallagher",
+      values: { name: "Last filed return", status: "Checked", due: day(-8) },
+    },
+  ],
+  rules: [
+    {
+      when: { type: "created" },
+      if: { field: "entity", op: "is", value: "Multi-Entity" },
+      then: { type: "owner", owner: "Marcus Sterling, JD, CPA" },
+    },
+    {
+      when: { type: "created" },
+      if: { field: "savings", op: "more", value: "20000" },
+      then: { type: "task", title: "Read the last return for {name}", days: 0 },
+    },
+    {
+      when: { type: "stage", stage: "discovery-booked" },
+      then: { type: "task", title: "Send {name} the document list", days: 1 },
+    },
+    {
+      when: { type: "stage", stage: "retainer-sent" },
+      then: {
+        type: "message",
+        text: "Hi {name}, your engagement letter is ready to read. Reply here with any questions.",
+      },
+    },
+  ],
   toDeal: (lead) => ({
     id: lead.id,
     name: lead.contactName,
@@ -111,14 +246,11 @@ const CONFIG: CrmConfig<CrmWorkspaceLead> = {
     age: lead.ageLabel,
     slot: lead.bookedSlot,
     live: lead.isUserSubmitted,
-    fields: [
-      { label: "Entity", value: lead.entity },
-      { label: "Revenue", value: lead.revenueBand },
-      {
-        label: "Possible tax savings",
-        value: `$${lead.estimatedTaxSavingsUsd.toLocaleString("en-US")}`,
-      },
-    ],
+    values: {
+      entity: lead.entity,
+      revenue: lead.revenueBand.replace(" – ", " to "),
+      savings: lead.estimatedTaxSavingsUsd,
+    },
     messages: lead.messages.map((m) => ({
       id: m.id,
       role:
@@ -132,25 +264,6 @@ const CONFIG: CrmConfig<CrmWorkspaceLead> = {
       text: m.text,
       time: m.timestamp,
     })),
-  }),
-  move: (lead, stage) => ({ ...lead, stage: stage as CrmStageId }),
-  addMessage: (lead, role: MessageRole, text) => ({
-    ...lead,
-    messages: [
-      ...lead.messages,
-      {
-        id: newId(lead.id),
-        sender: SENDER[role],
-        author:
-          role === "out"
-            ? "You"
-            : role === "in"
-              ? lead.contactName
-              : "Aldergate",
-        text,
-        timestamp: "Just now",
-      },
-    ],
   }),
   sample: (n, id) =>
     hydrateSeedLead(
