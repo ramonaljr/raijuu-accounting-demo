@@ -11,9 +11,18 @@ import { CRM_SIMULATED_LEADS, CRM_STAGES } from "@/lib/aldergate-data";
 
 const ODDS = [0.1, 0.35, 0.65, 0.85];
 
+const ENTITIES = ["LLC", "S-Corp", "C-Corp", "Multi-Entity"];
+
+/** The form sends "S-CORP"; match it to the choice so filters and rules find it */
+function entityChoice(value: string) {
+  return (
+    ENTITIES.find((e) => e.toLowerCase() === value.toLowerCase()) ?? value
+  );
+}
+
 const CONFIG: CrmConfig<CrmWorkspaceLead> = {
   brand: "Aldergate",
-  greetingName: "Arthur",
+  greetingName: "Elena",
   person: "client",
   people: "clients",
   valueLabel: "Yearly fee",
@@ -28,16 +37,16 @@ const CONFIG: CrmConfig<CrmWorkspaceLead> = {
     odds: ODDS[i],
   })),
   theme: {
-    bg: "#e4e7e6",
-    card: "#fafbfa",
-    ink: "#0d1512",
-    muted: "#53605a",
-    line: "#d3d9d6",
-    a: ["#1f634d", "#ffffff"],
-    b: ["#89bfa9", "#06110d"],
-    dark: ["#06110d", "#f2f3f3"],
-    hi: ["#cfe3da", "#0d1512"],
-    chart: "#1f634d",
+    bg: "#e9ebe6",
+    card: "#fbfbf9",
+    ink: "#202b12",
+    muted: "#5d6455",
+    line: "#d8dbd3",
+    a: ["#4a5a35", "#ffffff"],
+    b: ["#f6f986", "#202b12"],
+    dark: ["#0e1209", "#f6f6f6"],
+    hi: ["#eff1c4", "#202b12"],
+    chart: "#4a5a35",
     radius: 4,
     pill: 4,
     headingFont: "var(--font-serif)",
@@ -88,7 +97,7 @@ const CONFIG: CrmConfig<CrmWorkspaceLead> = {
       id: "entity",
       label: "Entity",
       type: "choice",
-      options: ["LLC", "S-Corp", "C-Corp", "Multi-Entity"],
+      options: ENTITIES,
     },
     {
       id: "revenue",
@@ -102,7 +111,7 @@ const CONFIG: CrmConfig<CrmWorkspaceLead> = {
       id: "software",
       label: "Bookkeeping software",
       type: "choice",
-      options: ["QuickBooks", "Xero", "NetSuite", "Spreadsheets"],
+      options: ["QuickBooks", "Xero", "Spreadsheets", "Other"],
     },
     { id: "letter", label: "Engagement letter signed", type: "yesno" },
   ],
@@ -211,8 +220,8 @@ const CONFIG: CrmConfig<CrmWorkspaceLead> = {
   rules: [
     {
       when: { type: "created" },
-      if: { field: "entity", op: "is", value: "Multi-Entity" },
-      then: { type: "owner", owner: "Marcus Sterling, JD, CPA" },
+      if: { field: "entity", op: "is", value: "C-Corp" },
+      then: { type: "owner", owner: "Elena Marsh, CPA" },
     },
     {
       when: { type: "created" },
@@ -247,7 +256,7 @@ const CONFIG: CrmConfig<CrmWorkspaceLead> = {
     slot: lead.bookedSlot,
     live: lead.isUserSubmitted,
     values: {
-      entity: lead.entity,
+      entity: entityChoice(lead.entity),
       revenue: lead.revenueBand.replace(" – ", " to "),
       savings: lead.estimatedTaxSavingsUsd,
     },
