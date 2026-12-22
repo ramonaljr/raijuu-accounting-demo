@@ -4,9 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView } from "motion/react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useSafeReducedMotion } from "@/lib/use-safe-reduced-motion";
+import { QuietFilm } from "@/components/ledger/quiet-film";
 import { LH_EASE, Rise } from "@/components/ledger/rise";
 import { Pill, h2, wrap } from "@/components/ledger/ui";
-import { MEDIA } from "@/lib/aldergate-data";
+import { OFFICE } from "@/lib/ledger-media";
 import { TEAM, mailFor } from "@/lib/ledger-data";
 
 type Person = (typeof TEAM)[number];
@@ -19,7 +20,6 @@ export function Portrait({ person, className = "" }: { person: Person; className
         src={person.image}
         alt={person.name}
         loading="lazy"
-        style={{ objectPosition: person.focus, scale: person.zoom, transformOrigin: person.focus }}
         className="size-full object-cover"
       />
     </span>
@@ -104,8 +104,7 @@ export function LedgerTeam() {
     <section id="team" className="scroll-mt-20 pb-24 md:pb-[150px]">
       <div className={`${wrap} grid gap-4 lg:grid-cols-[1.53fr_1fr] lg:gap-[30px]`}>
         <Rise className="relative isolate flex min-h-[460px] flex-col justify-between overflow-hidden rounded-[10px] p-6 text-white md:min-h-[700px] md:p-[50px]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={MEDIA.PARTNER_TABLE} alt="The team around a meeting table" loading="lazy" className="absolute inset-0 -z-10 size-full object-cover" />
+          <QuietFilm src={OFFICE.WINDOW_VIDEO} poster={OFFICE.WINDOW_POSTER} className="absolute inset-0 -z-10 size-full object-cover" />
           <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(14_18_9/.6),transparent_50%,rgb(14_18_9/.7))]" />
           <div>
             <Pill>The practice</Pill>

@@ -2,23 +2,19 @@
 
 import { motion } from "motion/react";
 import { Send } from "lucide-react";
+import { Drift } from "@/components/ledger/drift";
+import { ReportSheet } from "@/components/ledger/report-sheet";
 import { Rise } from "@/components/ledger/rise";
 import { Pill, PillButton, h2, wrap } from "@/components/ledger/ui";
-import { MEDIA } from "@/lib/aldergate-data";
-import { REPORT_LINES, TOOLS } from "@/lib/ledger-data";
+import { TOOLS } from "@/lib/ledger-data";
+import { OFFICE } from "@/lib/ledger-media";
 
 export function LedgerReport() {
   return (
     <section aria-labelledby="report-title" className="pb-20 md:pb-[130px]">
       <div className={`${wrap} grid gap-4 md:grid-cols-2 md:gap-[30px]`}>
-        <Rise delay={0.1} className="relative min-h-[460px] overflow-hidden rounded-[10px] md:min-h-[min(889px,64vw)]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={MEDIA.CPA_AT_DESK}
-            alt="An accountant writing at a desk beside shelves of files"
-            loading="lazy"
-            className="absolute inset-0 size-full object-cover object-[60%_50%]"
-          />
+        <Rise delay={0.1} className="relative isolate min-h-[460px] overflow-hidden rounded-[10px] md:min-h-[min(889px,64vw)]">
+          <Drift src={OFFICE.CLIENT_SMILING} alt="A smiling client across the table" focus="50% 30%" />
           <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-lh-night/80 to-transparent" />
           <div className="absolute inset-x-3 bottom-3 flex flex-wrap items-center gap-x-7 gap-y-4 rounded-[10px] bg-lh-night/45 p-5 text-white backdrop-blur-lg md:inset-x-5 md:bottom-5 md:px-6">
             <Send aria-hidden="true" strokeWidth={1.1} className="size-12 text-lh-lime" />
@@ -51,27 +47,9 @@ export function LedgerReport() {
             whileHover={{ rotate: 0, scale: 1.02 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ type: "spring", stiffness: 90, damping: 14 }}
-            className="w-full max-w-[390px]"
+            className="w-[92%] max-w-[390px] md:w-full"
           >
-            <div className="lh-torn rounded-b-[6px] bg-white px-7 pt-10 pb-6 text-lh-ink md:px-8">
-              <dl>
-                {REPORT_LINES.map(([label, value], i) => (
-                  <div key={label} className="flex justify-between border-b border-lh-line py-3.5 text-[16px]">
-                    <dt className="text-lh-muted">{label}</dt>
-                    <motion.dd
-                      initial={{ opacity: 0, x: 10 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: 0.35 + i * 0.13 }}
-                      className={i === 3 ? "font-semibold" : "font-medium"}
-                    >
-                      {value}
-                    </motion.dd>
-                  </div>
-                ))}
-              </dl>
-              <p className="pt-4 text-left text-[14px] text-lh-muted">Prepared by Ruth. Sample report.</p>
-            </div>
+            <ReportSheet />
           </motion.div>
 
           <PillButton href="#approach" tone="lime">See how we work</PillButton>

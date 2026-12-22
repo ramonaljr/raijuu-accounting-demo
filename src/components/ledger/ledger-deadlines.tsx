@@ -1,9 +1,10 @@
 "use client";
 
 import { motion } from "motion/react";
+import { Drift } from "@/components/ledger/drift";
 import { LH_EASE, Rise } from "@/components/ledger/rise";
 import { Pill, focusRing, h2, wrap } from "@/components/ledger/ui";
-import { MEDIA } from "@/lib/aldergate-data";
+import { OFFICE } from "@/lib/ledger-media";
 import { RETURNS_BY_YEAR } from "@/lib/ledger-data";
 
 const TOP = Math.max(...RETURNS_BY_YEAR.map(([, n]) => n));
@@ -66,8 +67,7 @@ export function LedgerDeadlines() {
           </Rise>
 
           <Rise delay={0.4} className="relative isolate flex min-h-[340px] items-end justify-between gap-6 overflow-hidden rounded-[10px] p-6 text-white md:p-[40px_70px]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={MEDIA.SHOP_OWNER} alt="A shop owner writing at a counter" loading="lazy" className="absolute inset-0 -z-10 size-full object-cover object-[50%_30%]" />
+            <Drift src={OFFICE.THROUGH_GLASS} alt="Two colleagues seen through office glass" />
             <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-t from-lh-night/95 via-lh-night/30 to-transparent" />
             <div>
               <p className="font-ledger text-[clamp(38px,4vw,58px)] leading-none font-medium tracking-[-0.05em]">14 days</p>

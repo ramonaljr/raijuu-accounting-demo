@@ -3,9 +3,10 @@ import { LedgerTicket } from "@/components/ledger/ledger-close";
 import { Portrait } from "@/components/ledger/ledger-team";
 import { StatRow } from "@/components/ledger/ledger-about";
 import { WordHero } from "@/components/ledger/page-parts";
+import { Drift } from "@/components/ledger/drift";
 import { Rise } from "@/components/ledger/rise";
 import { Pill, h2, wrap } from "@/components/ledger/ui";
-import { MEDIA } from "@/lib/aldergate-data";
+import { OFFICE } from "@/lib/ledger-media";
 import { BELIEFS, QUOTES, TEAM, mailFor } from "@/lib/ledger-data";
 
 export const metadata: Metadata = { title: "About us | Aldergate" };
@@ -19,7 +20,7 @@ export default function AboutPage() {
         text="Aldergate has looked after small businesses in New York and Austin since 2016. We stay small on purpose, so you keep the same person."
         word="About Us"
         size="26vw"
-        image={MEDIA.FOUNDERS_TABLE}
+        image={OFFICE.CLIENT_MEETING}
       />
 
       <section className="py-24 md:py-[150px]">
@@ -48,8 +49,9 @@ export default function AboutPage() {
       <section>
         <div className={`${wrap} grid gap-4 lg:grid-cols-2 lg:gap-[30px]`}>
           <Rise>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={MEDIA.NEW_US_OFFICE} alt="Three people talking in a bright brick office" className="h-[420px] w-full rounded-[10px] object-cover lg:h-full lg:min-h-[850px]" />
+            <span className="relative isolate block h-[420px] overflow-hidden rounded-[10px] lg:h-full lg:min-h-[850px]">
+              <Drift src={OFFICE.ACROSS_A_TABLE} alt="Two people talking across a table" />
+            </span>
           </Rise>
           <Rise delay={0.2} className="flex flex-col rounded-[10px] bg-lh-green p-6 text-white md:p-[80px_80px_70px]">
             <p><Pill>How we work</Pill></p>
@@ -87,8 +89,7 @@ export default function AboutPage() {
       <section id="team" className="pb-24 md:pb-[150px]">
         <div className={wrap}>
           <Rise className="relative isolate flex min-h-[430px] flex-col justify-between overflow-hidden rounded-[10px] p-6 text-white md:p-[50px]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={MEDIA.PARTNER_TABLE} alt="The team around a meeting table" loading="lazy" className="absolute inset-0 -z-10 size-full object-cover" />
+            <Drift src={OFFICE.ADVISOR_AND_CLIENT} alt="An advisor going through figures with a client" focus="50% 25%" />
             <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(120deg,rgb(14_18_9/.8),rgb(14_18_9/.3)_55%,rgb(14_18_9/.75))]" />
             <div>
               <Pill>The practice</Pill>

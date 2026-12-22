@@ -1,3 +1,4 @@
+import { OFFICE } from "@/lib/ledger-media";
 import { MEDIA } from "@/lib/aldergate-data";
 
 export interface Note {
@@ -23,8 +24,8 @@ export const NOTES: readonly Note[] = [
     tag: "Switching",
     title: "How to switch accountants without losing a month",
     date: "Sep 4, 2026",
-    image: MEDIA.WRITTEN_MEMO,
-    alt: "Two people going through a printed letter",
+    image: OFFICE.SIGNING_LETTER,
+    alt: "Two people signing a letter at a desk",
     intro: "Most people expect this to be awkward and slow. It is one letter from you, and the two firms sort out the rest.",
     sections: [
       {
@@ -53,8 +54,8 @@ export const NOTES: readonly Note[] = [
     tag: "Sales tax",
     title: "Selling into another state without a nasty surprise",
     date: "Aug 12, 2026",
-    image: MEDIA.TRADE_PORT,
-    alt: "Cranes and containers at a port in soft light",
+    image: OFFICE.NUMBERS_ON_SCREEN,
+    alt: "Two accountants checking a spreadsheet on a screen",
     intro: "You can owe sales tax in a state you have never set foot in. Here is how to see it coming.",
     sections: [
       {
@@ -78,8 +79,8 @@ export const NOTES: readonly Note[] = [
     tag: "Habits",
     title: "The five-minute receipt habit that saves your April",
     date: "Jul 21, 2026",
-    image: MEDIA.MONTHLY_DESK,
-    alt: "A calculator, ledger and receipts on a desk",
+    image: OFFICE.PAPER_STACKS,
+    alt: "Sorting stacks of paper on a white desk",
     intro: "Nobody enjoys a shoebox. The fix is small, and it works because it is boring.",
     sections: [
       {
@@ -102,8 +103,8 @@ export const NOTES: readonly Note[] = [
     tag: "Tax",
     title: "What to put aside for tax when income moves every month",
     date: "Jun 9, 2026",
-    image: MEDIA.SOLO_ARCHITECT,
-    alt: "An architect drawing at a desk by a window",
+    image: MEDIA.CPA_AT_DESK,
+    alt: "An accountant writing at a desk beside shelves of files",
     intro: "A fixed amount never fits when your income goes up and down. A share of each payment does.",
     sections: [
       {
@@ -127,8 +128,8 @@ export const NOTES: readonly Note[] = [
     tag: "Payroll",
     title: "Hiring your first employee without breaking payroll",
     date: "May 18, 2026",
-    image: MEDIA.NEW_US_OFFICE,
-    alt: "Three people talking in a new brick office",
+    image: OFFICE.GROWING_TEAM,
+    alt: "An office team celebrating together",
     intro: "Do these in order and the first payday is uneventful, which is just what you want.",
     sections: [
       {
@@ -152,8 +153,8 @@ export const NOTES: readonly Note[] = [
     tag: "Tax",
     title: "Expenses people miss, and three they claim by mistake",
     date: "Apr 28, 2026",
-    image: MEDIA.SHOP_OWNER,
-    alt: "A shop owner writing at a counter with pottery behind",
+    image: OFFICE.LAPTOP_REVIEW,
+    alt: "Two people talking over their laptops",
     intro: "The rule is short: ordinary and necessary for your line of work. The trouble is at the edges.",
     sections: [
       {
@@ -178,8 +179,8 @@ export const NOTES: readonly Note[] = [
     tag: "Reports",
     title: "How to read your monthly report in four minutes",
     date: "Mar 17, 2026",
-    image: MEDIA.PROJECT_FILES,
-    alt: "Project files and drawings laid out on a table",
+    image: OFFICE.HANDING_OVER,
+    alt: "A woman handing a report to a colleague",
     intro: "You don't need to read every line. Four numbers tell you most of what you need to know.",
     sections: [
       { title: "Start at the bottom", text: ["Look at profit first, then ask whether it is higher or lower than the same month last year. One month on its own says very little."] },
@@ -196,8 +197,8 @@ export const NOTES: readonly Note[] = [
     tag: "Stock",
     title: "Counting stock without closing for the day",
     date: "Feb 10, 2026",
-    image: MEDIA.LOCAL_WAREHOUSE,
-    alt: "Shelves of boxed goods in a small warehouse",
+    image: OFFICE.BOOKS_AT_DESK,
+    alt: "Two bookkeepers going through folders at a desk",
     intro: "A full count once a year is slow and usually wrong. A little every week is quicker and better.",
     sections: [
       { title: "Count one shelf a week", text: ["Split the room into twelve parts and count one each week. Everything gets checked four times a year, and nobody works a weekend."] },

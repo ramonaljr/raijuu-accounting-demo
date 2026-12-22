@@ -4,7 +4,7 @@ import { motion } from "motion/react";
 import { Clock3, PhoneCall } from "lucide-react";
 import { Rise } from "@/components/ledger/rise";
 import { Pill, PillButton, wrap } from "@/components/ledger/ui";
-import { MEDIA } from "@/lib/aldergate-data";
+import { OFFICE } from "@/lib/ledger-media";
 
 const settle = { type: "spring", duration: 1.5, bounce: 0.15 } as const;
 
@@ -19,7 +19,7 @@ export function LedgerCallback() {
 
         <div className="mx-auto mt-10 flex max-w-[700px] flex-col items-center md:mt-[60px] md:flex-row md:justify-center">
           <motion.img
-            src={MEDIA.AVATAR_2}
+            src={OFFICE.ELENA}
             alt="Elena Marsh, founder"
             loading="lazy"
             initial={{ opacity: 0, rotate: 4, x: 60 }}

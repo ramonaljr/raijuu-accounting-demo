@@ -5,6 +5,7 @@ import { FaqSplit, WordHero } from "@/components/ledger/page-parts";
 import { Rise } from "@/components/ledger/rise";
 import { Pill, PillButton, h2, wrap } from "@/components/ledger/ui";
 import { BRAND, MEDIA } from "@/lib/aldergate-data";
+import { OFFICE } from "@/lib/ledger-media";
 import { FAQ_CONTACT, TEAM } from "@/lib/ledger-data";
 
 export const metadata: Metadata = { title: "Contact us | Aldergate" };
@@ -30,7 +31,7 @@ export default function ContactPage() {
         title={<>Tell us where <span className="text-lh-lime">things currently</span> stand.</>}
         text="Email, phone or the form below. Everything reaches the same four people, and you will hear back within one business day."
         word="Contact Us"
-        image={MEDIA.SOLO_ARCHITECT}
+        image={OFFICE.CALM_IN_A_CROWD}
       />
 
       <section className="pt-24 md:pt-[150px]">
@@ -53,7 +54,7 @@ export default function ContactPage() {
               </div>
               <figure className="relative isolate flex min-h-[440px] flex-col justify-between overflow-hidden rounded-[10px] p-6 text-white md:p-[30px]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={MEDIA.SHOP_OWNER} alt="" loading="lazy" className="absolute inset-0 -z-10 size-full object-cover" />
+                <img src={OFFICE.THROUGH_GLASS} alt="" loading="lazy" className="absolute inset-0 -z-10 size-full object-cover" />
                 <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(14_18_9/.8),rgb(14_18_9/.35)_55%,rgb(14_18_9/.85))]" />
                 <blockquote className="font-ledger text-[24px] leading-[1.25] tracking-[-0.03em]">
                   &ldquo;Send it messy. Sorting it out is our job, not yours.&rdquo;

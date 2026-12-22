@@ -1,4 +1,5 @@
-import { LedgerAbout, LedgerSteps } from "@/components/ledger/ledger-about";
+import { LedgerAbout } from "@/components/ledger/ledger-about";
+import { LedgerSteps } from "@/components/ledger/ledger-steps";
 import { LedgerCallback } from "@/components/ledger/ledger-callback";
 import { LedgerTicket } from "@/components/ledger/ledger-close";
 import { LedgerDeadlines } from "@/components/ledger/ledger-deadlines";

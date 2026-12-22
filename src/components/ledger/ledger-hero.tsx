@@ -5,7 +5,7 @@ import { motion, useScroll, useTransform } from "motion/react";
 import { useSafeReducedMotion } from "@/lib/use-safe-reduced-motion";
 import { Rise } from "@/components/ledger/rise";
 import { Pill, PillButton, wrap } from "@/components/ledger/ui";
-import { MEDIA } from "@/lib/aldergate-data";
+import { OFFICE } from "@/lib/ledger-media";
 import { AUDIENCES } from "@/lib/ledger-data";
 
 /** Three stacked cards that fan out into a list on hover, focus or tap. */
@@ -62,18 +62,18 @@ export function LedgerHero() {
       ref={ref}
       className="relative isolate flex min-h-[720px] flex-col overflow-hidden text-white md:h-[max(111svh,820px)] md:max-h-[1180px]"
     >
-      <motion.div aria-hidden="true" style={{ y: photoY }} className="absolute inset-0 -z-10 bg-lh-night">
+      <motion.div aria-hidden="true" style={{ y: photoY }} className="absolute inset-0 -z-10 bg-[#2c2415]">
         <motion.img
-          src={MEDIA.OWNER_WORKSHOP}
+          src={OFFICE.TWO_ADVISORS}
           alt=""
           fetchPriority="high"
           initial={{ scale: 1.1 }}
           animate={{ scale: 1 }}
           transition={{ duration: 2.2, ease: [0.22, 1, 0.36, 1] }}
-          className="size-full object-cover object-[64%_30%] max-md:mt-[240px] max-md:h-[calc(100%-240px)] md:object-[50%_30%]"
+          className="size-full object-cover object-[66%_30%] max-md:mt-[250px] max-md:h-[calc(100%-250px)] md:object-[50%_30%]"
         />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgb(14_18_9/.66),rgb(14_18_9/.32)_45%,transparent_72%)]" />
-        <div className="absolute inset-x-0 top-[240px] h-52 bg-linear-to-b from-lh-night to-transparent md:hidden" />
+        <div className="absolute inset-x-0 top-[250px] h-40 bg-linear-to-b from-[#1e1a10] to-transparent md:hidden" />
         <div className="absolute inset-x-0 top-0 h-40 bg-linear-to-b from-lh-night/45 to-transparent" />
       </motion.div>
 

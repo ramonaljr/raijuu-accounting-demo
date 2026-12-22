@@ -1,13 +1,13 @@
-import { MEDIA } from "@/lib/aldergate-data";
+import { OFFICE } from "@/lib/ledger-media";
 
 /**
  * Words and sample figures for the Premium page.
  * Every price, count and review here is made up for the concept demo.
  */
 export const AUDIENCES = [
-  { title: "Solo owners", line: "Designers, architects and consultants working alone.", image: MEDIA.SOLO_ARCHITECT },
-  { title: "Shops and makers", line: "Stock, card sales and a till that has to match the bank.", image: MEDIA.SHOP_OWNER },
-  { title: "Growing teams", line: "First hires, a new office and payroll to run.", image: MEDIA.NEW_US_OFFICE },
+  { title: "Solo owners", line: "Consultants, designers and agents working alone.", image: OFFICE.SOLO_OWNER },
+  { title: "Partnerships", line: "Two or three owners who need one clear set of books.", image: OFFICE.TWO_PARTNERS },
+  { title: "Growing teams", line: "First hires, a new office and payroll to run.", image: OFFICE.GROWING_TEAM },
 ] as const;
 
 export interface Service {
@@ -35,8 +35,8 @@ export const SERVICES: readonly Service[] = [
     unit: "per month",
     text: "We collect the receipts, match them to the bank and send a one-page report by the fifth business day.",
     tags: ["Up to 300 transactions", "Solo owners", "Shops", "Studios"],
-    image: MEDIA.MONTHLY_DESK,
-    alt: "A calculator, a green ledger and receipts on a wooden desk",
+    image: OFFICE.BOOKS_AT_DESK,
+    alt: "Two bookkeepers going through folders at a desk",
     headline: "Books that are done before you think about them",
     body: [
       "You send receipts as they happen, by photo or by email. We match them to your bank and card activity every week, so nothing piles up for the end of the month.",
@@ -71,8 +71,8 @@ export const SERVICES: readonly Service[] = [
     unit: "per year",
     text: "Federal and state returns, prepared from books we already know. You review a plain summary before anything is filed.",
     tags: ["LLC", "S corp", "C corp", "Partnership"],
-    image: MEDIA.WRITTEN_MEMO,
-    alt: "Two people reading through a printed page together",
+    image: OFFICE.SIGNING_RETURNS,
+    alt: "Two people signing papers side by side",
     headline: "A tax return with no surprises in it",
     body: [
       "Because we keep an eye on your numbers all year, the return is mostly a matter of checking. You will already know roughly what is owed.",
@@ -107,8 +107,8 @@ export const SERVICES: readonly Service[] = [
     unit: "per payslip",
     text: "Pay runs, withholding and year-end forms. New hires are set up before their first payday.",
     tags: ["W-2 and 1099", "Direct deposit", "Several states"],
-    image: MEDIA.OWNER_WORKSHOP,
-    alt: "Two workshop owners looking over a finished chair",
+    image: OFFICE.TEAM_TALK,
+    alt: "Six colleagues talking in a circle",
     headline: "Payroll that runs quietly in the background",
     body: [
       "Payroll should be one less thing on your mind. We work out pay, withholding and payroll taxes each pay period, and get the filings in.",
@@ -143,8 +143,8 @@ export const SERVICES: readonly Service[] = [
     unit: "per filing",
     text: "We work out which states you owe in, register you there and file on schedule.",
     tags: ["Online shops", "Distributors", "Several states"],
-    image: MEDIA.STATE_HIGHWAYS,
-    alt: "A highway junction seen from above",
+    image: OFFICE.NUMBERS_ON_SCREEN,
+    alt: "Two accountants checking a spreadsheet on a screen",
     headline: "Know which states you owe before they write to you",
     body: [
       "Selling into another state can mean collecting its sales tax, even with no office there. The rules turn on how much you sell and where your stock sits.",
@@ -179,8 +179,8 @@ export const SERVICES: readonly Service[] = [
     unit: "per month",
     text: "A senior person for the big decisions: hiring, borrowing, raising money or buying another business.",
     tags: ["Cash forecast", "Board reports", "Budgets"],
-    image: MEDIA.ADVISOR_MEETING,
-    alt: "Hands pointing at figures between two laptops",
+    image: OFFICE.ADVISOR_AND_CLIENT,
+    alt: "An advisor going through figures with a client",
     headline: "Someone senior to think it through with",
     body: [
       "You may not need a finance chief every day. You do need one in the week you are signing a lease, hiring five people or talking to a bank.",
@@ -210,11 +210,11 @@ export const SERVICES: readonly Service[] = [
   },
 ];
 
-export const REPORT_LINES = [
-  ["Money in, October", "$42,180"],
-  ["Money out", "$18,940"],
-  ["Profit", "$23,240"],
-  ["Set aside for tax", "$5,810"],
+/** Tax to keep back is a quarter of profit in every sample month. */
+export const REPORT_MONTHS = [
+  { month: "August", moneyIn: 35900, moneyOut: 19300, note: "A slow month. Two invoices were paid late." },
+  { month: "September", moneyIn: 38460, moneyOut: 17620, note: "Better. Both late invoices came in." },
+  { month: "October", moneyIn: 42180, moneyOut: 18940, note: "Your best month since spring." },
 ] as const;
 
 export const TOOLS = ["QuickBooks", "Xero", "Gusto", "Stripe", "Shopify", "Square", "Ramp"] as const;
@@ -279,10 +279,10 @@ export const RETURNS_BY_YEAR = [
 ] as const;
 
 export const TEAM = [
-  { name: "Elena Marsh, CPA", role: "Founder and partner", email: "elena", image: MEDIA.AVATAR_2, focus: "50% 30%", zoom: 1 },
-  { name: "Ruth Calloway", role: "Head of bookkeeping", email: "ruth", image: MEDIA.CPA_AT_DESK, focus: "50% 22%", zoom: 1.9 },
-  { name: "Mark Ellison, CPA", role: "Tax lead", email: "mark", image: MEDIA.AVATAR_1, focus: "50% 25%", zoom: 1 },
-  { name: "Tom Ashworth", role: "Client manager", email: "tom", image: MEDIA.AVATAR_3, focus: "50% 25%", zoom: 1 },
+  { name: "Elena Marsh, CPA", role: "Founder and partner", email: "elena", image: OFFICE.ELENA },
+  { name: "Ruth Calloway", role: "Head of bookkeeping", email: "ruth", image: OFFICE.RUTH },
+  { name: "Mark Ellison, CPA", role: "Tax lead", email: "mark", image: OFFICE.MARK },
+  { name: "Tom Ashworth", role: "Client manager", email: "tom", image: OFFICE.TOM },
 ] as const;
 
 export const FAQ_PRICING = [
