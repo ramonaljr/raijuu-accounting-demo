@@ -33,6 +33,17 @@
   --color-muted-ink: #53605a;
   --color-muted-inverse: #a6b7b0;
 
+  /* Premium page, after the Ledgerhouse template */
+  --color-lh-page: #f6f6f6;
+  --color-lh-green: #39442c;
+  --color-lh-ink: #202b12;
+  --color-lh-muted: #636a5b;
+  --color-lh-lime: #f6f986;
+  --color-lh-night: #0e1209;
+  --color-lh-line: #dfe1db;
+  --ease-lh: cubic-bezier(0.44, 0, 0.56, 1);
+  --font-ledger: var(--font-host), var(--font-sans), system-ui, sans-serif;
+
   /* Typography */
   --font-sans: var(--font-sans), "Geist", system-ui, -apple-system, sans-serif;
   --font-serif: var(--font-serif), "Instrument Serif", Georgia, "Times New Roman", serif;
@@ -200,5 +211,36 @@ body:has([data-crm]) [data-hide-in-crm] {
   .crm-panel,
   .crm-panel::backdrop {
     transition: none;
+  }
+}
+
+/* Premium page: torn paper edge and the tool strip */
+.lh-root .font-ledger {
+  /* Host Grotesk's space is wide at these tight settings */
+  word-spacing: -0.09em;
+}
+
+.lh-torn {
+  --bite: 14px;
+  mask: radial-gradient(circle at 50% 0, transparent 4.5px, #000 5px) 0 0 / var(--bite) 100% repeat-x;
+}
+
+@keyframes lh-strip {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.lh-strip {
+  animation: lh-strip 32s linear infinite;
+}
+
+.lh-strip:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lh-strip {
+    animation: none;
   }
 }

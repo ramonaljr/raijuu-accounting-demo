@@ -20,7 +20,7 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: `${BRAND.name} — CPA, Tax Strategy & Fractional CFO (Concept Demo)`,
+  title: `${BRAND.name}: accounting and tax (concept demo)`,
   description: BRAND.description,
   robots: {
     index: false,

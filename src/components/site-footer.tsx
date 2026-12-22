@@ -258,10 +258,10 @@ export function SiteFooter({ tone = "dark" }: SiteFooterProps) {
               </h3>
               <ul className="mt-4 space-y-3 text-sm">
                 {[
-                  { href: "/#services", label: "Our Services" },
-                  { href: "/#who-we-help", label: "Who We Help" },
+                  { href: "/services", label: "Our Services" },
+                  { href: "/about", label: "Who We Help" },
                   { href: "/#approach", label: "Approach" },
-                  { href: "/#insights", label: "Insights" },
+                  { href: "/blog", label: "Insights" },
                 ].map((item) => (
                   <li key={item.href}>
                     <Link

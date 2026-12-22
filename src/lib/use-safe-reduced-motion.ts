@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
-import { MotionConfig, useReducedMotion } from "motion/react";
+import { useEffect, useState } from "react";
+import { useReducedMotion } from "motion/react";
 
 /**
  * Hydration-safe reduced motion hook.
@@ -19,12 +19,3 @@ export function useSafeReducedMotion(): boolean {
   return mounted && raw;
 }
 
-export function PremiumShell({ children }: { children: ReactNode }) {
-  return (
-    <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-obsidian text-alabaster selection:bg-forest selection:text-alabaster">
-        {children}
-      </div>
-    </MotionConfig>
-  );
-}

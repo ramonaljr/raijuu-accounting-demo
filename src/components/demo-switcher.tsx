@@ -39,7 +39,7 @@ export function DemoSwitcher() {
           {DEMO_ROUTES.map((route) => {
             const isActive =
               route.href === "/"
-                ? pathname === "/" || pathname === ""
+                ? !/^\/(basic|funnel)/.test(pathname)
                 : pathname.startsWith(route.href);
 
             return (
