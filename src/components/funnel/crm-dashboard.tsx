@@ -15,9 +15,7 @@ const ENTITIES = ["LLC", "S-Corp", "C-Corp", "Multi-Entity"];
 
 /** The form sends "S-CORP"; match it to the choice so filters and rules find it */
 function entityChoice(value: string) {
-  return (
-    ENTITIES.find((e) => e.toLowerCase() === value.toLowerCase()) ?? value
-  );
+  return ENTITIES.find((e) => e.toLowerCase() === value.toLowerCase()) ?? value;
 }
 
 const CONFIG: CrmConfig<CrmWorkspaceLead> = {
@@ -217,27 +215,87 @@ const CONFIG: CrmConfig<CrmWorkspaceLead> = {
       values: { name: "Last filed return", status: "Checked", due: day(-8) },
     },
   ],
+  companies: {
+    fields: [
+      { id: "entity", label: "Entity type", type: "text" },
+      { id: "yearEnd", label: "Year end", type: "text" },
+    ],
+    records: () => [
+      {
+        name: "Northbrook Precision Mfg.",
+        values: {
+          status: "Active",
+          industry: "Manufacturing",
+          yearEnd: "December",
+        },
+      },
+      {
+        name: "Kestrel Data Systems",
+        values: {
+          status: "Prospect",
+          industry: "Software",
+          yearEnd: "December",
+        },
+      },
+      {
+        name: "Mercer Ridge Holdings",
+        values: { status: "Active", industry: "Real estate", yearEnd: "June" },
+      },
+      {
+        name: "Redwood Dental Collective",
+        values: {
+          status: "Prospect",
+          industry: "Healthcare",
+          yearEnd: "December",
+        },
+      },
+      {
+        name: "Cinder & Oak Hospitality",
+        values: {
+          status: "Prospect",
+          industry: "Restaurants",
+          yearEnd: "September",
+        },
+      },
+    ],
+  },
   rules: [
     {
       when: { type: "created" },
       if: { field: "entity", op: "is", value: "C-Corp" },
-      then: { type: "owner", owner: "Elena Marsh, CPA" },
+      steps: [{ type: "owner", owner: "Elena Marsh, CPA" }],
     },
     {
       when: { type: "created" },
       if: { field: "savings", op: "more", value: "20000" },
-      then: { type: "task", title: "Read the last return for {name}", days: 0 },
+      steps: [
+        { type: "task", title: "Read the last return for {name}", days: 0 },
+      ],
     },
     {
       when: { type: "stage", stage: "discovery-booked" },
-      then: { type: "task", title: "Send {name} the document list", days: 1 },
+      steps: [
+        { type: "task", title: "Send {name} the document list", days: 1 },
+      ],
     },
     {
       when: { type: "stage", stage: "retainer-sent" },
-      then: {
-        type: "message",
-        text: "Hi {name}, your engagement letter is ready to read. Reply here with any questions.",
-      },
+      steps: [
+        {
+          type: "message",
+          text: "Hi {name}, your engagement letter is ready to read. Reply here with any questions.",
+        },
+        { type: "wait", amount: 2, unit: "days" },
+        {
+          type: "check",
+          filter: { field: "stage", op: "is", value: "retainer-sent" },
+        },
+        {
+          type: "task",
+          title: "Call {name} about the engagement letter",
+          days: 0,
+        },
+      ],
     },
   ],
   toDeal: (lead) => ({
