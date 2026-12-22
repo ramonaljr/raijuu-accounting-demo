@@ -42,6 +42,17 @@ export const MEDIA = {
   ADVISOR_MEETING: `${BASE_PATH}/media/advisor-meeting.jpg`,
   FOUNDERS_TABLE: `${BASE_PATH}/media/founders-table.jpg`,
   EXECUTIVE_OFFICE: `${BASE_PATH}/media/executive-office.jpg`,
+  MONTHLY_DESK: `${BASE_PATH}/media/monthly-desk.jpg`,
+  PROJECT_FILES: `${BASE_PATH}/media/project-files.jpg`,
+  TRADE_PORT: `${BASE_PATH}/media/trade-port.jpg`,
+  CPA_AT_DESK: `${BASE_PATH}/media/cpa-at-desk.jpg`,
+  OWNER_WORKSHOP: `${BASE_PATH}/media/owner-workshop.jpg`,
+  WRITTEN_MEMO: `${BASE_PATH}/media/written-memo.jpg`,
+  LOCAL_WAREHOUSE: `${BASE_PATH}/media/local-warehouse.jpg`,
+  SOLO_ARCHITECT: `${BASE_PATH}/media/solo-architect.jpg`,
+  NEW_US_OFFICE: `${BASE_PATH}/media/new-us-office.jpg`,
+  SHOP_OWNER: `${BASE_PATH}/media/shop-owner-invoices.jpg`,
+  STATE_HIGHWAYS: `${BASE_PATH}/media/state-highways.jpg`,
   AVATAR_1: `${BASE_PATH}/media/avatar-1.jpg`,
   AVATAR_2: `${BASE_PATH}/media/avatar-2.jpg`,
   AVATAR_3: `${BASE_PATH}/media/avatar-3.jpg`,
@@ -63,7 +74,7 @@ export interface ServiceCategory {
 export const SERVICE_CATEGORIES: ServiceCategory[] = [
   {
     id: "core-services",
-    image: MEDIA.ADVISOR_MEETING,
+    image: MEDIA.MONTHLY_DESK,
     eyebrow: "Every month",
     items: [
       "Business Tax Returns",
@@ -83,7 +94,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
   },
   {
     id: "specialized-services",
-    image: MEDIA.BOARDROOM_TEAM,
+    image: MEDIA.PROJECT_FILES,
     eyebrow: "When things change",
     items: [
       "Audit Preparation",
@@ -102,7 +113,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
   },
   {
     id: "international-advisory",
-    image: MEDIA.HERO_POSTER,
+    image: MEDIA.TRADE_PORT,
     eyebrow: "When you grow",
     items: [
       "Cross-Border Tax",
@@ -139,8 +150,8 @@ export const WHO_WE_HELP_ROWS: WhoWeHelpRow[] = [
     title: "Established local companies",
     description:
       "You have payroll, inventory and a lender asking for statements. We keep the books current so you can answer in minutes.",
-    image: MEDIA.ADVISOR_MEETING,
-    imageAlt: "Aldergate advisors reviewing corporate tax schedules and financial statements",
+    image: MEDIA.LOCAL_WAREHOUSE,
+    imageAlt: "Two owners talking in the aisle of their wholesale warehouse",
   },
   {
     id: "startups",
@@ -155,16 +166,16 @@ export const WHO_WE_HELP_ROWS: WhoWeHelpRow[] = [
     title: "Consultants and solo practices",
     description:
       "Quarterly estimates worked out for you, deductions tracked as you go and one person to call when a letter arrives.",
-    image: MEDIA.BOARDROOM_TEAM,
-    imageAlt: "Independent advisor reviewing bookkeeping software inside a bright office",
+    image: MEDIA.SOLO_ARCHITECT,
+    imageAlt: "Independent architect sketching at a table in her home studio",
   },
   {
     id: "international",
     title: "Overseas groups opening in the US",
     description:
       "We register the entity, set up payroll and coordinate with your home-country accountants from the first hire.",
-    image: MEDIA.HERO_ARCHITECTURE,
-    imageAlt: "Modern glass financial district skyscrapers rising into overcast skies",
+    image: MEDIA.NEW_US_OFFICE,
+    imageAlt: "Three colleagues talking among moving boxes in a new brick-walled office",
   },
 ];
 
@@ -248,13 +259,13 @@ export const LENS_PILLARS: LensPillar[] = [
     id: "licensed",
     title: "A licensed CPA on every file",
     description: "The person who signs your return is the person you talk to all year.",
-    image: MEDIA.PARTNER_TABLE,
+    image: MEDIA.CPA_AT_DESK,
   },
   {
     id: "owner-led",
     title: "Made for owner-led firms",
     description: "Built around teams of five to two hundred, where every dollar has a job.",
-    image: MEDIA.FOUNDERS_TABLE,
+    image: MEDIA.OWNER_WORKSHOP,
   },
   {
     id: "every-state",
@@ -266,7 +277,7 @@ export const LENS_PILLARS: LensPillar[] = [
     id: "plain-answers",
     title: "Answers you can use today",
     description: "Short memos with the number, the deadline and what to do next.",
-    image: MEDIA.EXECUTIVE_OFFICE,
+    image: MEDIA.WRITTEN_MEMO,
   },
 ];
 
@@ -499,8 +510,8 @@ export const BRIEFING_POSTS: BriefingPost[] = [
     author: "Arthur Pendelton, CPA",
     authorRole: "Managing Partner, Tax",
     avatar: MEDIA.AVATAR_1,
-    coverImage: MEDIA.BOARDROOM_TEAM,
-    coverAlt: "Advisory partners reviewing corporate tax models inside a glass-walled conference room",
+    coverImage: MEDIA.SHOP_OWNER,
+    coverAlt: "Shop owner going through paper invoices at the counter after closing",
     body: [
       "Too many business owners elect S-Corp status the moment net income crosses $60,000 based on generic social media rules of thumb. Once you layer in formal W-2 payroll software, unemployment taxes, separate Form 1120-S preparation, and state-level entity fees in places like California or New York City, the break-even point shifts meaningfully higher.",
       "The decisive variable is reasonable compensation: the salary the business must pay its working owner before taking tax-advantaged shareholder distributions. Aggressive underpayment invites IRS reclassification audits, while overpaying neutralizes the self-employment tax benefit and compresses the 20% Section 199A QBI deduction on some service businesses.",
@@ -520,8 +531,8 @@ export const BRIEFING_POSTS: BriefingPost[] = [
     author: "Elena Vance, CFA",
     authorRole: "Partner, Fractional CFO",
     avatar: MEDIA.AVATAR_2,
-    coverImage: MEDIA.FOUNDERS_TABLE,
-    coverAlt: "Startup founders analyzing SaaS financial models together at a conference table",
+    coverImage: MEDIA.BOARDROOM_TEAM,
+    coverAlt: "Two people working through figures on laptops in a glass-walled room",
     body: [
       "When institutional investors enter exclusivity, financial diligence moves from headline ARR growth to forensic verification of deferred revenue, gross margin definitions, and capitalized software costs. Cash-basis books almost always stall momentum during the exact week legal documents are supposed to finalize.",
       "A five-day monthly close establishes discipline well before a data room ever opens. By automating bank reconciliations, tagging departmental payroll accurately, and tying stripe/billing invoices directly to deferred revenue schedules each month, your historical statements become immediately defensible.",
@@ -541,8 +552,8 @@ export const BRIEFING_POSTS: BriefingPost[] = [
     author: "Marcus Sterling, JD, CPA",
     authorRole: "Director, State & Local Tax",
     avatar: MEDIA.AVATAR_3,
-    coverImage: MEDIA.HERO_ARCHITECTURE,
-    coverAlt: "Modern glass financial district skyscrapers reflecting overcast daylight",
+    coverImage: MEDIA.STATE_HIGHWAYS,
+    coverAlt: "Highway interchange curving through forest, seen from above",
     body: [
       "More than thirty-five states now offer elective Pass-Through Entity Tax regimes designed to let partnerships and S-Corporations pay state income taxes at the entity level, preserving a full federal business deduction. Yet many firms treat the election as an isolated state check-box rather than a coordinated multi-state calculation.",
       "Complications emerge quickly when partners live in different states or when an operating entity earns revenue across jurisdictions with inconsistent credit reciprocity. Paying entity-level tax in the wrong state, or missing the statutory cash-basis payment cutoff, can temporarily double-tax distributions across calendar years.",
