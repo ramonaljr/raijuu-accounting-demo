@@ -14,6 +14,7 @@ import {
   type CrmWorkspaceLead,
 } from "@/components/funnel/workspace-lead";
 import { CRM_INITIAL_LEADS } from "@/lib/aldergate-data";
+import { ingestLiveLead } from "@/components/crm/adapters";
 
 type WorkspaceView = "funnel" | "crm";
 
@@ -118,6 +119,24 @@ export function FunnelWorkspace() {
     setSelectedLeadId(id);
     setUserLeadId(id);
     setUnreadCrmCount((c) => c + 1);
+    void ingestLiveLead(
+      {
+        id: newLead.id,
+        name: newLead.contactName,
+        company: newLead.company,
+        email: newLead.email,
+        phone: newLead.phone,
+        title: `${entityLabel} · ${newLead.goal}`,
+        value: newLead.retainerArrUsd,
+        score: newLead.score,
+        stage: newLead.stage,
+        owner: newLead.assignedPartner,
+        source: newLead.source,
+        age: newLead.ageLabel,
+        live: true,
+      },
+      "/accounting-demo",
+    );
   }
 
   function handleSlotBooked(slotLabel: string) {

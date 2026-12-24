@@ -1116,7 +1116,9 @@ export type CrmStageId =
   | "new-inquiry"
   | "audit-scored"
   | "discovery-booked"
-  | "retainer-sent";
+  | "retainer-sent"
+  | "active-retainer"
+  | "lost";
 
 export interface CrmStage {
   id: CrmStageId;
@@ -1149,6 +1151,18 @@ export const CRM_STAGES: CrmStage[] = [
     label: "Retainer Sent",
     shortLabel: "Retainer",
     description: "Fixed-fee engagement letter out for signature",
+  },
+  {
+    id: "active-retainer",
+    label: "Active Retainer",
+    shortLabel: "Active",
+    description: "Signed engagement onboarded for monthly close and tax advisory",
+  },
+  {
+    id: "lost",
+    label: "Lost",
+    shortLabel: "Lost",
+    description: "Deferred or closed-lost inquiry",
   },
 ];
 

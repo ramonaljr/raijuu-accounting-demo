@@ -1,25 +1,88 @@
 "use client";
 
 import { CrmShell } from "@/components/crm/crm-shell";
-import { day } from "@/components/crm/store";
-import type { CrmConfig, CrmProps } from "@/components/crm/types";
+import { day, stageKind } from "@/components/crm/store";
+import {
+  formatMoney,
+  type CrmConfig,
+  type CrmProps,
+  type CrmState,
+  type StageKind,
+} from "@/components/crm/types";
 import {
   hydrateSeedLead,
   type CrmWorkspaceLead,
 } from "@/components/funnel/workspace-lead";
 import { CRM_SIMULATED_LEADS, CRM_STAGES } from "@/lib/aldergate-data";
 
-const ODDS = [0.1, 0.35, 0.65, 0.85];
+const STAGE_META: Record<string, { odds: number; kind?: StageKind }> = {
+  "new-inquiry": { odds: 0.1, kind: "open" },
+  "audit-scored": { odds: 0.35, kind: "open" },
+  "discovery-booked": { odds: 0.65, kind: "open" },
+  "retainer-sent": { odds: 0.85, kind: "open" },
+  "active-retainer": { odds: 1, kind: "won" },
+  lost: { odds: 0, kind: "lost" },
+};
+
+const PARTNERS = ["Elena Marsh, CPA", "Mark Ellison, CPA"];
 
 const ENTITIES = ["LLC", "S-Corp", "C-Corp", "Multi-Entity"];
+
+const CURRENT_MONTH_PERIOD = new Date().toLocaleDateString("en-US", {
+  month: "long",
+  year: "numeric",
+});
 
 /** The form sends "S-CORP"; match it to the choice so filters and rules find it */
 function entityChoice(value: string) {
   return ENTITIES.find((e) => e.toLowerCase() === value.toLowerCase()) ?? value;
 }
 
+function retainerMrr(state: CrmState): { total: number; count: number } {
+  const closes = state.records.filter((r) => r.object === "closes");
+  const activeCloses = closes.filter(
+    (r) => String(r.values.status ?? "") !== "Closed",
+  );
+  const closeDealIds = new Set(
+    closes.map((r) => r.dealId).filter((id): id is string => Boolean(id)),
+  );
+  const closeSum = activeCloses.reduce(
+    (sum, r) => sum + (Number(r.values.fee) || 0),
+    0,
+  );
+  const wonIds = new Set(
+    state.stages.filter((s) => stageKind(s) === "won").map((s) => s.id),
+  );
+  const unclosedWon = state.deals.filter(
+    (d) => wonIds.has(d.stage) && !closeDealIds.has(d.id),
+  );
+  const wonSum = unclosedWon.reduce(
+    (sum, d) => sum + Math.round((Number(d.value) || 0) / 12),
+    0,
+  );
+  return {
+    total: closeSum + wonSum,
+    count: activeCloses.length + unclosedWon.length,
+  };
+}
+
+function pendingDocsCount(state: CrmState): { total: number; overdue: number } {
+  const today = day(0);
+  const pending = state.records.filter(
+    (r) =>
+      r.object === "documents" &&
+      String(r.values.status ?? "") === "Requested",
+  );
+  const overdue = pending.filter((r) => {
+    const due = String(r.values.due ?? "");
+    return due && due < today;
+  }).length;
+  return { total: pending.length, overdue };
+}
+
 const CONFIG: CrmConfig<CrmWorkspaceLead> = {
   brand: "Aldergate",
+  basePath: "/accounting-demo",
   greetingName: "Elena",
   person: "client",
   people: "clients",
@@ -29,10 +92,11 @@ const CONFIG: CrmConfig<CrmWorkspaceLead> = {
     88000, 54000,
   ],
   monthlyTarget: 80000,
-  stages: CRM_STAGES.map((s, i) => ({
+  stages: CRM_STAGES.map((s) => ({
     id: s.id,
     label: s.label,
-    odds: ODDS[i],
+    odds: STAGE_META[s.id]?.odds ?? 0.5,
+    kind: STAGE_META[s.id]?.kind ?? "open",
   })),
   theme: {
     bg: "#e9ebe6",
@@ -49,6 +113,126 @@ const CONFIG: CrmConfig<CrmWorkspaceLead> = {
     pill: 4,
     headingFont: "var(--font-serif)",
   },
+  calendarResource: {
+    label: "Partner",
+    field: "owner",
+    options: PARTNERS,
+  },
+  overviewExtras: [
+    {
+      id: "retainer-mrr",
+      label: "Retainer MRR",
+      tone: "accent",
+      value: (state) =>
+        formatMoney(retainerMrr(state).total, state.settings?.currency ?? "USD"),
+      detail: (state) => {
+        const { count } = retainerMrr(state);
+        return `${count} active ${count === 1 ? "close / retainer" : "closes & retainers"}`;
+      },
+    },
+    {
+      id: "pending-docs",
+      label: "Pending Client Docs",
+      tone: "warning",
+      value: (state) => String(pendingDocsCount(state).total),
+      detail: (state) => {
+        const { overdue } = pendingDocsCount(state);
+        return overdue > 0
+          ? `${overdue} overdue · follow up`
+          : "All requested items on track";
+      },
+    },
+  ],
+  templates: [
+    {
+      name: "Discovery Prep Checklist",
+      channel: "email",
+      body: "Hi {name},\n\nLooking forward to our partner discovery call ({slot}). To make the most of our 20 minutes together, please have handy:\n- Your last two filed business tax returns\n- A year-to-date profit & loss statement and balance sheet\n- Any open IRS or state notices\n\nSpeak soon,\n{owner}",
+    },
+    {
+      name: "Document Chase Reminder",
+      channel: "email",
+      body: "Hi {name},\n\nJust checking in on the outstanding requested items in your Aldergate document checklist. Once uploaded, we can keep your filing and monthly close right on schedule.\n\nReply here if you have any trouble pulling the export.\n\nBest,\n{owner}",
+    },
+    {
+      name: "Filing Ready for Signature",
+      channel: "email",
+      body: "Hi {name},\n\nGood news — your return is reviewed and ready for partner sign-off and e-file authorization. Please review the summary and reply to confirm so we can submit ahead of the deadline.\n\nBest,\n{owner}",
+    },
+    {
+      name: "Monthly Close Summary",
+      channel: "email",
+      body: "Hi {name},\n\nYour monthly books for {company} are reconciled and ready for review. Highlights, variance notes, and updated quarterly tax projections are enclosed in your reporting package.\n\nLet us know if you would like a quick 15-minute walkthrough.\n\nBest,\n{owner}",
+    },
+  ],
+  savedViews: [
+    {
+      scope: "deals",
+      name: "S-Corp & C-Corp",
+      mode: "table",
+      filterLogic: "or",
+      filters: [
+        { field: "entity", op: "is", value: "S-Corp" },
+        { field: "entity", op: "is", value: "C-Corp" },
+      ],
+      sort: { field: "value", desc: true },
+      hidden: [],
+    },
+    {
+      scope: "documents",
+      name: "Waiting on Docs",
+      mode: "table",
+      filters: [{ field: "status", op: "is", value: "Requested" }],
+      sort: { field: "due", desc: false },
+      hidden: [],
+    },
+    {
+      scope: "filings",
+      name: "Extension Filed",
+      mode: "table",
+      filters: [{ field: "extension", op: "is", value: "true" }],
+      sort: { field: "due", desc: false },
+      hidden: [],
+    },
+  ],
+  events: [
+    {
+      title: "Engagement Review: Northbrook Precision Mfg. (David Chen)",
+      start: `${day(1)}T11:00`,
+      end: `${day(1)}T11:30`,
+      dealId: "lead-alder-01",
+      resource: "Mark Ellison, CPA",
+      status: "confirmed",
+      notes: "Walk through multi-state PTET letter and onboarding timeline.",
+    },
+    {
+      title: "Partner Discovery: Kestrel Data Systems (Claire Morales)",
+      start: `${day(2)}T10:30`,
+      end: `${day(2)}T11:00`,
+      dealId: "lead-alder-02",
+      resource: "Elena Marsh, CPA",
+      status: "confirmed",
+      notes: "Series A ASC 606 diligence scope and Day-5 close rhythm.",
+    },
+    {
+      title: "Partner Discovery: Mercer Ridge Holdings (Jonathan Mercer)",
+      start: `${day(3)}T14:00`,
+      end: `${day(3)}T14:45`,
+      dealId: "lead-alder-03",
+      resource: "Mark Ellison, CPA",
+      status: "confirmed",
+      notes: "11-SPV K-1 consolidation and cost segregation review.",
+    },
+    {
+      title: "S-Corp Roadmap Call: Redwood Dental Collective (Dr. Priya Nair)",
+      start: `${day(4)}T15:00`,
+      end: `${day(4)}T15:30`,
+      dealId: "lead-alder-04",
+      resource: "Mark Ellison, CPA",
+      status: "tentative",
+      notes: "Review Cash Balance Plan contribution capacity.",
+    },
+  ],
   steps: [
     {
       title: "The form is finished",
@@ -148,6 +332,35 @@ const CONFIG: CrmConfig<CrmWorkspaceLead> = {
         { id: "notes", label: "Notes", type: "text" },
       ],
     },
+    {
+      id: "closes",
+      label: "Monthly Close",
+      single: "Close",
+      fields: [
+        { id: "name", label: "Period", type: "text" },
+        {
+          id: "status",
+          label: "Status",
+          type: "choice",
+          options: [
+            "Waiting on bank feed",
+            "Reconciling",
+            "Partner review",
+            "Closed",
+          ],
+        },
+        { id: "fee", label: "Monthly fee", type: "money" },
+        { id: "due", label: "Due", type: "date" },
+        { id: "reconciled", label: "Reconciled", type: "yesno" },
+        { id: "client", label: "Client", type: "relation", targetObject: "deals" },
+        {
+          id: "company",
+          label: "Company",
+          type: "relation",
+          targetObject: "companies",
+        },
+      ],
+    },
   ],
   records: () => [
     {
@@ -213,6 +426,45 @@ const CONFIG: CrmConfig<CrmWorkspaceLead> = {
       object: "documents",
       person: "Owen Gallagher",
       values: { name: "Last filed return", status: "Checked", due: day(-8) },
+    },
+    {
+      object: "closes",
+      person: "David Chen",
+      values: {
+        name: `${CURRENT_MONTH_PERIOD} — Northbrook`,
+        status: "Reconciling",
+        fee: 3000,
+        due: day(5),
+        reconciled: false,
+        client: "lead-alder-01",
+        company: "co-0",
+      },
+    },
+    {
+      object: "closes",
+      person: "Claire Morales",
+      values: {
+        name: `${CURRENT_MONTH_PERIOD} — Kestrel`,
+        status: "Partner review",
+        fee: 3500,
+        due: day(4),
+        reconciled: true,
+        client: "lead-alder-02",
+        company: "co-1",
+      },
+    },
+    {
+      object: "closes",
+      person: "Jonathan Mercer",
+      values: {
+        name: `${CURRENT_MONTH_PERIOD} — Mercer Ridge`,
+        status: "Waiting on bank feed",
+        fee: 4500,
+        due: day(7),
+        reconciled: false,
+        client: "lead-alder-03",
+        company: "co-2",
+      },
     },
   ],
   companies: {
@@ -297,11 +549,54 @@ const CONFIG: CrmConfig<CrmWorkspaceLead> = {
         },
       ],
     },
+    {
+      when: { type: "stage", stage: "active-retainer" },
+      steps: [
+        {
+          type: "createRecord",
+          object: "closes",
+          values: {
+            name: `${CURRENT_MONTH_PERIOD} — {company}`,
+            status: "Waiting on bank feed",
+            due: day(5),
+            reconciled: false,
+          },
+        },
+        {
+          type: "task",
+          title: "Kick off monthly close onboarding for {name}",
+          days: 1,
+        },
+      ],
+    },
+    {
+      when: {
+        type: "dateDue",
+        scope: "documents",
+        dateField: "due",
+        offsetDays: 0,
+      },
+      steps: [
+        {
+          type: "task",
+          title: "Follow up on overdue document for {name}",
+          days: 0,
+        },
+        {
+          type: "message",
+          channel: "email",
+          text: "Hi {name}, friendly reminder that a requested document is now due so we can keep your filing on schedule.",
+        },
+      ],
+    },
   ],
   toDeal: (lead) => ({
     id: lead.id,
     name: lead.contactName,
     company: lead.company,
+    // Link Jonathan Mercer to both Mercer Ridge Holdings (co-2) and Northbrook Precision Mfg. (co-0)
+    // so multi-entity linking pills render immediately out of the box.
+    ...(lead.id === "lead-alder-03" ? { companyIds: ["co-2", "co-0"] } : {}),
     email: lead.email,
     phone: lead.phone,
     title: lead.goal.charAt(0).toUpperCase() + lead.goal.slice(1),
