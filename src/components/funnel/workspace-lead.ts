@@ -25,6 +25,10 @@ export interface CrmWorkspaceLead extends CrmLead {
   smsBody: string;
   scoring: AccountingLeadScoreResult;
   bookedSlot?: string;
+  bookedSlotStart?: string;
+  bookedSlotEnd?: string;
+  bookedResource?: string;
+  utm?: Record<string, string | undefined>;
   isUserSubmitted?: boolean;
 }
 

@@ -30,7 +30,7 @@ export default function FunnelPage() {
   return (
     <div className="min-h-screen bg-obsidian text-alabaster">
       {/* Focused Header */}
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-obsidian/92 backdrop-blur-md">
+      <header data-funnel-chrome className="sticky top-0 z-40 border-b border-white/10 bg-obsidian/92 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
           <Link
             href="/"
@@ -73,9 +73,9 @@ export default function FunnelPage() {
           }}
         />
 
-        <section className="relative mx-auto max-w-7xl px-5 pb-20 pt-10 sm:px-8 sm:pt-14">
+        <section data-funnel-embed-shell className="relative mx-auto max-w-7xl px-5 pb-20 pt-10 sm:px-8 sm:pt-14">
           {/* Focused Hero */}
-          <div data-hide-in-crm className="mx-auto max-w-3xl text-center">
+          <div data-funnel-chrome data-hide-in-crm className="mx-auto max-w-3xl text-center">
             <h1 className="mt-4 font-ledger text-[clamp(2.4rem,4.8vw,3.9rem)] font-medium leading-[1.06] tracking-[-0.045em] text-alabaster">
               A client intake form, and the CRM behind it.
             </h1>
@@ -95,7 +95,9 @@ export default function FunnelPage() {
         </section>
       </main>
 
-      <SiteFooter tone="dark" />
+      <div data-funnel-chrome>
+        <SiteFooter tone="dark" />
+      </div>
     </div>
   );
 }

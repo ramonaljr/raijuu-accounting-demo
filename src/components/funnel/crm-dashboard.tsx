@@ -1,6 +1,7 @@
 "use client";
 
 import { CrmShell } from "@/components/crm/crm-shell";
+import { attributionValues } from "@/components/crm/funnel";
 import { day, stageKind } from "@/components/crm/store";
 import {
   formatMoney,
@@ -627,6 +628,50 @@ const CONFIG: CrmConfig<CrmWorkspaceLead> = {
       time: m.timestamp,
     })),
   }),
+  onFunnelLead: (lead, deal) => {
+    const values: Record<string, string | number | boolean | null> = {
+      entity: entityChoice(lead.entity),
+      revenue: lead.revenueBand.replace(" – ", " to "),
+      savings: lead.estimatedTaxSavingsUsd,
+      ...attributionValues(lead.utm),
+    };
+
+    const records = [
+      {
+        id: `rec-funnel-documents-${deal.id}`,
+        object: "documents",
+        values: {
+          name: "Last two business tax returns & YTD P&L",
+          status: "Requested",
+          due: day(3),
+          notes: `Discovery prep checklist for ${deal.company ?? deal.name}.`,
+        },
+      },
+    ];
+
+    if (!lead.bookedSlot) {
+      return { values, records };
+    }
+
+    const start = lead.bookedSlotStart || `${day(1)}T10:00`;
+    const end = lead.bookedSlotEnd || `${day(1)}T10:30`;
+    const resource = lead.bookedResource || lead.assignedPartner || PARTNERS[0];
+
+    return {
+      values,
+      event: {
+        id: `evt-funnel-${deal.id}`,
+        title: `Partner Discovery: ${deal.company ?? deal.name} (${deal.name})`,
+        start,
+        end,
+        dealId: deal.id,
+        resource,
+        status: "confirmed",
+        notes: lead.bookedSlot,
+      },
+      records,
+    };
+  },
   sample: (n, id) =>
     hydrateSeedLead(
       {
@@ -644,4 +689,9 @@ export function CrmDashboard(props: CrmProps<CrmWorkspaceLead>) {
 }
 
 /** Shared with the form, so both sides show the same steps and colours */
-export const CRM_LOOK = { steps: CONFIG.steps, theme: CONFIG.theme };
+export const CRM_LOOK = {
+  steps: CONFIG.steps,
+  theme: CONFIG.theme,
+  storageKey: "crm:Aldergate",
+  basePath: CONFIG.basePath,
+};

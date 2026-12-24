@@ -23,7 +23,21 @@ import {
   useStepGuide,
 } from "@/components/funnel/step-guide";
 import { NextSteps } from "@/components/crm/next-steps";
+import {
+  HoneypotField,
+  clearFunnelDraft,
+  fetchLiveBusyEvents,
+  generateUpcomingSlots,
+  isHoneypotTripped,
+  loadFunnelDraft,
+  readBusyEvents,
+  saveFunnelDraft,
+  useFunnelCurrency,
+  type SlotDayGroup,
+  type SlotOption,
+} from "@/components/crm/funnel";
 import { CRM_LOOK } from "@/components/funnel/crm-dashboard";
+import type { BookedSlotPayload } from "@/components/funnel/funnel-workspace";
 import { useHostBrand } from "@/lib/use-host-brand";
 import {
   FUNNEL_ENTITY_OPTIONS,
@@ -131,6 +145,23 @@ function buildUpcomingSlotDays(): SlotDay[] {
   return days;
 }
 
+const DRAFT_KEY = `${CRM_LOOK.storageKey}:funnel-draft`;
+
+interface AccountingDraft {
+  step: number;
+  entity: FunnelEntityValue;
+  revenue: FunnelRevenueValue;
+  annualProfitUsd: number;
+  goal: FunnelGoalValue;
+  timeline: FunnelTimelineValue;
+  fullName: string;
+  company: string;
+  email: string;
+  phone: string;
+}
+
+const DIAGNOSTIC_TIMES = ["9:30 AM", "11:00 AM", "1:30 PM", "3:30 PM"] as const;
+
 const STEP_LABELS = [
   "Entity",
   "Profit & Revenue",
@@ -155,7 +186,7 @@ export interface AccountingSubmissionSnapshot {
 
 interface FunnelFlowProps {
   onLeadSubmitted?: (snapshot: AccountingSubmissionSnapshot) => void;
-  onSlotBooked?: (slotLabel: string) => void;
+  onSlotBooked?: (slot: BookedSlotPayload) => void;
   onOpenCrm?: () => void;
 }
 
@@ -164,6 +195,7 @@ export function FunnelFlow({
   onSlotBooked,
   onOpenCrm,
 }: FunnelFlowProps = {}) {
+  const { formatMoney, formatCompact } = useFunnelCurrency(CRM_LOOK.storageKey);
   const searchParams = useSearchParams();
   const rawReducedMotion = useReducedMotion() ?? false;
   const [mounted, setMounted] = useState(false);
@@ -192,20 +224,95 @@ export function FunnelFlow({
   const [company, setCompany] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
+  const [honeypot, setHoneypot] = useState("");
+  const [draftRestored, setDraftRestored] = useState(false);
+  const [draftChecked, setDraftChecked] = useState(false);
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
 
   const [submission, setSubmission] =
     useState<AccountingSubmissionSnapshot | null>(null);
 
   // Booking picker slots generated client-side to prevent hydration mismatch
-  const [slotDays, setSlotDays] = useState<SlotDay[]>([]);
+  const [slotDays, setSlotDays] = useState<SlotDayGroup[]>([]);
   const [selectedDayId, setSelectedDayId] = useState<string>("day-0");
-  const [selectedTime, setSelectedTime] = useState<string>("");
+  const [selectedSlotId, setSelectedSlotId] = useState<string>("");
   const [bookedSlotLabel, setBookedSlotLabel] = useState<string | null>(null);
+  const [bookedSlot, setBookedSlot] = useState<SlotOption | null>(null);
 
   useEffect(() => {
-    setSlotDays(buildUpcomingSlotDays());
+    const localBusy = readBusyEvents(CRM_LOOK.storageKey);
+    const build = (busy: typeof localBusy) =>
+      setSlotDays(
+        generateUpcomingSlots({
+          days: 3,
+          includeWeekends: false,
+          times: DIAGNOSTIC_TIMES,
+          durationMinutes: 30,
+          tzLabel: "ET",
+          busyEvents: busy,
+        }),
+      );
+    build(localBusy);
+    let active = true;
+    void fetchLiveBusyEvents(CRM_LOOK.basePath).then((liveBusy) => {
+      if (!active || liveBusy.length === 0) return;
+      build([...localBusy, ...liveBusy]);
+    });
+    return () => {
+      active = false;
+    };
   }, []);
+
+  useEffect(() => {
+    const saved = loadFunnelDraft<AccountingDraft>(DRAFT_KEY);
+    if (saved && typeof saved.step === "number") {
+      setStep(Math.max(0, Math.min(3, saved.step)));
+      if (saved.entity) setEntity(saved.entity);
+      if (saved.revenue) setRevenue(saved.revenue);
+      if (typeof saved.annualProfitUsd === "number") {
+        setAnnualProfitUsd(saved.annualProfitUsd);
+      }
+      if (saved.goal) setGoal(saved.goal);
+      if (saved.timeline) setTimeline(saved.timeline);
+      setFullName(saved.fullName ?? "");
+      setCompany(saved.company ?? "");
+      setEmail(saved.email ?? "");
+      setPhone(saved.phone ?? "");
+      pick("entity", "revenue", "goal", "timeline");
+      setDraftRestored(true);
+    }
+    setDraftChecked(true);
+  }, [pick]);
+
+  useEffect(() => {
+    if (!draftChecked || submission) return;
+    if (step === 0 && !fullName && !company && !email && !phone) return;
+    saveFunnelDraft<AccountingDraft>(DRAFT_KEY, {
+      step,
+      entity,
+      revenue,
+      annualProfitUsd,
+      goal,
+      timeline,
+      fullName,
+      company,
+      email,
+      phone,
+    });
+  }, [
+    draftChecked,
+    submission,
+    step,
+    entity,
+    revenue,
+    annualProfitUsd,
+    goal,
+    timeline,
+    fullName,
+    company,
+    email,
+    phone,
+  ]);
 
   // Pre-seed from ?profit=...&entity=...
   useEffect(() => {
@@ -351,15 +458,23 @@ export function FunnelFlow({
     };
 
     setBookedSlotLabel(null);
-    setSelectedTime("");
+    setBookedSlot(null);
+    setSelectedSlotId("");
+    clearFunnelDraft(DRAFT_KEY);
+    setDraftRestored(false);
     setSubmission(snapshot);
+    if (isHoneypotTripped(honeypot)) return;
     onLeadSubmitted?.(snapshot);
   }
 
   function handleReset() {
+    clearFunnelDraft(DRAFT_KEY);
+    setDraftRestored(false);
+    setHoneypot("");
     setSubmission(null);
     setBookedSlotLabel(null);
-    setSelectedTime("");
+    setBookedSlot(null);
+    setSelectedSlotId("");
     setDirection(-1);
     setStep(0);
     setPreseededNote(null);
@@ -367,12 +482,18 @@ export function FunnelFlow({
   }
 
   const activeDay = slotDays.find((d) => d.id === selectedDayId) ?? slotDays[0];
+  const activeSlot = activeDay?.slots.find((s) => s.id === selectedSlotId) ?? null;
 
   function handleConfirmBooking() {
-    if (!activeDay || !selectedTime) return;
-    const label = `${activeDay.weekday}, ${activeDay.dateLabel} at ${selectedTime} ET`;
-    setBookedSlotLabel(label);
-    onSlotBooked?.(label);
+    if (!activeSlot) return;
+    setBookedSlotLabel(activeSlot.label);
+    setBookedSlot(activeSlot);
+    onSlotBooked?.({
+      label: activeSlot.label,
+      start: activeSlot.start,
+      end: activeSlot.end,
+      resource: submission?.scoring.assignedPartner,
+    });
   }
 
   const slideVariants = prefersReducedMotion
@@ -417,7 +538,7 @@ export function FunnelFlow({
               <p className="mt-2.5 text-sm leading-relaxed text-muted-ink">
                 This is based on{" "}
                 <span className="tabular-nums text-obsidian">
-                  {formatUsd(submission.taxModel.annualProfitUsd)}
+                  {formatMoney(submission.taxModel.annualProfitUsd)}
                 </span>{" "}
                 profit a year.{" "}
                 <span className="font-medium text-emerald-lens">
@@ -455,7 +576,7 @@ export function FunnelFlow({
                 Est. Tax Saved a Year
               </dt>
               <dd className="mt-1 text-2xl font-medium tabular-nums text-emerald-lens">
-                {formatUsd(submission.scoring.estimatedTaxSavingsUsd)}
+                {formatMoney(submission.scoring.estimatedTaxSavingsUsd)}
               </dd>
             </div>
             <div className="rounded-lg border border-line bg-canvas p-4">
@@ -472,7 +593,7 @@ export function FunnelFlow({
                 Saved Over 5 Years
               </dt>
               <dd className="mt-1 text-2xl font-medium tabular-nums text-obsidian">
-                {formatCompactUsd(
+                {formatCompact(
                   submission.taxModel.fiveYearCompoundedImpactUsd,
                 )}
               </dd>
@@ -550,7 +671,7 @@ export function FunnelFlow({
                         type="button" aria-pressed={isActive}
                         onClick={() => {
                           setSelectedDayId(day.id);
-                          setSelectedTime("");
+                          setSelectedSlotId("");
                         }}
                         className={`rounded-md border px-3 py-2.5 text-center transition-colors ${
                           isActive
@@ -573,41 +694,45 @@ export function FunnelFlow({
                   Available slots (ET)
                 </p>
                 <div className="mt-2.5 grid grid-cols-2 gap-2">
-                  {(activeDay?.times ?? ["9:30 AM", "11:00 AM", "2:30 PM"]).map(
-                    (time) => {
-                      const isSelected = selectedTime === time;
-                      return (
-                        <button
-                          key={time}
-                          type="button" aria-pressed={isSelected}
-                          onClick={() => setSelectedTime(time)}
-                          className={`inline-flex items-center justify-center gap-1.5 rounded-md border px-3 py-2.5 text-xs tabular-nums transition-colors ${
-                            isSelected
+                  {(activeDay?.slots ?? []).map((slot) => {
+                    const isSelected = selectedSlotId === slot.id;
+                    return (
+                      <button
+                        key={slot.id}
+                        type="button"
+                        disabled={slot.busy}
+                        aria-pressed={isSelected}
+                        title={slot.busy ? slot.busyReason || "Already booked" : undefined}
+                        onClick={() => setSelectedSlotId(slot.id)}
+                        className={`inline-flex items-center justify-center gap-1.5 rounded-md border px-3 py-2.5 text-xs tabular-nums transition-colors ${
+                          slot.busy
+                            ? "cursor-not-allowed border-line bg-surface/60 text-muted-ink line-through"
+                            : isSelected
                               ? "border-emerald-lens bg-sage font-semibold text-obsidian"
                               : "border-line bg-canvas text-obsidian hover:border-emerald-lens"
-                          }`}
-                        >
-                          <Clock className="h-3 w-3" aria-hidden="true" />
-                          {time}
-                        </button>
-                      );
-                    },
-                  )}
+                        }`}
+                      >
+                        <Clock className="h-3 w-3" aria-hidden="true" />
+                        {slot.timeLabel}
+                        {slot.busy && <span className="no-underline text-[11px]">(Booked)</span>}
+                      </button>
+                    );
+                  })}
                 </div>
 
                 <div className="mt-auto pt-6">
                   <button
                     type="button"
-                    disabled={!selectedTime}
+                    disabled={!activeSlot}
                     onClick={handleConfirmBooking}
                     className={`flex w-full items-center justify-center gap-2 rounded-sm px-5 py-3 text-xs font-semibold transition-colors ${
-                      selectedTime
+                      activeSlot
                         ? "bg-sage text-obsidian hover:bg-sage-hover"
                         : "cursor-not-allowed border border-line bg-canvas text-muted-ink"
                     }`}
                   >
-                    {selectedTime
-                      ? `Confirm ${activeDay?.weekday} · ${selectedTime}`
+                    {activeSlot
+                      ? `Confirm ${activeDay?.weekday} · ${activeSlot.timeLabel}`
                       : "Select a slot to reserve"}
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </button>
@@ -633,6 +758,36 @@ export function FunnelFlow({
               {...CRM_LOOK}
               name={firstName}
               message={submission.smsBody}
+              recipientEmail={submission.input.email}
+              recipientPhone={submission.input.phone}
+              calendarInvite={
+                bookedSlot
+                  ? {
+                      title: `Partner Discovery: ${submission.input.company}`,
+                      start: bookedSlot.start,
+                      end: bookedSlot.end,
+                      description: `15-min tax diagnostic with ${submission.scoring.assignedPartner}. Estimated savings: ${formatMoney(submission.scoring.estimatedTaxSavingsUsd)}/yr.`,
+                      location: "Video call (link sent by partner)",
+                      organizerName: submission.scoring.assignedPartner,
+                      attendeeName: submission.input.name,
+                      attendeeEmail: submission.input.email,
+                    }
+                  : null
+              }
+              receipt={{
+                title: "Tax advisory estimate summary",
+                summaryLines: [
+                  { label: "Company", value: submission.input.company || "—" },
+                  { label: "Recommended plan", value: submission.scoring.recommendedPackage },
+                  {
+                    label: "Est. tax savings",
+                    value: `${formatMoney(submission.scoring.estimatedTaxSavingsUsd)}/yr`,
+                  },
+                  { label: "Assigned partner", value: submission.scoring.assignedPartner },
+                  ...(bookedSlotLabel ? [{ label: "Discovery call", value: bookedSlotLabel }] : []),
+                ],
+                footer: `Aldergate Advisory · Response SLA: ${submission.scoring.responseSla}`,
+              }}
             />
           </div>
         </div>
@@ -662,7 +817,7 @@ export function FunnelFlow({
               className="h-3.5 w-3.5 text-emerald-lens"
               aria-hidden="true"
             />
-            Est. {formatUsd(liveTaxModel.estimatedAnnualSavingsUsd)}/yr tax
+            Est. {formatMoney(liveTaxModel.estimatedAnnualSavingsUsd)}/yr tax
             upside
           </span>
         </div>
@@ -686,6 +841,19 @@ export function FunnelFlow({
             <Check className="h-3 w-3" aria-hidden="true" />
             {preseededNote}
           </p>
+        )}
+
+        {draftRestored && (
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-md border border-line bg-pure px-3.5 py-2 text-xs text-muted-ink">
+            <span>Draft restored from your last visit</span>
+            <button
+              type="button"
+              onClick={handleReset}
+              className="font-semibold text-emerald-lens hover:text-obsidian"
+            >
+              Start over
+            </button>
+          </div>
         )}
       </div>
 
@@ -810,7 +978,7 @@ export function FunnelFlow({
                       Estimated annual net profit
                     </label>
                     <span className="text-xl font-medium tabular-nums text-emerald-lens">
-                      {guide.picked("revenue") ? formatUsd(annualProfitUsd) : "Not set"}
+                      {guide.picked("revenue") ? formatMoney(annualProfitUsd) : "Not set"}
                     </span>
                   </div>
                   <input
@@ -827,7 +995,7 @@ export function FunnelFlow({
                     <span>$120k</span>
                     <span>
                       {guide.picked("revenue")
-                        ? `Est. ${formatUsd(liveTaxModel.estimatedAnnualSavingsUsd)}/yr saved`
+                        ? `Est. ${formatMoney(liveTaxModel.estimatedAnnualSavingsUsd)}/yr saved`
                         : "Drag to set"}
                     </span>
                     <span>$2.5M</span>
@@ -938,6 +1106,7 @@ export function FunnelFlow({
                 </div>
 
                 <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                  <HoneypotField value={honeypot} onChange={setHoneypot} />
                   <div>
                     <label
                       htmlFor="funnel-name"
