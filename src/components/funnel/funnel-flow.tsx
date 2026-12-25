@@ -89,20 +89,6 @@ function mapQueryEntity(raw: string): FunnelEntityValue | null {
   return null;
 }
 
-function formatUsd(amount: number): string {
-  return `$${Math.round(amount).toLocaleString("en-US")}`;
-}
-
-function formatCompactUsd(amount: number): string {
-  if (amount >= 1000000) {
-    return `$${(amount / 1000000).toFixed(2).replace(/\.00$/, "")}M`;
-  }
-  if (amount >= 1000) {
-    return `$${Math.round(amount / 1000)}k`;
-  }
-  return formatUsd(amount);
-}
-
 interface SlotDay {
   id: string;
   weekday: string;
@@ -345,7 +331,7 @@ export function FunnelFlow({
         setAnnualProfitUsd(clamped);
         pick("revenue");
         setRevenue(profitToRevenueBand(clamped));
-        seededParts.push(`${formatCompactUsd(clamped)} net profit`);
+        seededParts.push(`${formatCompact(clamped)} net profit`);
       }
     }
 
@@ -354,7 +340,7 @@ export function FunnelFlow({
         `Pre-filled from Tax Savings Model: ${seededParts.join(" · ")}`,
       );
     }
-  }, [searchParams, pick]);
+  }, [searchParams, pick, formatCompact]);
 
   const liveTaxModel = useMemo(
     () =>
