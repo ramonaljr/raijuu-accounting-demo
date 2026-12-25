@@ -609,6 +609,9 @@ const CONFIG: CrmConfig<CrmWorkspaceLead> = {
     age: lead.ageLabel,
     slot: lead.bookedSlot,
     live: lead.isUserSubmitted,
+    ...((lead as { tags?: string[] }).tags?.length
+      ? { tags: (lead as { tags?: string[] }).tags }
+      : {}),
     values: {
       entity: entityChoice(lead.entity),
       revenue: lead.revenueBand.replace(" – ", " to "),

@@ -32,6 +32,7 @@ import {
   loadFunnelDraft,
   readBusyEvents,
   saveFunnelDraft,
+  subscribeBusyEvents,
   useFunnelCurrency,
   type SlotDayGroup,
   type SlotOption,
@@ -226,26 +227,31 @@ export function FunnelFlow({
   const [bookedSlot, setBookedSlot] = useState<SlotOption | null>(null);
 
   useEffect(() => {
-    const localBusy = readBusyEvents(CRM_LOOK.storageKey);
-    const build = (busy: typeof localBusy) =>
-      setSlotDays(
-        generateUpcomingSlots({
-          days: 3,
-          includeWeekends: false,
-          times: DIAGNOSTIC_TIMES,
-          durationMinutes: 30,
-          tzLabel: "ET",
-          busyEvents: busy,
-        }),
-      );
-    build(localBusy);
     let active = true;
-    void fetchLiveBusyEvents(CRM_LOOK.basePath).then((liveBusy) => {
-      if (!active || liveBusy.length === 0) return;
-      build([...localBusy, ...liveBusy]);
-    });
+    const refresh = () => {
+      const localBusy = readBusyEvents(CRM_LOOK.storageKey);
+      const build = (busy: typeof localBusy) =>
+        setSlotDays(
+          generateUpcomingSlots({
+            days: 3,
+            includeWeekends: false,
+            times: DIAGNOSTIC_TIMES,
+            durationMinutes: 30,
+            tzLabel: "ET",
+            busyEvents: busy,
+          }),
+        );
+      build(localBusy);
+      void fetchLiveBusyEvents(CRM_LOOK.basePath).then((liveBusy) => {
+        if (!active || liveBusy.length === 0) return;
+        build([...localBusy, ...liveBusy]);
+      });
+    };
+    refresh();
+    const unsubscribe = subscribeBusyEvents(CRM_LOOK.storageKey, refresh);
     return () => {
       active = false;
+      unsubscribe();
     };
   }, []);
 
@@ -978,13 +984,13 @@ export function FunnelFlow({
                     className="mt-4 h-1.5 w-full cursor-pointer appearance-none rounded-full bg-surface accent-sage"
                   />
                   <div className="mt-2 flex justify-between text-[12px] tabular-nums text-muted-ink">
-                    <span>$120k</span>
+                    <span>{formatCompact(TAX_CALCULATOR_CONFIG.minProfitUsd)}</span>
                     <span>
                       {guide.picked("revenue")
                         ? `Est. ${formatMoney(liveTaxModel.estimatedAnnualSavingsUsd)}/yr saved`
                         : "Drag to set"}
                     </span>
-                    <span>$2.5M</span>
+                    <span>{formatCompact(TAX_CALCULATOR_CONFIG.maxProfitUsd)}</span>
                   </div>
                 </div>
               </div>
